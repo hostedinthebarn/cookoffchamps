@@ -226,7 +226,7 @@ export const es: GuidesContent = {
           id: "labels",
           heading: "Etiqueta los platos",
           body: [
-            "Pide a todos que indiquen si hay nueces, lácteos y gluten, y que pongan la etiqueta en el plato. Esta receta tiene trigo (harina), lácteos (mantequilla, y leche en el glaseado) y huevo (la yema), y también frutos secos si usas el extracto de almendra. La página de King Arthur no trae declaración de alérgenos, así que esta lista sale de los ingredientes de arriba.",
+            "Pide a todos que indiquen si hay nueces, lácteos y gluten, y que pongan la etiqueta en el plato. Esta receta tiene trigo (harina), lácteos (mantequilla, y leche en el glaseado) y huevo (la yema), y también frutos secos si usas el extracto de almendra. Nuestra línea de siempre cubre nueces, lácteos y gluten; agregamos el huevo porque la masa lleva uno. La página de King Arthur no trae declaración de alérgenos, así que esta lista sale de los ingredientes de arriba.",
           ],
         },
       ],
