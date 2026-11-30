@@ -177,3 +177,44 @@ describe("printables and guides point at each other", () => {
     }
   });
 });
+
+describe("the sugar cookie guide's allergen section says the same in both languages (SW-161)", () => {
+  const labels = (c: GuidesContent) => {
+    const section = c.guides.find((g) => g.id === "sugar-cookies")!.sections.find((s) => s.id === "labels")!;
+    return section.body.filter((b): b is string => typeof b === "string").join(" ");
+  };
+  const sentences = (t: string) => t.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const allergens: [string, RegExp, RegExp][] = [
+    ["wheat", /wheat/i, /trigo/i],
+    ["dairy", /dairy/i, /lácteos/i],
+    ["eggs", /\beggs?\b/i, /huevo/i],
+    ["nuts", /\bnuts\b/i, /frutos secos/i],
+  ];
+
+  it("names every allergen the English names", () => {
+    for (const [name, inEn, inEs] of allergens) {
+      expect(inEn.test(labels(en)), `English names ${name}`).toBe(true);
+      expect(inEs.test(labels(es)), `Spanish names ${name}`).toBe(true);
+    }
+  });
+
+  it("says that eggs were added to the usual nuts, dairy and gluten line, as the English does", () => {
+    expect(labels(en)).toMatch(/we added eggs/i);
+    expect(labels(es)).toMatch(/agregamos el huevo|añadimos el huevo/i);
+    expect(sentences(labels(es)).length).toBe(sentences(labels(en)).length);
+  });
+});
+
+describe("the cookie score sheet links resolve (SW-161)", () => {
+  it("points both languages at a printable page that is really built", () => {
+    for (const [c, p] of [[en, printEn], [es, printEs]] as const) {
+      const sheet = p.sheets.find((s) => s.id === "cookie")!;
+      const built = new Set(printablePaths([printEn, printEs]));
+      const hrefs = Array.from(doc(c, "sugar-cookies").querySelectorAll("a"))
+        .map((a) => a.getAttribute("href"))
+        .filter((h) => h === sheet.path);
+      expect(hrefs.length, `the sugar cookie guide links ${sheet.path}`).toBeGreaterThan(0);
+      expect(built.has(sheet.path)).toBe(true);
+    }
+  });
+});
