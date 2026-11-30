@@ -90,9 +90,11 @@ describe("status controls", () => {
   it("closes voting while open, after a confirmation, and shows the live votes-cast count", async () => {
     const { ctx, cleanup } = await open(view({}, "open"), { "POST /api/events/e1/status": { status: "closed" } });
     expect(ctx.root.querySelector("[data-testid=votes-cast]")!.textContent).toBe("7");
+    // SW-151: the page says what comes after voting, and so does the dialog.
+    expect(ctx.root.querySelector(".controls")!.textContent).toContain("When everyone has voted, close voting, then reveal the winners.");
     byText(ctx.root, "button", "Close voting").click();
     await flush();
-    expect(document.querySelector("dialog.confirm")!.textContent).toContain("Guests can't vote until you reopen it.");
+    expect(document.querySelector("dialog.confirm")!.textContent).toContain("Guests can't vote until you reopen it. Next, you reveal the winners.");
     await answerDialog("Cancel");
     expect(calls.some((c) => c.method === "POST")).toBe(false);
 
@@ -202,6 +204,7 @@ describe("peek (decision 15)", () => {
     expect(panel.querySelector("h3")).toBeNull();
     expect(ctx.root.querySelector<HTMLElement>(".per-category")!.hidden).toBe(true);
     expect(button.textContent).toBe("Hide the standings");
+    expect(panel.textContent).toContain("Only organizers see this. Guests see the winners when you reveal them.");
 
     // Tapping again hides it.
     button.click();
@@ -388,7 +391,7 @@ describe("share, edit and delete", () => {
 
   it("saves a new name and date", async () => {
     const { ctx } = await open(view({ event: { id: "e1", code: "K", name: "Chili Night", date: null, status: "setup" } }), { "PATCH /api/events/e1": { ok: true } });
-    const form = byText(ctx.root, "details", "Edit name or date").querySelector("form")!;
+    const form = byText(ctx.root, "details", "Edit name, date or kind").querySelector("form")!;
     expect((form.querySelector("[name=date]") as HTMLInputElement).value).toBe("");
     fill(form, "name", "Chili Bowl");
     submit(form);
@@ -537,9 +540,35 @@ describe("pro events (SW-25)", () => {
     expect([...ctx.root.querySelectorAll("form")].some((f) => f.textContent?.includes("Add judge"))).toBe(false);
   });
 
+  it("names the kind in setup and opens the kind choice from there (SW-151)", async () => {
+    const { ctx } = await open(view());
+    expect(ctx.root.querySelector(".controls")!.textContent).toContain("Family cookoff: guests vote for their favorite dish.");
+    const details = byText(ctx.root, "details", "Edit name, date or kind") as HTMLDetailsElement;
+    expect(details.open).toBe(false);
+    byText(ctx.root, "button", "Change the kind").click();
+    expect(details.open).toBe(true);
+    expect(document.activeElement).toBe(details.querySelector('input[name="kind"]:checked'));
+
+    const { ctx: proCtx } = await open(pro());
+    expect(proCtx.root.querySelector(".controls")!.textContent).toContain("Pro cookoff: judges score every dish blind.");
+
+    // No kind to change: no line, no link, and the summary keeps its old name.
+    const { ctx: family } = await open(view({ proPreview: false }));
+    expect(family.root.textContent).not.toContain("Change the kind");
+    expect(family.root.querySelector(".controls")!.textContent).not.toContain("Family cookoff");
+    const { ctx: running } = await open(view({}, "open"));
+    expect(running.root.textContent).not.toContain("Change the kind");
+  });
+
+  it("does nothing if the details form is gone when the kind link is pressed", async () => {
+    const { ctx } = await open(view());
+    ctx.root.querySelector("details.edit-details")!.remove();
+    expect(() => byText(ctx.root, "button", "Change the kind").click()).not.toThrow();
+  });
+
   it("can switch kind while setting up, but not once voting opens", async () => {
     const { ctx } = await open(pro(), { "PATCH /api/events/e1": { ok: true } });
-    const form = byText(ctx.root, "details", "Edit name or date").querySelector("form")!;
+    const form = byText(ctx.root, "details", "Edit name, date or kind").querySelector("form")!;
     const kinds = [...form.querySelectorAll<HTMLInputElement>('input[name="kind"]')];
     expect(kinds.map((k) => k.checked)).toEqual([false, true]);
     kinds[0]!.checked = true;
@@ -551,7 +580,7 @@ describe("pro events (SW-25)", () => {
     const { ctx: family } = await open(view({ proPreview: false }));
     expect(byText(family.root, "details", "Edit name or date").querySelector('input[name="kind"]')).toBeNull();
     const { ctx: stillPro } = await open(pro({ proPreview: false }));
-    expect(byText(stillPro.root, "details", "Edit name or date").querySelectorAll('input[name="kind"]').length).toBe(2);
+    expect(byText(stillPro.root, "details", "Edit name, date or kind").querySelectorAll('input[name="kind"]').length).toBe(2);
 
     const { ctx: open_ } = await open(pro({}, "open"), { "PATCH /api/events/e1": { ok: true } });
     const later = byText(open_.root, "details", "Edit name or date").querySelector("form")!;
@@ -693,7 +722,7 @@ describe("pro scoring (SW-25, part 2)", () => {
     byText(ctx.root, "button", "Close voting").click();
     await flush();
     expect(document.querySelector("dialog.confirm p")!.textContent).toBe(
-      "Guests can't vote until you reopen it. Not every judge has scored every dish: Pat hasn't scored ticket 300; Lee hasn't scored ticket 214; Lee hasn't scored ticket 300. Missed dishes are averaged over the judges who scored them.",
+      "Guests can't vote until you reopen it. Next, you reveal the winners. Not every judge has scored every dish: Pat hasn't scored ticket 300; Lee hasn't scored ticket 214; Lee hasn't scored ticket 300. Missed dishes are averaged over the judges who scored them.",
     );
     await answerDialog("Cancel");
 
@@ -708,7 +737,7 @@ describe("pro scoring (SW-25, part 2)", () => {
     const { ctx: done } = await open(scoring({}, "open", { scored: all }));
     byText(done.root, "button", "Close voting").click();
     await flush();
-    expect(document.querySelector("dialog.confirm p")!.textContent).toBe("Guests can't vote until you reopen it.");
+    expect(document.querySelector("dialog.confirm p")!.textContent).toBe("Guests can't vote until you reopen it. Next, you reveal the winners.");
     await answerDialog("Cancel");
   });
 

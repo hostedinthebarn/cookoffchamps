@@ -59,6 +59,18 @@ export async function manageView(ctx: Ctx, eventId: string): Promise<() => void>
   const t = m().manage;
   const common = m().common;
   const isPro = () => data.event.kind === "pro";
+  // Rule 1: the kind can still change while setting up. Pro is offered if the
+  // preview is on, or the event is already pro (so it can go back to family).
+  const kindEditable = () => data.event.status === "setup" && (data.proPreview || isPro());
+
+  /** Opens the details form at the kind choice (SW-151). */
+  function openKindChoice(): void {
+    const details = ctx.root.querySelector<HTMLDetailsElement>("details.edit-details");
+    if (!details) return;
+    details.open = true;
+    // kindChoice always checks the event's own kind; focusing it scrolls it into view.
+    details.querySelector<HTMLInputElement>('input[name="kind"]:checked')!.focus();
+  }
 
   /** How a dish is named to the organizer: its ticket in a pro event (rule 3), else "Entry N". */
   function label(entry: ManageEntry): string {
@@ -107,13 +119,18 @@ export async function manageView(ctx: Ctx, eventId: string): Promise<() => void>
     const box = h("section", { class: "card controls", "aria-label": t.progress }, stepper(s));
     if (s === "setup") {
       box.append(h("p", {}, t.setupHint), h("button", { onclick: () => setStatus("open") }, t.openVoting));
+      // SW-151: the kind used to sit only inside the collapsed details form, under "Share and print".
+      if (kindEditable()) {
+        box.append(h("p", { class: "aside" }, isPro() ? t.kindNowPro : t.kindNowFamily, " ",
+          h("button", { type: "button", class: "link", onclick: openKindChoice }, t.changeKind)));
+      }
     } else if (s === "open") {
       const missing = isPro() ? missingScores() : [];
       const body = missing.length
         ? `${t.closeBody} ${t.missing(missing.slice(0, MISSING_SHOWN).join("; "), Math.max(0, missing.length - MISSING_SHOWN))}`
         : t.closeBody;
       const close = () => setStatusIfSure("closed", { title: t.closeTitle, body, confirm: t.closeVoting });
-      box.append(h("p", { class: "live" }, t.isOpen), h("button", { onclick: close }, t.closeVoting));
+      box.append(h("p", { class: "live" }, t.isOpen), h("button", { onclick: close }, t.closeVoting), h("p", { class: "aside" }, t.votingNext));
     } else if (s === "closed") {
       box.append(
         h("p", {}, t.closedHint),
@@ -194,6 +211,7 @@ export async function manageView(ctx: Ctx, eventId: string): Promise<() => void>
           );
         }),
       );
+      panel.append(h("p", { class: "muted" }, t.peekPrivate));
       panel.hidden = false;
       button.textContent = t.hidePeek;
       clearTimeout(peekTimer);
@@ -673,10 +691,7 @@ export async function manageView(ctx: Ctx, eventId: string): Promise<() => void>
   function detailsSection(): HTMLElement {
     const name = h("input", { name: "name", value: data.event.name, required: true }) as HTMLInputElement;
     const date = h("input", { name: "date", type: "date", value: data.event.date ?? "" }) as HTMLInputElement;
-    // Rule 1: the kind can still change while setting up. Pro is offered if the
-    // preview is on, or the event is already pro (so it can go back to family).
-    const kinds =
-      data.event.status === "setup" && (data.proPreview || isPro()) ? kindChoice(true, data.event.kind) : null;
+    const kinds = kindEditable() ? kindChoice(true, data.event.kind) : null;
     return h(
       "section",
       { class: "card" },
@@ -686,8 +701,8 @@ export async function manageView(ctx: Ctx, eventId: string): Promise<() => void>
       h("p", {},
         h("a", { class: "button secondary", href: `/e/${eventId}/print/poster`, "data-link": true }, t.printPoster), " ",
         h("a", { class: "button secondary", href: `/e/${eventId}/print/cards`, "data-link": true }, t.printCards)),
-      h("details", {},
-        h("summary", {}, t.editDetails),
+      h("details", { class: "edit-details" },
+        h("summary", {}, kinds ? t.editDetailsKind : t.editDetails),
         h("form", {
           onsubmit: (e: Event) => {
             e.preventDefault();
