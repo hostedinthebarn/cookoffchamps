@@ -337,7 +337,7 @@ export const es: HelpContent = {
           id: "organizer-data",
           q: "¿Qué guardan de quien organiza?",
           a: [
-            "Tu correo y los concursos que organizas. Los enlaces para entrar funcionan una sola vez y vencen en 15 minutos. Ya que entraste, tu sesión sigue abierta en ese navegador por 30 días. Después de tu concurso, Gary puede escribirte una sola vez para preguntarte cómo te fue.",
+            "Tu correo y los concursos que organizas. Los enlaces para entrar funcionan una sola vez y vencen en 15 minutos. Ya que entraste, tu sesión sigue abierta en ese navegador por 30 días. Después de tu concurso, Gary puede escribirte una sola vez para preguntarte cómo te fue. Después de anunciar a los ganadores también puedes decirnos, si quieres, cómo supiste de Cookoff Champs: una respuesta por concurso, de una lista fija, que se guarda con el concurso y se borra con él.",
           ],
         },
         {

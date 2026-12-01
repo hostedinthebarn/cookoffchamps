@@ -172,6 +172,11 @@ export const es: Messages = {
     paperCategory: (name, phone, paper) => `${name}: ${phone} por celular + ${paper} en papel`,
     paperWarn: (name, paper, handedOut) =>
       `${name}: ${paper} votos en papel, pero solo se repartieron ${handedOut} boletas. Revisa los conteos.`,
+    // Cómo supieron de nosotros (MKT-149)
+    heardTitle: "¿Cómo supiste de Cookoff Champs?",
+    heardHint: "Es opcional, y una sola respuesta por concurso. La guardamos con este concurso y se borra con él. Solo la usamos para ver qué formas de encontrarnos funcionan.",
+    heardOptions: { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", google: "Google", friend: "Una amistad", other: "Otro" },
+    heardSaved: "¡Gracias! Guardado.",
     paperSave: "Guardar votos en papel",
     paperSaved: "Votos en papel guardados.",
     noPhoto: "Sin foto",
@@ -373,4 +378,6 @@ export const esErrors: Record<ErrorCode, string> = {
   paperLocked: "Los votos en papel se pueden agregar solo después de cerrar la votación y antes del anuncio de ganadores.",
   paperFamilyOnly: "Los votos en papel son solo para eventos familiares.",
   badCount: "Los conteos en papel son números enteros de 0 a 9999.",
+  notRevealed: "Puedes responder esto después de anunciar a los ganadores.",
+  badHeardFrom: "Elige una de las respuestas de la lista.",
 };

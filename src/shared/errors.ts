@@ -52,6 +52,9 @@ export const ERROR_CODES = [
   "paperLocked",
   "paperFamilyOnly",
   "badCount",
+  // How they heard about us (MKT-149)
+  "notRevealed",
+  "badHeardFrom",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

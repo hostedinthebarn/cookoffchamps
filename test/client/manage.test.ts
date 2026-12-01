@@ -21,6 +21,7 @@ function view(overrides: Partial<ManageView> = {}, status: ManageView["event"]["
     votesCast: [{ categoryId: "c1", votes: 7 }],
     paperVotes: [],
     paperBallots: null,
+    heardFrom: null,
     proPreview: true,
     judges: [],
     judging: { criteria: [], dropOutliers: true, showDishNames: false, peoplesChoice: true, grandChampion: false, cookComments: false, scored: [] },
@@ -133,6 +134,23 @@ describe("status controls", () => {
     expect(byText(ctx.root, "a", "See the results page").getAttribute("href")).toBe("/v/e1");
     expect(ctx.root.querySelector(".entry-form")).toBeNull();
     expect(ctx.root.textContent).not.toContain("Delete entry");
+  });
+
+  it("asks the creator, after the reveal only, how they heard about us (MKT-149)", async () => {
+    const { ctx } = await open(view({}, "revealed"), { "PUT /api/events/e1/heard-from": { heardFrom: "friend" } });
+    const card = ctx.root.querySelector("[data-testid=heard-from]")!;
+    expect([...card.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Facebook", "Instagram", "YouTube", "Google", "A friend", "Other"]);
+    (card.querySelector("[data-testid=heard-friend]") as HTMLButtonElement).click();
+    await flush();
+    expect(calls.find((c) => c.method === "PUT")!.body).toEqual({ value: "friend" });
+    expect(ctx.root.querySelector("[data-testid=heard-friend]")!.getAttribute("aria-pressed")).toBe("true");
+
+    for (const status of ["setup", "open", "closed"] as const) {
+      const { ctx: early } = await open(view({}, status));
+      expect(early.root.querySelector("[data-testid=heard-from]")).toBeNull();
+    }
+    const { ctx: coOrganizer } = await open(view({ role: "co" }, "revealed"));
+    expect(coOrganizer.root.querySelector("[data-testid=heard-from]")).toBeNull();
   });
 
   it("undoes a reveal back to closed, after warning that the standings could change", async () => {
