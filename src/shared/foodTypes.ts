@@ -65,6 +65,8 @@ export const FOOD_TYPES: FoodType[] = [
     guideIds: ["bbq"],
     board: "BBQ cook-off ideas",
     season: "Memorial Day to July 4th: push live by May",
+    // Gary 2026-11-30 (SW-142): the page goes live on 2027-01-15, held by the build, not by a PR.
+    publishDate: "2027-01-15",
   },
 ];
 

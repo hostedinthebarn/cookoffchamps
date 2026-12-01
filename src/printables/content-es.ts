@@ -14,7 +14,7 @@ export const es: PrintablesContent = {
   path: "/es/imprimibles/",
   title: "Imprimibles gratis para tu concurso",
   description:
-    "Boletas y hojas de puntos gratis para imprimir: concurso de pays de Acción de Gracias, concurso de galletas navideñas, concurso de chili y concurso de barbacoa. PDF tamaño carta.",
+    "Boletas, hojas del jurado y hojas de conteo gratis para imprimir, para tu próximo concurso de cocina. PDF tamaño carta.",
   intro: "Boletas, hojas de puntos y hojas de conteo para tu próximo concurso. Gratis para imprimir y compartir, sin registrarte.",
   appHref: "/?lang=es",
   downloadPdf: "Descargar el PDF",
