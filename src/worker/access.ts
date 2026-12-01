@@ -17,6 +17,7 @@ export interface EventRow {
   grand_champion: number;
   cook_comments: number;
   paper_ballots: number | null;
+  heard_from: string | null;
   created_by: string;
   created_at: string;
 }
