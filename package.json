@@ -43,6 +43,7 @@
     },
     "@cloudflare/vitest-plugin": {
       "zod": "4.6.6"
-    }
+    },
+    "ws": "^8.23.0"
   }
 }
