@@ -153,6 +153,17 @@ describe("status controls", () => {
     expect(coOrganizer.root.querySelector("[data-testid=heard-from]")).toBeNull();
   });
 
+  it("shows the error and leaves the answer unset when saving how they heard fails (MKT-149)", async () => {
+    const { ctx } = await open(view({}, "revealed"), {
+      "PUT /api/events/e1/heard-from": [409, { error: "You can answer this after the reveal", code: "notRevealed" }],
+    });
+    (ctx.root.querySelector("[data-testid=heard-google]") as HTMLButtonElement).click();
+    await flush();
+    const card = ctx.root.querySelector("[data-testid=heard-from]")!;
+    expect(card.textContent).toContain("after");
+    expect(ctx.root.querySelector("[data-testid=heard-google]")!.getAttribute("aria-pressed")).toBe("false");
+  });
+
   it("undoes a reveal back to closed, after warning that the standings could change", async () => {
     const { ctx } = await open(view({}, "revealed"), { "POST /api/events/e1/status": { status: "closed" } });
     byText(ctx.root, "button", "Undo the reveal").click();

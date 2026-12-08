@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { HEARD_FROM } from "../../src/shared/heardFrom";
 import { call, login, makeEntry, makeEvent, send } from "./helpers";
 
@@ -16,6 +16,10 @@ async function revealedEvent() {
 
 const put = (id: string, value: unknown, cookie?: string) => send(`/api/events/${id}/heard-from`, "PUT", { value }, cookie);
 const stored = (id: string) => env.DB.prepare("SELECT heard_from FROM events WHERE id = ?").bind(id).first<{ heard_from: string | null }>();
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe("heard_from", () => {
   it("starts empty, and the creator can set each of the six answers", async () => {
@@ -51,6 +55,32 @@ describe("heard_from", () => {
     expect(early.status).toBe(409);
     expect(await early.json()).toMatchObject({ code: "notRevealed" });
     expect((await stored(ev.id))?.heard_from).toBeNull();
+  });
+
+  it("is refused if the reveal is undone between the check and the write", async () => {
+    const { host, id } = await revealedEvent();
+    // The handler checks the status, then writes. Undo the reveal just before the
+    // write runs, after the early check has passed (same pattern as paper.test.ts).
+    const prepare = env.DB.prepare.bind(env.DB);
+    vi.spyOn(env.DB, "prepare").mockImplementation((sql: string) => {
+      const stmt = prepare(sql);
+      if (!sql.startsWith("UPDATE events SET heard_from")) return stmt;
+      const bind = stmt.bind.bind(stmt);
+      stmt.bind = (...args: unknown[]) => {
+        const bound = bind(...args);
+        const run = bound.run.bind(bound);
+        bound.run = (async () => {
+          await prepare("UPDATE events SET status = 'closed' WHERE id = ?").bind(id).run();
+          return run();
+        }) as typeof bound.run;
+        return bound;
+      };
+      return stmt;
+    });
+    const res = await put(id, "friend", host);
+    expect(res.status).toBe(409);
+    expect(await res.json()).toMatchObject({ code: "notRevealed" });
+    expect((await stored(id))?.heard_from).toBeNull();
   });
 
   it("is for the creator only: not a co-organizer, a stranger or a visitor", async () => {
