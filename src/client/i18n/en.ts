@@ -174,6 +174,11 @@ export const en = {
     paperCategory: (name: string, phone: number, paper: number) => `${name}: ${phone} phone + ${paper} paper`,
     paperWarn: (name: string, paper: number, handedOut: number) =>
       `${name}: ${paper} paper votes, but only ${handedOut} ballots were handed out. Check the counts.`,
+    // How they heard about us (MKT-149)
+    heardTitle: "How did you hear about Cookoff Champs?",
+    heardHint: "Optional, and one answer per cookoff. We keep it with this cookoff and delete it with it. We use it only to see which ways of finding us work.",
+    heardOptions: { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", google: "Google", friend: "A friend", other: "Other" } as Record<string, string>,
+    heardSaved: "Thanks! Saved.",
     paperSave: "Save paper votes",
     paperSaved: "Paper votes saved.",
     noPhoto: "No photo",
