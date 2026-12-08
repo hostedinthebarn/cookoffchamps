@@ -47,6 +47,17 @@ describe("the privacy page", () => {
     }
   });
 
+  it("says Anthropic handles social messages only for us, in both languages (BIZ-177)", () => {
+    for (const [c, line, note] of [
+      [en, "It handles them only for us, not for its own purposes.", "2026-12-07: Said that Anthropic handles social media messages only for us."],
+      [es, "Lo hace solo para nosotros, no para sus propios fines.", "2026-12-07: Aclaramos que Anthropic trata los mensajes de redes sociales solo para nosotros."],
+    ] as const) {
+      const text = parse(privacyPage(c, versions)).body.textContent!;
+      expect(text).toContain(line);
+      expect(text).toContain(note);
+    }
+  });
+
   it("tells people about the heard_from answer, in both languages, and doesn't call it anonymous (MKT-149)", () => {
     for (const [c, kept, keep, note] of [
       [en, "How you heard about us", "how-you-heard answers", "2026-12-07: Organizers can now tell us"],
