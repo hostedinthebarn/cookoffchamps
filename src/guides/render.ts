@@ -109,7 +109,7 @@ ${alternates}
       <section class="card guide-steps" aria-labelledby="steps-title">
         <h2 id="steps-title">${escapeHtml(guide.stepsTitle)}</h2>
         <ol>${guide.steps.map((s) => `<li><strong>${escapeHtml(s.name)}.</strong> ${escapeHtml(s.text)}</li>`).join("")}</ol>
-      </section>
+${guide.stepsAppLead ? `        <p>${escapeHtml(guide.stepsAppLead)} <a href="${escapeHtml(runItHref(content, guide))}">${escapeHtml(content.runItButton)}</a>.</p>\n` : ""}      </section>
       <aside class="card guide-printable">
         <h2>${escapeHtml(content.printableTitle)}: ${escapeHtml(sheet.title)}</h2>
         <p>${escapeHtml(sheet.intro)}</p>

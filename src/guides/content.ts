@@ -30,6 +30,8 @@ export interface Guide {
   /** The HowTo in the structured data, and a numbered list on the page. */
   stepsTitle: string;
   steps: Step[];
+  /** An optional line under the steps that leads into the app; it links to the closing button's address, with the button's text. */
+  stepsAppLead?: string;
   sections: GuideSection[];
   faq: { q: string; a: string }[];
   /** A credit line shown under the questions, for a guide built on someone else's recipe. */
@@ -161,6 +163,7 @@ export const en: GuidesContent = {
         { name: "Add it up and break ties", text: "Total each row on the score sheet. If two cookies tie, use the tie-break you agreed on beforehand." },
         { name: "Announce and share", text: "Announce the winners, then let everyone eat what is left." },
       ],
+      stepsAppLead: "Rather not pass paper around? Guests can vote on their phones instead, free:",
       sections: [
         {
           id: "rules",
