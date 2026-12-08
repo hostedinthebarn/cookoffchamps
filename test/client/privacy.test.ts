@@ -49,15 +49,15 @@ describe("the privacy page", () => {
 
   it("tells people about the heard_from answer, in both languages, and doesn't call it anonymous (MKT-149)", () => {
     for (const [c, kept, keep, note] of [
-      [en, "How you heard about us", "how-you-heard answers", "2026-12-01: Organizers can now tell us"],
-      [es, "Cómo supiste de nosotros", "respuestas sobre cómo supiste de nosotros", "2026-12-01: Quien organiza ahora puede decirnos"],
+      [en, "How you heard about us", "how-you-heard answers", "2026-12-07: Organizers can now tell us"],
+      [es, "Cómo supiste de nosotros", "respuestas sobre cómo supiste de nosotros", "2026-12-07: Quien organiza ahora puede decirnos"],
     ] as const) {
       const text = parse(privacyPage(c, versions)).body.textContent!;
       expect(text).toContain(kept);
       expect(text).toContain(keep);
       expect(text).toContain(note);
       expect(text.toLowerCase()).not.toMatch(/anonym|anónim/);
-      expect(c.updated).toBe("2026-12-01");
+      expect(c.updated).toBe("2026-12-07");
     }
     // The Spanish uses the app's own word for the reveal and the answer buttons.
     const esText = es.sections.flatMap((s) => s.body).join(" ");
