@@ -115,7 +115,7 @@ export const en: PrivacyContent = {
       body: [
         "Cloudflare (hosting, storage, anti-bot check, visit counts) and Resend (email). They process it for us, not for themselves. We don't sell data.",
         "Google handles the email Gary sends and receives from gary@cookoffchamps.com, including your reply if you write back.",
-        "Anthropic runs the AI that reads messages and comments on our social media accounts and writes Cindy's replies.",
+        "Anthropic runs the AI that reads messages and comments on our social media accounts and writes Cindy's replies. It handles them only for us, not for its own purposes.",
         "We also read the analytics for our own social media accounts (Facebook, Instagram, YouTube and Pinterest) to see how our posts do. That's about our posts and holds nothing about the people who use the app.",
       ],
     },
@@ -133,6 +133,7 @@ export const en: PrivacyContent = {
         "We'll date this page and note what changed.",
         "2026-11-27: Added \"Emails from us\" and Google under \"Who else handles it\". After an event, we may email the organizer once to ask how it went.",
         "2026-12-07: Organizers can now tell us how they heard about Cookoff Champs. It's optional, one answer per event, and it's deleted with the event.",
+        "2026-12-07: Said that Anthropic handles social media messages only for us.",
       ],
     },
   ],
@@ -217,7 +218,7 @@ export const es: PrivacyContent = {
       body: [
         "Cloudflare (alojamiento, almacenamiento, verificación contra robots y conteo de visitas) y Resend (correo). Lo procesan por nosotros, no para sí mismos. No vendemos datos.",
         "Google maneja el correo que Gary envía y recibe desde gary@cookoffchamps.com, incluida tu respuesta si le escribes.",
-        "Anthropic hace funcionar la IA que lee los mensajes y comentarios de nuestras cuentas en redes sociales y escribe las respuestas de Cindy.",
+        "Anthropic hace funcionar la IA que lee los mensajes y comentarios de nuestras cuentas en redes sociales y escribe las respuestas de Cindy. Lo hace solo para nosotros, no para sus propios fines.",
         "También leemos las estadísticas de nuestras propias cuentas en redes sociales (Facebook, Instagram, YouTube y Pinterest) para ver cómo les va a nuestras publicaciones. Son datos sobre nuestras publicaciones y no incluyen nada sobre las personas que usan la app.",
       ],
     },
@@ -235,6 +236,7 @@ export const es: PrivacyContent = {
         "Pondremos fecha a esta página y anotaremos qué cambió.",
         "2026-11-27: Agregamos \"Correos que te enviamos\" y a Google en \"Quién más lo maneja\". Después de un concurso, podemos escribirle una sola vez a quien organizó para preguntarle cómo le fue.",
         "2026-12-07: Quien organiza ahora puede decirnos cómo supo de Cookoff Champs. Es opcional, una respuesta por concurso, y se borra con el concurso.",
+        "2026-12-07: Aclaramos que Anthropic trata los mensajes de redes sociales solo para nosotros.",
       ],
     },
   ],
