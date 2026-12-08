@@ -4,6 +4,7 @@
 // in src/help/ must say the same things: change both together.
 // The Pro events section (BIZ-72) is Counsel's BIZ-45 second-pass draft; its Spanish needs native-speaker review (SW-29 style).
 // Until BIZ-1 forms the LLC the party is "Hosted in the Barn"; then name it here.
+// The heard_from line, "How long" addition and first dated note (MKT-149) are Counsel's MKT-148 wording; the Spanish needs a native-speaker read.
 // Not legal advice.
 
 export interface PrivacySection {
@@ -43,7 +44,7 @@ export const en: PrivacyContent = {
   linkText: "Privacy Policy",
   description: "What Cookoff Champs keeps about organizers, cooks and guests, for how long, and who else handles it.",
   updatedLabel: "Last updated",
-  updated: "2026-11-27",
+  updated: "2026-12-07",
   appHref: "/",
   helpLink: "Help and questions",
   helpHref: "/help/#privacy",
@@ -61,6 +62,7 @@ export const en: PrivacyContent = {
         "Organizers: your email address, your events and a login session.",
         "Co-organizers: the email address the organizer added, and the invite we send you.",
         "Cooks: the name, dish and photo the organizer enters.",
+        "How you heard about us: if an organizer chooses to tell us after the reveal, one answer per event (Facebook, Instagram, YouTube, Google, a friend or other). It's kept with the event and deleted with it. We use it only to see which ways of finding us work.",
         "Guests: a random ID in a cookie, kept with your vote. No guest names or emails.",
         "IP addresses: only in a scrambled form (a keyed hash), to limit login emails and code guesses. It can't be turned back into the address without a secret key that only the app holds.",
       ],
@@ -96,7 +98,7 @@ export const en: PrivacyContent = {
       id: "how-long",
       title: "How long",
       body: [
-        "Login links: 15 minutes. Sessions: 30 days. Vote cookie: one year. Scrambled IP addresses: a day at most. Events, votes and photos: until the event's creator deletes it.",
+        "Login links: 15 minutes. Sessions: 30 days. Vote cookie: one year. Scrambled IP addresses: a day at most. Events, votes, photos and how-you-heard answers: until the event's creator deletes it.",
       ],
     },
     {
@@ -130,6 +132,7 @@ export const en: PrivacyContent = {
       body: [
         "We'll date this page and note what changed.",
         "2026-11-27: Added \"Emails from us\" and Google under \"Who else handles it\". After an event, we may email the organizer once to ask how it went.",
+        "2026-12-07: Organizers can now tell us how they heard about Cookoff Champs. It's optional, one answer per event, and it's deleted with the event.",
       ],
     },
   ],
@@ -143,7 +146,7 @@ export const es: PrivacyContent = {
   linkText: "Política de privacidad",
   description: "Qué guarda Cookoff Champs de quien organiza, quien cocina y los invitados, por cuánto tiempo y quién más lo maneja.",
   updatedLabel: "Última actualización",
-  updated: "2026-11-27",
+  updated: "2026-12-07",
   appHref: "/?lang=es",
   helpLink: "Ayuda y preguntas",
   helpHref: "/es/ayuda/#privacy",
@@ -161,6 +164,7 @@ export const es: PrivacyContent = {
         "Quien organiza: tu correo, tus concursos y una sesión de acceso.",
         "Quien coorganiza: el correo que agregó quien organiza, y la invitación que te enviamos.",
         "Quien cocina: el nombre, el platillo y la foto que escribe quien organiza.",
+        "Cómo supiste de nosotros: si quien organiza decide decírnoslo después de anunciar a los ganadores, una respuesta por concurso (Facebook, Instagram, YouTube, Google, una amistad u otro). Se guarda con el concurso y se borra con él. Solo la usamos para ver qué formas de encontrarnos funcionan.",
         "Invitados: un identificador al azar en una cookie, guardado con tu voto. Sin nombres ni correos de invitados.",
         "Direcciones IP: solo de forma codificada (un hash con clave), para limitar los correos de acceso y los intentos de código. No se puede convertir de nuevo en la dirección sin una clave secreta que solo tiene la app.",
       ],
@@ -196,7 +200,7 @@ export const es: PrivacyContent = {
       id: "how-long",
       title: "Por cuánto tiempo",
       body: [
-        "Enlaces de acceso: 15 minutos. Sesiones: 30 días. Cookie del voto: un año. Direcciones IP codificadas: un día como máximo. Concursos, votos y fotos: hasta que quien creó el concurso lo borre.",
+        "Enlaces de acceso: 15 minutos. Sesiones: 30 días. Cookie del voto: un año. Direcciones IP codificadas: un día como máximo. Concursos, votos, fotos y respuestas sobre cómo supiste de nosotros: hasta que quien creó el concurso lo borre.",
       ],
     },
     {
@@ -230,6 +234,7 @@ export const es: PrivacyContent = {
       body: [
         "Pondremos fecha a esta página y anotaremos qué cambió.",
         "2026-11-27: Agregamos \"Correos que te enviamos\" y a Google en \"Quién más lo maneja\". Después de un concurso, podemos escribirle una sola vez a quien organizó para preguntarle cómo le fue.",
+        "2026-12-07: Quien organiza ahora puede decirnos cómo supo de Cookoff Champs. Es opcional, una respuesta por concurso, y se borra con el concurso.",
       ],
     },
   ],

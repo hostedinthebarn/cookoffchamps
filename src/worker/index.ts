@@ -16,6 +16,7 @@ import {
   totals,
   updateEvent,
 } from "./events";
+import { setHeardFrom } from "./heardFrom";
 import { error, HttpError, json } from "./http";
 import { addJudge, judgePage, revokeJudge } from "./judges";
 import { addCriterion, applyPreset, deleteCriterion, submitScores, unlockScores, updateCriterion } from "./judging";
@@ -50,6 +51,7 @@ const ROUTES: [string, string, Handler][] = [
   ["POST", "/api/events/:id/status", setStatus],
   ["GET", "/api/events/:id/totals", totals],
   ["PUT", "/api/events/:id/paper", savePaper],
+  ["PUT", "/api/events/:id/heard-from", setHeardFrom],
   ["GET", "/api/events/:id/export.csv", exportResults],
   ["POST", "/api/events/:id/categories", addCategory],
   ["POST", "/api/events/:id/organizers", addOrganizer],
