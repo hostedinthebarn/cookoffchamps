@@ -84,12 +84,32 @@ describe("home, logged out", () => {
     await flush();
     expect(form.querySelector(".status")!.textContent).toBe("Couldn't check the code. Try again.");
 
-    const after = fakeApi({ "POST /api/auth/code": { ok: true }, "GET /api/me": { email: "gary@example.com" }, "GET /api/events": { events: [] } });
+    expect(ctx.navigate).not.toHaveBeenCalled();
+    const after = fakeApi({ "POST /api/auth/code": { ok: true } });
     submit(form);
     await flush();
-    expect(after[0]).toEqual({ method: "POST", path: "/api/auth/code", body: { email: "gary@example.com", code: "123 456" } });
-    expect(ctx.root.textContent).toContain("Logged in as gary@example.com");
+    expect(after).toEqual([{ method: "POST", path: "/api/auth/code", body: { email: "gary@example.com", code: "123 456" } }]);
+    expect(ctx.navigate).toHaveBeenCalledWith("/"); // through the app, which handles a home page that won't load
     expect(calls.some((c) => c.path === "/api/auth/code")).toBe(false);
+    ctx.root.remove();
+  });
+
+  it("ties the code to the address the email went to, even if the field is edited while it sends (SW-148)", async () => {
+    fakeApi({ "GET /api/me": [401, {}], "POST /api/auth/login": { ok: true } });
+    const ctx = makeCtx();
+    document.body.append(ctx.root);
+    await homeView(ctx);
+    fill(ctx.root, "email", "sent@example.com");
+    submit(ctx.root.querySelector<HTMLFormElement>("form#login")!);
+    fill(ctx.root, "email", "edited@example.com");
+    await flush();
+    expect(ctx.root.querySelector("#login .status")!.textContent).toContain("Check sent@example.com");
+    const form = ctx.root.querySelector<HTMLFormElement>("#login-code")!;
+    fill(form, "loginCode", "123456");
+    const calls = fakeApi({ "POST /api/auth/code": { ok: true } });
+    submit(form);
+    await flush();
+    expect(calls[0]!.body).toEqual({ email: "sent@example.com", code: "123456" });
     ctx.root.remove();
   });
 

@@ -56,7 +56,9 @@ function loginCodeForm(ctx: Ctx, email: string): HTMLElement {
           status.textContent = err instanceof ApiError ? errorText(err) : t.loginCodeFailed;
           return;
         }
-        await homeView(ctx);
+        // The code is spent and the session is started, so a failure from here on is the page's, not the
+        // code's: going home through the app shows its own error, with a link that tries again.
+        ctx.navigate("/");
       },
     },
     h("label", {}, t.loginCodeLabel, code),
@@ -77,12 +79,13 @@ function loginForm(ctx: Ctx): HTMLElement {
       onsubmit: async (e: Event) => {
         e.preventDefault();
         status.textContent = t.sending;
+        const to = email.value; // read once: the field can be edited while the email is on its way
         try {
           // The login email comes in the language the app is showing (SW-27).
-          await api("/api/auth/login", { method: "POST", body: { email: email.value, lang: lang() } });
-          status.textContent = t.checkEmail(email.value);
+          await api("/api/auth/login", { method: "POST", body: { email: to, lang: lang() } });
+          status.textContent = t.checkEmail(to);
           document.getElementById("login-code")?.remove();
-          form.after(loginCodeForm(ctx, email.value));
+          form.after(loginCodeForm(ctx, to));
         } catch (err) {
           status.textContent = err instanceof ApiError ? errorText(err) : t.sendFailed;
         }

@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { hashIp, MAX_CODE_TRIES, MAX_LOGIN_CODE_MISSES, newCode, safeNext, sha256 } from "../../src/worker/auth";
+import { hashIp, MAX_CODE_TRIES, MAX_LOGIN_CODE_MISSES, newCode, requestLogin, safeNext, sha256 } from "../../src/worker/auth";
 import { call, latestCode, latestLink, login, openLink, send } from "./helpers";
 
 afterEach(() => vi.restoreAllMocks());
@@ -93,6 +93,10 @@ describe("the link's page (SW-148)", () => {
     const html = await (await call("/api/auth/verify")).text();
     expect(html).toContain('<button type="submit">Log in</button>');
     expect(html).toContain('<script src="/signin.js" defer></script>');
+  });
+
+  it("keeps its token out of the Referer, even to our own files", async () => {
+    expect((await call("/api/auth/verify?token=t")).headers.get("referrer-policy")).toBe("strict-origin");
   });
 
   it("speaks the email's language", async () => {
@@ -200,6 +204,32 @@ describe("the 6-digit code (SW-148)", () => {
     expect((await call("/api/public/codes/NOPE11", { headers: { "cf-connecting-ip": ip } })).status).toBe(404);
     await env.DB.prepare("UPDATE code_misses SET at = '2000-01-01T00:00:00Z'").run();
     expect((await tryCode("sweep@example.com", code, ip)).status).toBe(200);
+  });
+
+  it("holds that limit when the guesses arrive all at once", async () => {
+    const tries = Array.from({ length: MAX_LOGIN_CODE_MISSES + 10 }, (_, i) => tryCode(`burst${i}@example.com`, "000000", "192.0.2.91"));
+    const statuses = (await Promise.all(tries)).map((r) => r.status);
+    expect(statuses.filter((s) => s === 400).length).toBe(MAX_LOGIN_CODE_MISSES);
+    expect(statuses.filter((s) => s === 429).length).toBe(10);
+  });
+
+  it("doesn't count a right code as a miss", async () => {
+    await env.DB.prepare("DELETE FROM code_misses").run();
+    await send("/api/auth/login", "POST", { email: "right@example.com" });
+    expect((await tryCode("right@example.com", await latestCode("right@example.com"), "192.0.2.92")).status).toBe(200);
+    expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM code_misses").first("n")).toBe(0);
+  });
+
+  it("keeps the last delivered code working when the next email fails to send", async () => {
+    await send("/api/auth/login", "POST", { email: "bounce@example.com" });
+    const code = await latestCode("bounce@example.com");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("no", { status: 500 }));
+    const request = new Request("https://cookoffchamps.com/api/auth/login", { method: "POST", body: JSON.stringify({ email: "bounce@example.com" }) });
+    await expect(requestLogin(request, { ...env, EMAIL_MODE: "resend", RESEND_API_KEY: "re_test" })).rejects.toMatchObject({ status: 502 });
+    // The failed one still counts toward the hourly limit.
+    expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM login_tokens WHERE email = 'bounce@example.com'").first("n")).toBe(2);
+    expect((await tryCode("bounce@example.com", code)).status).toBe(200);
   });
 
   it("is stored only as a keyed hash", async () => {

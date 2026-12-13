@@ -109,10 +109,11 @@ export async function sendLoginLink(
   await purgeExpired(env);
   await checkLinkQuota(env, email, ipHash);
   const token = newId() + newId();
+  const tokenHash = await sha256(token);
   const code = newCode();
   await env.DB.prepare("INSERT INTO login_tokens (token_hash, email, expires_at, created_at, ip_hash, code_hash) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(
-      await sha256(token),
+      tokenHash,
       email,
       new Date(Date.now() + LINK_TTL_MS).toISOString(),
       new Date().toISOString(),
@@ -121,11 +122,18 @@ export async function sendLoginLink(
     )
     .run();
   const link = `${env.APP_ORIGIN}/api/auth/verify?token=${token}&next=${encodeURIComponent(safeNext(next))}&lang=${text.lang}`;
-  await sendEmail(env, {
-    to: email,
-    subject: text.subject,
-    text: [text.intro, link, text.code?.(`${code.slice(0, 3)} ${code.slice(3)}`), text.footer].filter(Boolean).join("\n\n"),
-  });
+  try {
+    await sendEmail(env, {
+      to: email,
+      subject: text.subject,
+      text: [text.intro, link, text.code?.(`${code.slice(0, 3)} ${code.slice(3)}`), text.footer].filter(Boolean).join("\n\n"),
+    });
+  } catch (err) {
+    // Only the newest code works, so one that never arrived must not shut out the one before it.
+    // The row stays: a failed send still counts toward the limits.
+    await env.DB.prepare("UPDATE login_tokens SET code_hash = NULL WHERE token_hash = ?").bind(tokenHash).run();
+    throw err;
+  }
 }
 
 /**
@@ -175,7 +183,8 @@ ${field("next", safeNext(params.get("next")))}
 </body>
 </html>
 `;
-  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
+  // This page's address holds an unused token, so not even our own stylesheet request may carry it as a Referer.
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "referrer-policy": "strict-origin" } });
 }
 
 /** Starts a 30-day session for `email` and returns its Set-Cookie value. */
@@ -232,13 +241,20 @@ export async function verifyCode(request: Request, env: Env): Promise<Response> 
   const code = typeof body.code === "string" ? body.code.replace(/\s/g, "") : "";
 
   // Misses share the typed event codes' table, and so its cleanup; the prefix keeps the two counts apart.
+  // Every try is booked as a miss up front, in the statement that checks the limit, so parallel guesses
+  // can't all slip under it. A right code takes its miss back.
   const ip = clientIp(request);
-  const ipHash = ip ? await keyedHash(env, `login-code-ip:${ip}`) : null;
-  if (ipHash) {
-    const misses = await env.DB.prepare("SELECT COUNT(*) AS n FROM code_misses WHERE ip_hash = ? AND at > ?")
-      .bind(ipHash, new Date(Date.now() - CODE_MISS_WINDOW_MS).toISOString())
-      .first<{ n: number }>();
-    if (misses!.n >= MAX_LOGIN_CODE_MISSES) {
+  let miss: { id: number } | null = null;
+  if (ip) {
+    const ipHash = await keyedHash(env, `login-code-ip:${ip}`);
+    miss = await env.DB.prepare(
+      `INSERT INTO code_misses (ip_hash, at)
+       SELECT ?1, ?2 WHERE (SELECT COUNT(*) FROM code_misses WHERE ip_hash = ?1 AND at > ?3) < ?4
+       RETURNING rowid AS id`,
+    )
+      .bind(ipHash, new Date().toISOString(), new Date(Date.now() - CODE_MISS_WINDOW_MS).toISOString(), MAX_LOGIN_CODE_MISSES)
+      .first<{ id: number }>();
+    if (!miss) {
       throw new HttpError(429, "Too many codes tried. Please wait a few minutes and try again.", "tooManyLoginCodes");
     }
   }
@@ -254,11 +270,9 @@ export async function verifyCode(request: Request, env: Env): Promise<Response> 
     .first<{ tokenHash: string; codeHash: string }>();
   const signedIn = row && row.codeHash === (await hashCode(env, email, code)) ? await claim(env, row.tokenHash) : null;
   if (!signedIn) {
-    if (ipHash) {
-      await env.DB.prepare("INSERT INTO code_misses (ip_hash, at) VALUES (?, ?)").bind(ipHash, new Date().toISOString()).run();
-    }
     throw new HttpError(400, "That code is wrong or has expired. Check it, or ask for a new email.", "badLoginCode");
   }
+  if (miss) await env.DB.prepare("DELETE FROM code_misses WHERE rowid = ?").bind(miss.id).run();
   return json({ ok: true }, 200, { "set-cookie": await startSession(env, signedIn) });
 }
 
