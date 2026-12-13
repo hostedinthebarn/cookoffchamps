@@ -4,6 +4,8 @@
 // have no code and fall back to a general message.
 export const ERROR_CODES = [
   "tooManyLinks",
+  "badLoginCode",
+  "tooManyLoginCodes",
   "loginRequired",
   "emailFailed",
   "eventNotFound",

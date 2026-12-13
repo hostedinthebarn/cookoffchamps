@@ -483,3 +483,33 @@ test("pro results: People's Choice, a final reveal, scores with their breakdown,
   await guest.getByRole("button", { name: "Show comments" }).click();
   await expect(guest.locator(".comments li")).toHaveText("More salt next time");
 });
+
+test("an emailed link survives a scanner, and the code signs in the tab that asked (SW-148)", async ({ page, request, browser }) => {
+  const email = `signin-${Date.now()}@example.com`;
+  await page.goto("/");
+  await page.getByLabel("Email").fill(email);
+  await page.getByRole("button", { name: "Email me a link" }).click();
+  await expect(page.getByText(`Check ${email}`)).toBeVisible();
+  const outbox = await (await request.get("/api/dev/outbox")).json();
+  const body: string = outbox.find((m: { to: string }) => m.to === email).body;
+  const link = body.match(/https?:\/\/\S+/)![0];
+
+  // A scanner fetches the link, and a browser without JavaScript opens it. Neither uses it up.
+  expect((await request.get(link)).status()).toBe(200);
+  const noJs = await browser.newContext({ javaScriptEnabled: false });
+  const plain = await noJs.newPage();
+  await plain.goto(link);
+  await expect(plain.getByRole("button", { name: "Log in" })).toBeVisible();
+  await noJs.close();
+
+  await page.getByLabel("Type its 6-digit code here").fill(body.match(/\b\d{3} \d{3}\b/)![0]);
+  await page.getByRole("button", { name: "Log in with the code" }).click();
+  await expect(page.getByText(`Logged in as ${email}`)).toBeVisible();
+
+  // The code ended the link with it.
+  const other = await browser.newContext();
+  const late = await other.newPage();
+  await late.goto(link);
+  await expect(late.getByText("expired or was already used")).toBeVisible();
+  await other.close();
+});

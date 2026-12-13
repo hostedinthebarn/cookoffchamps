@@ -107,7 +107,7 @@ export const es: HelpContent = {
           a: [
             {
               steps: [
-                "Entra con tu correo. Te mandamos un enlace; no hay contraseña.",
+                "Entra con tu correo. Te mandamos un enlace, con un código de 6 dígitos por si abres el correo en otro lado. No hay contraseña.",
                 "Crea el concurso: un nombre y, si quieres, una fecha.",
                 "Agrega cada platillo: el nombre de quien lo cocinó, el nombre del platillo y una foto.",
                 "Imprime el cartel para votar, las tarjetas de mesa o las dos cosas.",

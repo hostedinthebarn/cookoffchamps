@@ -1,4 +1,4 @@
-import { logout, me, requestLogin, verifyLogin } from "./auth";
+import { logout, me, requestLogin, signInForm, verifyCode, verifyLogin } from "./auth";
 import { readOutbox } from "./email";
 import { addEntry, deleteEntry, updateEntry } from "./entries";
 import type { Env } from "./env";
@@ -38,7 +38,9 @@ const ROUTES: [string, string, Handler][] = [
     return json({ ok: row?.ok === 1 });
   }],
   ["POST", "/api/auth/login", requestLogin],
-  ["GET", "/api/auth/verify", verifyLogin],
+  ["GET", "/api/auth/verify", signInForm],
+  ["POST", "/api/auth/verify", verifyLogin],
+  ["POST", "/api/auth/code", verifyCode],
   ["POST", "/api/auth/logout", logout],
   ["GET", "/api/me", me],
   ["GET", "/api/dev/outbox", async (_r, env) => (await readOutbox(env)) ?? error(404, "Not found")],
