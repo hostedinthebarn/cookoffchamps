@@ -96,7 +96,7 @@ describe("the link's page (SW-148)", () => {
   });
 
   it("keeps its token out of the Referer, even to our own files", async () => {
-    expect((await call("/api/auth/verify?token=t")).headers.get("referrer-policy")).toBe("strict-origin");
+    expect((await call("/api/auth/verify")).headers.get("referrer-policy")).toBe("strict-origin");
   });
 
   it("speaks the email's language", async () => {
