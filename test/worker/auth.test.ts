@@ -90,7 +90,7 @@ describe("the link's page (SW-148)", () => {
   });
 
   it("has a button for browsers without JavaScript, and no inline script for the CSP to block", async () => {
-    const html = await (await call("/api/auth/verify?token=t")).text();
+    const html = await (await call("/api/auth/verify")).text();
     expect(html).toContain('<button type="submit">Log in</button>');
     expect(html).toContain('<script src="/signin.js" defer></script>');
   });
@@ -104,7 +104,7 @@ describe("the link's page (SW-148)", () => {
   });
 
   it("can't be made to carry someone else's HTML", async () => {
-    const html = await (await call(`/api/auth/verify?token=${encodeURIComponent('"><script>x</script>')}&next=${encodeURIComponent('/"><b>')}`)).text();
+    const html = await (await call(`/api/auth/verify?${new URLSearchParams({ token: '"><script>x</script>', next: '/"><b>' })}`)).text();
     expect(html).not.toContain("<script>x");
     expect(html).not.toContain("<b>");
   });
