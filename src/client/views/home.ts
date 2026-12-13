@@ -31,6 +31,40 @@ function codeForm(ctx: Ctx): HTMLElement {
   );
 }
 
+/** The emailed code, typed into the tab that asked for it: for an email opened in another browser or on a phone (SW-148). */
+function loginCodeForm(ctx: Ctx, email: string): HTMLElement {
+  const t = m().home;
+  const code = h("input", {
+    name: "loginCode",
+    class: "code-input",
+    inputmode: "numeric",
+    autocomplete: "one-time-code",
+    required: true,
+    maxlength: 7, // "123 456", as the email writes it
+  }) as HTMLInputElement;
+  const status = h("p", { class: "status", role: "status" });
+  return h(
+    "form",
+    {
+      class: "card",
+      id: "login-code",
+      onsubmit: async (e: Event) => {
+        e.preventDefault();
+        try {
+          await api("/api/auth/code", { method: "POST", body: { email, code: code.value } });
+        } catch (err) {
+          status.textContent = err instanceof ApiError ? errorText(err) : t.loginCodeFailed;
+          return;
+        }
+        await homeView(ctx);
+      },
+    },
+    h("label", {}, t.loginCodeLabel, code),
+    h("button", { type: "submit" }, t.loginWithCode),
+    status,
+  );
+}
+
 function loginForm(ctx: Ctx): HTMLElement {
   const t = m().home;
   const email = h("input", { type: "email", name: "email", required: true, autocomplete: "email" }) as HTMLInputElement;
@@ -47,6 +81,8 @@ function loginForm(ctx: Ctx): HTMLElement {
           // The login email comes in the language the app is showing (SW-27).
           await api("/api/auth/login", { method: "POST", body: { email: email.value, lang: lang() } });
           status.textContent = t.checkEmail(email.value);
+          document.getElementById("login-code")?.remove();
+          form.after(loginCodeForm(ctx, email.value));
         } catch (err) {
           status.textContent = err instanceof ApiError ? errorText(err) : t.sendFailed;
         }

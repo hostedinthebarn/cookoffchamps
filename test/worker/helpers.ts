@@ -30,11 +30,24 @@ export async function latestLink(email: string): Promise<string> {
   return match[0];
 }
 
+/** Opens an emailed link the way a browser does: loads its page, then posts the page's form. */
+export async function openLink(link: string): Promise<Response> {
+  const { pathname, search } = new URL(link);
+  const html = await (await call(pathname + search)).text();
+  const fields = [...html.matchAll(/name="(\w+)" value="([^"]*)"/g)].map((f) => [f[1]!, f[2]!.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))]);
+  return call(pathname, { method: "POST", body: new URLSearchParams(fields) });
+}
+
+/** The newest 6-digit code sent to `email`, as the email writes it ("123 456"). */
+export async function latestCode(email: string): Promise<string> {
+  const row = await env.DB.prepare("SELECT body FROM dev_outbox WHERE to_addr = ? ORDER BY id DESC LIMIT 1").bind(email).first<{ body: string }>();
+  return row!.body.match(/\b\d{3} \d{3}\b/)![0];
+}
+
 /** Logs in through the real magic-link flow and returns the session cookie. */
 export async function login(email: string): Promise<string> {
   await send("/api/auth/login", "POST", { email });
-  const link = new URL(await latestLink(email));
-  const res = await call(link.pathname + link.search);
+  const res = await openLink(await latestLink(email));
   const setCookie = res.headers.get("set-cookie")!;
   return setCookie.split(";")[0]!;
 }

@@ -9,7 +9,7 @@ import { sniffImageType } from "../../src/worker/photos";
 import { CSP } from "../../src/worker/security";
 import { MAX_CODE_MISSES } from "../../src/worker/public";
 import { verifyTurnstile } from "../../src/worker/turnstile";
-import { call, jpeg, ORIGIN, latestLink, login, makeEntry, makeEvent, send, SIGNATURES } from "./helpers";
+import { call, jpeg, ORIGIN, latestLink, login, makeEntry, makeEvent, openLink, send, SIGNATURES } from "./helpers";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -135,7 +135,7 @@ describe("safeNext", () => {
   it("refuses a backslash next on the verify link", async () => {
     await send("/api/auth/login", "POST", { email: "slash@example.com" });
     const link = new URL(await latestLink("slash@example.com"));
-    const res = await call(`/api/auth/verify?token=${link.searchParams.get("token")}&next=${encodeURIComponent("/\\evil.example")}`);
+    const res = await openLink(`${link.origin}/api/auth/verify?token=${link.searchParams.get("token")}&next=${encodeURIComponent("/\\evil.example")}`);
     expect(res.headers.get("location")).toBe("/");
   });
 });
@@ -311,7 +311,7 @@ describe("__Host- session cookie", () => {
   it("is set with the prefix's required attributes and no Domain", async () => {
     await send("/api/auth/login", "POST", { email: "host@example.com" });
     const link = new URL(await latestLink("host@example.com"));
-    const setCookie = (await call(link.pathname + link.search)).headers.get("set-cookie")!;
+    const setCookie = (await openLink(link.href)).headers.get("set-cookie")!;
     expect(setCookie.startsWith("__Host-cc_session=")).toBe(true);
     expect(setCookie).toContain("; Path=/;");
     expect(setCookie).toContain("; Secure");
