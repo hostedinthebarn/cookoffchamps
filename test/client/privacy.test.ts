@@ -58,6 +58,18 @@ describe("the privacy page", () => {
     }
   });
 
+  it("says social comments and YouTube are kept up to 30 days, in both languages (BIZ-239)", () => {
+    for (const [c, kept, within, note] of [
+      [en, "YouTube comments: up to 30 days.", "within 30 days", "2026-12-14: Social media comments and messages, YouTube included, are kept up to 30 days."],
+      [es, "Comentarios de YouTube: hasta 30 días.", "en un plazo de 30 días", "2026-12-14: Los comentarios y mensajes de redes sociales, incluidos los de YouTube, se guardan hasta 30 días."],
+    ] as const) {
+      const text = parse(privacyPage(c, versions)).body.textContent!;
+      expect(text).toContain(kept);
+      expect(text).toContain(within);
+      expect(text).toContain(note);
+    }
+  });
+
   it("tells people about the heard_from answer, in both languages, and doesn't call it anonymous (MKT-149)", () => {
     for (const [c, kept, keep, note] of [
       [en, "How you heard about us", "how-you-heard answers", "2026-12-07: Organizers can now tell us"],
@@ -68,7 +80,7 @@ describe("the privacy page", () => {
       expect(text).toContain(keep);
       expect(text).toContain(note);
       expect(text.toLowerCase()).not.toMatch(/anonym|anónim/);
-      expect(c.updated).toBe("2026-12-07");
+      expect(c.updated).toBe("2026-12-14");
     }
     // The Spanish uses the app's own word for the reveal and the answer buttons.
     const esText = es.sections.flatMap((s) => s.body).join(" ");
