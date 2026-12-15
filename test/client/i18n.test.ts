@@ -93,7 +93,9 @@ describe("the Spanish messages", () => {
       const english = leaves(en, args);
       expect(spanish).toHaveLength(english.length);
       // Names, like "English"/"Español", differ; nothing should be carried over word for word.
-      expect(spanish.filter((s, i) => s === english[i] && /[a-z]{3}/.test(s))).toEqual([]);
+      // Platform names (the heard-from answers, MKT-149) are the same in both languages.
+      const brands = ["Facebook", "Instagram", "YouTube", "Google"];
+      expect(spanish.filter((s, i) => s === english[i] && /[a-z]{3}/.test(s) && !brands.includes(s))).toEqual([]);
     }
   });
 

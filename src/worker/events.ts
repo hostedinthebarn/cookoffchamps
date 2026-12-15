@@ -118,6 +118,7 @@ export async function manageEvent(request: Request, env: Env, eventId: string): 
     judges: judges!.results,
     paperVotes: paper!.results,
     paperBallots: event.paper_ballots,
+    heardFrom: event.heard_from,
     // Scoring (SW-25): the criteria and settings, and who has scored what (rule 15).
     judging: {
       criteria: await listCriteria(env, eventId),

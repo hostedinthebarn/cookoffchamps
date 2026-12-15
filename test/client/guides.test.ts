@@ -86,6 +86,17 @@ describe("a guide's page", () => {
     }
   });
 
+  it("puts an app link in the cookie guide's short version, ahead of the closing one (MKT-154)", () => {
+    const d = doc(en, "cookie");
+    const link = d.querySelector(".guide-steps p a")!;
+    expect(link.getAttribute("href")).toBe("/?ref=guide-cookie");
+    expect(link.textContent).toBe("Run your own cookoff, free");
+    expect(d.querySelector(".guide-steps p")!.textContent).toBe("Rather not pass paper around? Guests can vote on their phones instead, free: Run your own cookoff, free.");
+    // The other guides, and the closing button, are untouched.
+    expect(doc(en, "pie").querySelector(".guide-steps p")).toBeNull();
+    expect(d.querySelector("#run-it a.button")!.getAttribute("href")).toBe("/?ref=guide-cookie");
+  });
+
   it("covers the advice each guide promises: blind voting, ties and kids", () => {
     for (const g of en.guides.filter((x) => x.id !== "sugar-cookies")) {
       const ids = g.sections.map((s) => s.id);

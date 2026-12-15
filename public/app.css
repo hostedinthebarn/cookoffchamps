@@ -878,3 +878,7 @@ main:has(.reveal) { max-width: none; padding-top: 0; padding-bottom: 0; }
   .sheet:last-child { break-after: auto; }
   .slips { grid-template-rows: repeat(3, minmax(0, 1fr)) auto; }
 }
+
+/* How they heard about us (MKT-149): six answer buttons, wrapping on a phone. */
+.heard-options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.heard-options button { margin: 0; }

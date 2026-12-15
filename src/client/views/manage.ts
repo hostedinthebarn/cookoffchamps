@@ -6,6 +6,7 @@ import { errorText, lang, m } from "../i18n";
 import { resizePhoto } from "../photo";
 import { renderQr } from "../qr";
 import { PRESET_NAMES } from "../../shared/foodTypes";
+import { HEARD_FROM } from "../../shared/heardFrom";
 import { formatScore } from "../../shared/scoring";
 import type { ManageEntry, ManageView, Totals } from "../types";
 import { chosenKind, kindChoice } from "./home";
@@ -723,6 +724,36 @@ export async function manageView(ctx: Ctx, eventId: string): Promise<() => void>
     );
   }
 
+  // After the reveal, the creator can say how they heard about us (MKT-149):
+  // optional, six fixed answers, no free text.
+  function heardSection(): HTMLElement {
+    const note = h("p", { role: "status", "data-testid": "heard-note" }, data.heardFrom ? t.heardSaved : "");
+    return h(
+      "section",
+      { class: "card", "data-testid": "heard-from" },
+      h("h2", {}, t.heardTitle),
+      h("p", {}, t.heardHint),
+      h("div", { class: "heard-options" }, ...HEARD_FROM.map((value) =>
+        h("button", {
+          type: "button",
+          class: data.heardFrom === value ? "" : "secondary",
+          "aria-pressed": data.heardFrom === value ? "true" : "false",
+          "data-testid": `heard-${value}`,
+          onclick: async () => {
+            try {
+              await api(`/api/events/${eventId}/heard-from`, { method: "PUT", body: { value } });
+              data.heardFrom = value;
+              draw();
+            } catch (err) {
+              note.textContent = errorText(err);
+            }
+          },
+        }, t.heardOptions[value]),
+      )),
+      note,
+    );
+  }
+
   function draw(): void {
     clearTimeout(peekTimer);
     mount(
@@ -734,6 +765,7 @@ export async function manageView(ctx: Ctx, eventId: string): Promise<() => void>
       statusControls(),
       data.event.status === "open" ? votesCast() : null,
       !isPro() && (data.event.status === "closed" || (data.event.status === "revealed" && data.paperVotes.length > 0)) ? paperSection() : null,
+      data.role === "creator" && data.event.status === "revealed" ? heardSection() : null,
       categoriesSection(),
       isPro() ? judgesSection() : null,
       isPro() ? judgingSection() : null,

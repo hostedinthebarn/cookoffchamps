@@ -80,12 +80,15 @@ export const es: Messages = {
     codePlaceholder: "p. ej. K7QM2X",
     go: "Ir",
     runningCookoff: "¿Vas a organizar un concurso?",
-    loginIntro: "Entra con tu correo. Te mandamos un enlace, así que no necesitas contraseña.",
+    loginIntro: "Entra con tu correo. Te mandamos un enlace y un código, así que no necesitas contraseña.",
     linkExpired: "Ese enlace ya venció o ya se usó. Pide uno nuevo.",
     emailLabel: "Correo ",
     emailMeLink: "Mándame un enlace",
     sending: "Enviando…",
     checkEmail: (email) => `Revisa ${email}: ahí está tu enlace para entrar. Funciona una sola vez y vence en 15 minutos.`,
+    loginCodeLabel: "¿Abriste el correo en otro lado? Escribe aquí su código de 6 dígitos ",
+    loginWithCode: "Entrar con el código",
+    loginCodeFailed: "No se pudo revisar el código. Inténtalo de nuevo.",
     sendFailed: "No se pudo enviar el enlace. Inténtalo de nuevo.",
     newCookoff: "Nuevo concurso",
     namePlaceholder: "Concurso de chili de la familia Bailey",
@@ -172,6 +175,11 @@ export const es: Messages = {
     paperCategory: (name, phone, paper) => `${name}: ${phone} por celular + ${paper} en papel`,
     paperWarn: (name, paper, handedOut) =>
       `${name}: ${paper} votos en papel, pero solo se repartieron ${handedOut} boletas. Revisa los conteos.`,
+    // Cómo supieron de nosotros (MKT-149)
+    heardTitle: "¿Cómo supiste de Cookoff Champs?",
+    heardHint: "Es opcional, y una sola respuesta por concurso. La guardamos con este concurso y se borra con él. Solo la usamos para ver qué formas de encontrarnos funcionan.",
+    heardOptions: { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", google: "Google", friend: "Una amistad", other: "Otro" },
+    heardSaved: "¡Gracias! Guardado.",
     paperSave: "Guardar votos en papel",
     paperSaved: "Votos en papel guardados.",
     noPhoto: "Sin foto",
@@ -327,6 +335,8 @@ export const es: Messages = {
 /** The server's errors, by code. In English the server's own message is shown. */
 export const esErrors: Record<ErrorCode, string> = {
   tooManyLinks: "Se mandaron demasiados enlaces. Espera un rato e inténtalo de nuevo.",
+  badLoginCode: "Ese código no es correcto o ya venció. Revísalo o pide otro correo.",
+  tooManyLoginCodes: "Probaste demasiados códigos. Espera unos minutos e inténtalo de nuevo.",
   loginRequired: "Primero inicia sesión.",
   emailFailed: "No se pudo enviar el correo. Inténtalo de nuevo.",
   eventNotFound: "No encontramos ese concurso.",
@@ -373,4 +383,6 @@ export const esErrors: Record<ErrorCode, string> = {
   paperLocked: "Los votos en papel se pueden agregar solo después de cerrar la votación y antes del anuncio de ganadores.",
   paperFamilyOnly: "Los votos en papel son solo para eventos familiares.",
   badCount: "Los conteos en papel son números enteros de 0 a 9999.",
+  notRevealed: "Puedes responder esto después de anunciar a los ganadores.",
+  badHeardFrom: "Elige una de las respuestas de la lista.",
 };

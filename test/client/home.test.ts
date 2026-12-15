@@ -55,6 +55,64 @@ describe("home, logged out", () => {
     expect(ctx.root.querySelector(".status")!.textContent).toContain("Check gary@example.com");
   });
 
+  it("signs in with the emailed code in the tab that asked (SW-148)", async () => {
+    const calls = fakeApi({ "GET /api/me": [401, {}], "POST /api/auth/login": { ok: true } });
+    const ctx = makeCtx();
+    document.body.append(ctx.root);
+    await homeView(ctx);
+    expect(ctx.root.querySelector("#login-code")).toBeNull();
+    fill(ctx.root, "email", "gary@example.com");
+    const login = ctx.root.querySelector<HTMLFormElement>("form#login")!;
+    submit(login);
+    await flush();
+    submit(login); // asking again replaces the form, so there's only ever one
+    await flush();
+    expect(ctx.root.querySelectorAll("#login-code").length).toBe(1);
+
+    const form = ctx.root.querySelector<HTMLFormElement>("#login-code")!;
+    expect(form.querySelector("input")!.getAttribute("autocomplete")).toBe("one-time-code");
+    fill(ctx.root, "email", "changed-my-mind@example.com"); // the code belongs to the address it was sent to
+    fill(form, "loginCode", "123 456");
+
+    fakeApi({ "POST /api/auth/code": [400, { error: "That code is wrong or has expired.", code: "badLoginCode" }] });
+    submit(form);
+    await flush();
+    expect(form.querySelector(".status")!.textContent).toBe("That code is wrong or has expired.");
+
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("offline"); }));
+    submit(form);
+    await flush();
+    expect(form.querySelector(".status")!.textContent).toBe("Couldn't check the code. Try again.");
+
+    expect(ctx.navigate).not.toHaveBeenCalled();
+    const after = fakeApi({ "POST /api/auth/code": { ok: true } });
+    submit(form);
+    await flush();
+    expect(after).toEqual([{ method: "POST", path: "/api/auth/code", body: { email: "gary@example.com", code: "123 456" } }]);
+    expect(ctx.navigate).toHaveBeenCalledWith("/"); // through the app, which handles a home page that won't load
+    expect(calls.some((c) => c.path === "/api/auth/code")).toBe(false);
+    ctx.root.remove();
+  });
+
+  it("ties the code to the address the email went to, even if the field is edited while it sends (SW-148)", async () => {
+    fakeApi({ "GET /api/me": [401, {}], "POST /api/auth/login": { ok: true } });
+    const ctx = makeCtx();
+    document.body.append(ctx.root);
+    await homeView(ctx);
+    fill(ctx.root, "email", "sent@example.com");
+    submit(ctx.root.querySelector<HTMLFormElement>("form#login")!);
+    fill(ctx.root, "email", "edited@example.com");
+    await flush();
+    expect(ctx.root.querySelector("#login .status")!.textContent).toContain("Check sent@example.com");
+    const form = ctx.root.querySelector<HTMLFormElement>("#login-code")!;
+    fill(form, "loginCode", "123456");
+    const calls = fakeApi({ "POST /api/auth/code": { ok: true } });
+    submit(form);
+    await flush();
+    expect(calls[0]!.body).toEqual({ email: "sent@example.com", code: "123456" });
+    ctx.root.remove();
+  });
+
   it("shows the server's error, or a generic one when offline", async () => {
     fakeApi({ "GET /api/me": [401, {}], "POST /api/auth/login": [400, { error: "A valid email address is required" }] });
     const ctx = makeCtx();

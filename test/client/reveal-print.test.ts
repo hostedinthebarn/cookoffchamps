@@ -21,6 +21,7 @@ function view(status: ManageView["event"]["status"], twoCategories = false): Man
     votesCast: [],
     paperVotes: [],
     paperBallots: null,
+    heardFrom: null,
     proPreview: true,
     judges: [],
     judging: { criteria: [], dropOutliers: true, showDishNames: false, peoplesChoice: true, grandChampion: false, cookComments: false, scored: [] },

@@ -39,6 +39,7 @@ function manage(status: ManageView["event"]["status"], overrides: Partial<Manage
     votesCast: [],
     paperVotes: [],
     paperBallots: null,
+    heardFrom: null,
     judges: [],
     judging,
     ...overrides,

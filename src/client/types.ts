@@ -1,3 +1,4 @@
+import type { HeardFrom } from "../shared/heardFrom";
 import type { Placing } from "../shared/ranking";
 import type { GrandChampion, ScorePlacing } from "../shared/scoring";
 
@@ -60,6 +61,8 @@ export interface ManageView {
   /** Paper counts per dish (SW-92), and how many ballots were handed out, if entered. */
   paperVotes: { entryId: string; count: number }[];
   paperBallots: number | null;
+  /** How the creator heard about us (MKT-149); null until answered. */
+  heardFrom: HeardFrom | null;
   judges: Judge[];
   judging: Judging;
 }

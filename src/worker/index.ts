@@ -1,4 +1,4 @@
-import { logout, me, requestLogin, verifyLogin } from "./auth";
+import { logout, me, requestLogin, signInForm, verifyCode, verifyLogin } from "./auth";
 import { readOutbox } from "./email";
 import { addEntry, deleteEntry, updateEntry } from "./entries";
 import type { Env } from "./env";
@@ -16,6 +16,7 @@ import {
   totals,
   updateEvent,
 } from "./events";
+import { setHeardFrom } from "./heardFrom";
 import { error, HttpError, json } from "./http";
 import { addJudge, judgePage, revokeJudge } from "./judges";
 import { addCriterion, applyPreset, deleteCriterion, submitScores, unlockScores, updateCriterion } from "./judging";
@@ -37,7 +38,9 @@ const ROUTES: [string, string, Handler][] = [
     return json({ ok: row?.ok === 1 });
   }],
   ["POST", "/api/auth/login", requestLogin],
-  ["GET", "/api/auth/verify", verifyLogin],
+  ["GET", "/api/auth/verify", signInForm],
+  ["POST", "/api/auth/verify", verifyLogin],
+  ["POST", "/api/auth/code", verifyCode],
   ["POST", "/api/auth/logout", logout],
   ["GET", "/api/me", me],
   ["GET", "/api/dev/outbox", async (_r, env) => (await readOutbox(env)) ?? error(404, "Not found")],
@@ -50,6 +53,7 @@ const ROUTES: [string, string, Handler][] = [
   ["POST", "/api/events/:id/status", setStatus],
   ["GET", "/api/events/:id/totals", totals],
   ["PUT", "/api/events/:id/paper", savePaper],
+  ["PUT", "/api/events/:id/heard-from", setHeardFrom],
   ["GET", "/api/events/:id/export.csv", exportResults],
   ["POST", "/api/events/:id/categories", addCategory],
   ["POST", "/api/events/:id/organizers", addOrganizer],

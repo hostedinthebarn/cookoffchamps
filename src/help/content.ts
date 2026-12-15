@@ -149,7 +149,7 @@ export const en: HelpContent = {
           a: [
             {
               steps: [
-                "Log in with your email address. We send you a link; there's no password.",
+                "Log in with your email address. We send you a link, and a 6-digit code in case you open the email somewhere else; there's no password.",
                 "Create the event: a name and, if you like, a date.",
                 "Add each dish: the cook's name, the dish name and a photo.",
                 "Print the voting poster, the tent cards, or both.",
@@ -377,7 +377,7 @@ export const en: HelpContent = {
           id: "organizer-data",
           q: "What do you store about organizers?",
           a: [
-            "Your email address and the events you run. Login links work once and expire after 15 minutes. Once you're logged in, you stay logged in on that browser for 30 days. After your event, Gary may email you once to ask how it went.",
+            "Your email address and the events you run. Login links work once and expire after 15 minutes. Once you're logged in, you stay logged in on that browser for 30 days. After your event, Gary may email you once to ask how it went. After the reveal you can also choose to tell us how you heard about Cookoff Champs: one answer per event, from a fixed list, kept with the event and deleted with it.",
           ],
         },
         {

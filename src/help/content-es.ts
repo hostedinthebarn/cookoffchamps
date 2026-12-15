@@ -107,7 +107,7 @@ export const es: HelpContent = {
           a: [
             {
               steps: [
-                "Entra con tu correo. Te mandamos un enlace; no hay contraseña.",
+                "Entra con tu correo. Te mandamos un enlace, con un código de 6 dígitos por si abres el correo en otro lado. No hay contraseña.",
                 "Crea el concurso: un nombre y, si quieres, una fecha.",
                 "Agrega cada platillo: el nombre de quien lo cocinó, el nombre del platillo y una foto.",
                 "Imprime el cartel para votar, las tarjetas de mesa o las dos cosas.",
@@ -337,7 +337,7 @@ export const es: HelpContent = {
           id: "organizer-data",
           q: "¿Qué guardan de quien organiza?",
           a: [
-            "Tu correo y los concursos que organizas. Los enlaces para entrar funcionan una sola vez y vencen en 15 minutos. Ya que entraste, tu sesión sigue abierta en ese navegador por 30 días. Después de tu concurso, Gary puede escribirte una sola vez para preguntarte cómo te fue.",
+            "Tu correo y los concursos que organizas. Los enlaces para entrar funcionan una sola vez y vencen en 15 minutos. Ya que entraste, tu sesión sigue abierta en ese navegador por 30 días. Después de tu concurso, Gary puede escribirte una sola vez para preguntarte cómo te fue. Después de anunciar a los ganadores también puedes decirnos, si quieres, cómo supiste de Cookoff Champs: una respuesta por concurso, de una lista fija, que se guarda con el concurso y se borra con él.",
           ],
         },
         {
