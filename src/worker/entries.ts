@@ -38,23 +38,33 @@ const TICKET_RE = /^[A-Z0-9-]{1,12}$/;
 
 /**
  * The raffle-ticket number from the form (rule 3), for a pro event: uppercased,
- * and empty means "not turned in yet". Unique within the event, so two dishes
- * can never answer to the same number. A family event has no tickets, and any
- * sent are ignored.
+ * and empty means "not turned in yet". A family event has no tickets, and any
+ * sent are ignored. Uniqueness within the event is checked by the write itself
+ * (FREE_TICKET), not here.
  */
-async function ticketFrom(env: Env, form: FormData, event: EventRow, entryId: string): Promise<string | null | undefined> {
+function ticketFrom(form: FormData, event: EventRow): string | null | undefined {
   if (event.kind !== "pro" || !form.has("ticket")) return undefined;
   const value = form.get("ticket");
   const ticket = typeof value === "string" ? value.trim().toUpperCase() : null;
   if (ticket === "") return null;
   if (ticket === null || !TICKET_RE.test(ticket)) throw new HttpError(400, "A ticket number is up to 12 letters, digits or dashes", "badTicket");
-  const clash = await env.DB.prepare(
-    "SELECT 1 FROM entries e JOIN categories c ON c.id = e.category_id WHERE c.event_id = ? AND e.ticket = ? AND e.id <> ?",
-  )
-    .bind(event.id, ticket, entryId)
-    .first();
-  if (clash) throw new HttpError(409, `Ticket ${ticket} is already on another dish`, "ticketTaken");
   return ticket;
+}
+
+/**
+ * SW-181: a ticket is unique within the event, so two dishes can never answer to
+ * the same number. The tickets hang off categories, so the database can't hold
+ * that rule as an index; each INSERT and UPDATE carries it as a condition
+ * instead. A single statement is atomic in D1, so two saves of the same number at
+ * the same moment can't both pass, as they could with a separate check first.
+ * Binds: ticket, event id, ticket, this entry's id.
+ */
+const FREE_TICKET = `(? IS NULL OR NOT EXISTS (
+  SELECT 1 FROM entries e JOIN categories c ON c.id = e.category_id
+  WHERE c.event_id = ? AND e.ticket = ? AND e.id <> ?))`;
+
+function ticketTaken(ticket: string): HttpError {
+  return new HttpError(409, `Ticket ${ticket} is already on another dish`, "ticketTaken");
 }
 
 /** POST /api/categories/:id/entries (form: cookName, dishName, photo?, ticket?) */
@@ -66,19 +76,25 @@ export async function addEntry(request: Request, env: Env, categoryId: string): 
   const cookName = requireText(form.get("cookName"), "cookName", 80);
   const dishName = dishFrom(form, event);
   const id = newId();
-  const ticket = (await ticketFrom(env, form, event, id)) ?? null;
+  const ticket = ticketFrom(form, event) ?? null;
   const photo = await photoFrom(form);
 
   const photoKey = photo ? await putPhoto(env, event.id, id, photo.file, photo.type) : null;
   // Numbers run on within the category: "Entry 3" matches tent card 3 (decision 11).
   const row = await env.DB.prepare(
     `INSERT INTO entries (id, category_id, number, cook_name, dish_name, photo_key, ticket)
-     VALUES (?, ?, (SELECT COALESCE(MAX(number), 0) + 1 FROM entries WHERE category_id = ?), ?, ?, ?, ?)
+     SELECT ?, ?, (SELECT COALESCE(MAX(number), 0) + 1 FROM entries WHERE category_id = ?), ?, ?, ?, ?
+     WHERE ${FREE_TICKET}
      RETURNING number`,
   )
-    .bind(id, categoryId, categoryId, cookName, dishName, photoKey, ticket)
+    .bind(id, categoryId, categoryId, cookName, dishName, photoKey, ticket, ticket, event.id, ticket, id)
     .first<{ number: number }>();
-  return json({ id, number: row!.number, photoKey, ticket }, 201);
+  if (!row) {
+    // Only a ticket clash stops the insert. Its photo was stored first, so take it back out.
+    if (photoKey) await env.PHOTOS.delete(photoKey);
+    throw ticketTaken(ticket!);
+  }
+  return json({ id, number: row.number, photoKey, ticket }, 201);
 }
 
 /** PATCH /api/entries/:id (form: cookName?, dishName?, photo?, ticket?) */
@@ -93,18 +109,24 @@ export async function updateEntry(request: Request, env: Env, entryId: string): 
 
   const cookName = form.has("cookName") ? requireText(form.get("cookName"), "cookName", 80) : current!.cook_name;
   const dishName = form.has("dishName") ? dishFrom(form, event) : current!.dish_name;
-  const sent = await ticketFrom(env, form, event, entryId);
+  const sent = ticketFrom(form, event);
   const ticket = sent === undefined ? current!.ticket : sent;
   const photo = await photoFrom(form);
-  let photoKey = current!.photo_key;
-  if (photo) {
-    photoKey = await putPhoto(env, event.id, entryId, photo.file, photo.type);
-    if (current!.photo_key) await env.PHOTOS.delete(current!.photo_key);
-  }
+  const photoKey = photo ? await putPhoto(env, event.id, entryId, photo.file, photo.type) : current!.photo_key;
 
-  await env.DB.prepare("UPDATE entries SET cook_name = ?, dish_name = ?, photo_key = ?, ticket = ? WHERE id = ?")
-    .bind(cookName, dishName, photoKey, ticket, entryId)
+  const result = await env.DB.prepare(
+    `UPDATE entries SET cook_name = ?, dish_name = ?, photo_key = ?, ticket = ? WHERE id = ? AND ${FREE_TICKET}`,
+  )
+    .bind(cookName, dishName, photoKey, ticket, entryId, ticket, event.id, ticket, entryId)
     .run();
+  if (result.meta.changes === 0) {
+    // The entry exists (entryEvent found it), so only a ticket clash stops the update.
+    // Keep the old photo and drop the new one.
+    if (photo) await env.PHOTOS.delete(photoKey!);
+    throw ticketTaken(ticket!);
+  }
+  // Only now is the old photo replaced for good.
+  if (photo && current!.photo_key) await env.PHOTOS.delete(current!.photo_key);
   return json({ ok: true, photoKey, ticket });
 }
 
