@@ -6,7 +6,7 @@ export interface Env {
   ASSETS: Fetcher;
   /** "log" keeps emails in the dev outbox; "resend" sends through Resend. */
   EMAIL_MODE: "log" | "resend";
-  /** Where links in emails point, e.g. https://cookoffchamps.com */
+  /** Where links in emails point, the site's public origin, from wrangler.jsonc */
   APP_ORIGIN: string;
   /** The sending address, on a domain verified in Resend. */
   EMAIL_FROM: string;

@@ -1,4 +1,5 @@
 import type { PrintablesContent } from "./content";
+import { SITE_HOST } from "../site";
 
 // The Spanish printables (SW-62), drafted by Claude like the rest of the Spanish
 // site and covered by the native-speaker review (SW-29). Same sheet ids and refs
@@ -23,7 +24,7 @@ export const es: PrintablesContent = {
   guideLink: "Lee la guía",
   allPrintables: "Todos los imprimibles",
   skipThePaper: "Olvídate del papel: los invitados votan en su teléfono y la app cuenta.",
-  runItFree: "Organiza tu propio concurso, gratis, en cookoffchamps.com",
+  runItFree: `Organiza tu propio concurso, gratis, en ${SITE_HOST}`,
   backToApp: "Ir a Cookoff Champs",
   partOf: "Parte de",
   sheets: [

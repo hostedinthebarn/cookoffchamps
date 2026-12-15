@@ -1,4 +1,5 @@
-import { escapeHtml, ORIGIN } from "../help/render";
+import { escapeHtml } from "../help/render";
+import { ORIGIN, PARENT_SITE_URL } from "../site";
 import { privacyFooterLink } from "../privacy/render";
 import type { PrintablesContent, Sheet } from "../printables/content";
 import { pdfPath } from "../printables/render";
@@ -135,7 +136,7 @@ ${(guide.stories ?? []).map((s) => `      <p class="muted guide-story">${escapeH
       </section>
     </main>
     <footer class="site-footer">
-      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="https://hostedinthebarn.com">Hosted in the Barn</a>
+      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">Hosted in the Barn</a>
     </footer>
   </body>
 </html>

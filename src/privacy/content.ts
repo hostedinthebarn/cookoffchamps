@@ -7,6 +7,8 @@
 // The heard_from line, "How long" addition and first dated note (MKT-149) are Counsel's MKT-148 wording; the Spanish needs a native-speaker read.
 // Not legal advice.
 
+import { CONTACT_EMAIL, PRIVACY_EMAIL } from "../site";
+
 export interface PrivacySection {
   id: string;
   title: string;
@@ -34,7 +36,7 @@ export interface PrivacyContent {
 }
 
 /** The address for privacy questions and requests; it must be routed to a real inbox. */
-export const PRIVACY_EMAIL = "privacy@cookoffchamps.com";
+export { PRIVACY_EMAIL };
 
 export const en: PrivacyContent = {
   lang: "en",
@@ -71,7 +73,7 @@ export const en: PrivacyContent = {
       id: "emails",
       title: "Emails from us",
       body: [
-        "We email organizers their login links, and co-organizers their invites. After your event, Gary, who built Cookoff Champs, may email you once from gary@cookoffchamps.com to ask how it went. If you reply that you'd rather not hear from us, we won't email you again. We don't add you to a mailing list or use your address for advertising.",
+        `We email organizers their login links, and co-organizers their invites. After your event, Gary, who built Cookoff Champs, may email you once from ${CONTACT_EMAIL} to ask how it went. If you reply that you'd rather not hear from us, we won't email you again. We don't add you to a mailing list or use your address for advertising.`,
       ],
     },
     {
@@ -114,7 +116,7 @@ export const en: PrivacyContent = {
       title: "Who else handles it",
       body: [
         "Cloudflare (hosting, storage, anti-bot check, visit counts) and Resend (email). They process it for us, not for themselves. We don't sell data.",
-        "Google handles the email Gary sends and receives from gary@cookoffchamps.com, including your reply if you write back.",
+        `Google handles the email Gary sends and receives from ${CONTACT_EMAIL}, including your reply if you write back.`,
         "Anthropic runs the AI that reads messages and comments on our social media accounts and writes Cindy's replies. It handles them only for us, not for its own purposes.",
         "We also read the analytics for our own social media accounts (Facebook, Instagram, YouTube and Pinterest) to see how our posts do. That's about our posts and holds nothing about the people who use the app.",
       ],
@@ -174,7 +176,7 @@ export const es: PrivacyContent = {
       id: "emails",
       title: "Correos que te enviamos",
       body: [
-        "A quien organiza le enviamos sus enlaces para entrar, y a quien coorganiza, su invitación. Después de tu concurso, Gary, quien creó Cookoff Champs, puede escribirte una sola vez desde gary@cookoffchamps.com para preguntarte cómo te fue. Si le respondes que prefieres que no te escriba, no te volvemos a escribir. No te agregamos a ninguna lista de correo ni usamos tu correo para publicidad.",
+        `A quien organiza le enviamos sus enlaces para entrar, y a quien coorganiza, su invitación. Después de tu concurso, Gary, quien creó Cookoff Champs, puede escribirte una sola vez desde ${CONTACT_EMAIL} para preguntarte cómo te fue. Si le respondes que prefieres que no te escriba, no te volvemos a escribir. No te agregamos a ninguna lista de correo ni usamos tu correo para publicidad.`,
       ],
     },
     {
@@ -217,7 +219,7 @@ export const es: PrivacyContent = {
       title: "Quién más lo maneja",
       body: [
         "Cloudflare (alojamiento, almacenamiento, verificación contra robots y conteo de visitas) y Resend (correo). Lo procesan por nosotros, no para sí mismos. No vendemos datos.",
-        "Google maneja el correo que Gary envía y recibe desde gary@cookoffchamps.com, incluida tu respuesta si le escribes.",
+        `Google maneja el correo que Gary envía y recibe desde ${CONTACT_EMAIL}, incluida tu respuesta si le escribes.`,
         "Anthropic hace funcionar la IA que lee los mensajes y comentarios de nuestras cuentas en redes sociales y escribe las respuestas de Cindy. Lo hace solo para nosotros, no para sus propios fines.",
         "También leemos las estadísticas de nuestras propias cuentas en redes sociales (Facebook, Instagram, YouTube y Pinterest) para ver cómo les va a nuestras publicaciones. Son datos sobre nuestras publicaciones y no incluyen nada sobre las personas que usan la app.",
       ],
