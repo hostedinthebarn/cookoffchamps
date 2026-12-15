@@ -74,7 +74,7 @@ export const en: PrintablesContent = {
   path: "/printables/",
   title: "Free cookoff printables",
   description:
-    "Free printable ballots and score sheets for a Thanksgiving pie contest, a Christmas cookie contest, a chili cookoff and a backyard BBQ cookoff. Letter-size PDFs.",
+    "Free printable ballots, judging sheets and tally sheets for your next cookoff or food contest. Letter-size PDFs.",
   intro: "Ballots, score sheets and tally sheets for your next contest. Free to print and share, no sign-up.",
   appHref: "/",
   downloadPdf: "Download the PDF",

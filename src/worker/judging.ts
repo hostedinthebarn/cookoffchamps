@@ -15,7 +15,7 @@ export const MAX_CRITERIA = 8;
 
 // Rule 8's starting points, taste weighted highest as in sanctioned judging.
 // Chili follows the chili cookoff criteria (aroma, color, consistency, taste,
-// aftertaste); BBQ the three KCBS ones. Names are added in the organizer's
+// aftertaste); BBQ is our own taste, tenderness and appearance, not a sanctioning body's. Names are added in the organizer's
 // language and are theirs to rename after that.
 const PRESETS: Record<PresetName, { en: string; es: string; weight: number }[]> = {
   chili: [

@@ -15,6 +15,7 @@ import {
   PRESET_NAMES,
   printableRefs,
 } from "../../src/shared/foodTypes";
+import { todayInTexas } from "../../src/stories/render";
 import { en as appEn } from "../../src/client/i18n/en";
 import { es as appEs } from "../../src/client/i18n/es";
 
@@ -74,9 +75,19 @@ describe("a food type's publish date", () => {
     expect(heldBack("2027-09-02", types).guideIds.size).toBe(0);
   });
 
-  it("holds nothing back when no food type has a date, which is today's registry", () => {
-    expect(heldBack("2026-11-24").sheetIds.size).toBe(0);
+  it("holds nothing back in today's registry: BBQ went live early (Gary 2026-12-14, SW-142)", () => {
     expect(FOOD_TYPES.some((t) => t.publishDate)).toBe(false);
+    expect(heldBack("2026-12-14").sheetIds.size).toBe(0);
+  });
+
+  it("flips on the Texas day, not the UTC day, at the midnight edge", () => {
+    // 2027-09-01 04:59 UTC is still 23:59 on the 31st in Texas (CDT, UTC-5); 05:00 UTC is midnight.
+    expect(heldBack(todayInTexas(new Date("2027-09-01T04:59:00Z")), types).sheetIds.has("tamales")).toBe(true);
+    expect(heldBack(todayInTexas(new Date("2027-09-01T05:00:00Z")), types).sheetIds.has("tamales")).toBe(false);
+  });
+
+  it("names no food in the printables index description, so a held-back one can't leak through it", () => {
+    for (const c of [printEn, printEs]) expect(c.description).not.toMatch(/bbq|barbacoa/i);
   });
 
   it("rejects a date that isn't YYYY-MM-DD", () => {
@@ -87,7 +98,7 @@ describe("a food type's publish date", () => {
     const held = { sheetIds: new Set(["bbq"]), guideIds: new Set(["bbq"]) };
     expect(liveSheets(printEn, held).sheets.map((s) => s.id)).toEqual(["pie", "cookie", "chili"]);
     expect(liveGuides(guidesEn, held).guides.map((g) => g.id)).toEqual(["pie", "cookie", "sugar-cookies", "chili"]);
-    expect(liveSheets(printEn, heldBack("2026-11-24")).sheets).toHaveLength(4);
+    expect(liveSheets(printEn, heldBack("2026-12-14")).sheets).toHaveLength(4);
   });
 });
 
