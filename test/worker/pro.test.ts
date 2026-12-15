@@ -1,8 +1,8 @@
 import { env } from "cloudflare:workers";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { requireKind } from "../../src/worker/access";
 import type { Env } from "../../src/worker/env";
-import { call, login, makeEntry, send } from "./helpers";
+import { call, jpeg, login, makeEntry, send } from "./helpers";
 
 // Pro events, part 1 (SW-25): the kind of event, raffle-ticket numbers and judges.
 // The tests run with PRO_PREVIEW "on" (vitest.config.ts).
@@ -132,6 +132,97 @@ describe("raffle-ticket numbers (rules 3 and 4)", () => {
     // Re-saving a dish with its own ticket isn't a clash.
     const own = (await manage(cookie, id)).entries.find((e) => e.ticket === "500")!;
     expect((await patchEntry(cookie, own.id, { ticket: "500" })).status).toBe(200);
+  });
+
+  // SW-181: the clash is refused by the write itself, so neither path can leave two dishes on one number.
+  it("refuses a clash when a ticket is edited onto a dish, and keeps the dish as it was", async () => {
+    const cookie = await login("edit-clash@example.com");
+    const { id, categoryId } = await makePro(cookie);
+    await addEntry(cookie, categoryId, { cookName: "A", ticket: "600" });
+    const other = await (await addEntry(cookie, categoryId, { cookName: "B", dishName: "Green", ticket: "601" })).json<{ id: string }>();
+    const res = await patchEntry(cookie, other.id, { dishName: "Changed", ticket: "600" });
+    expect(res.status).toBe(409);
+    expect(await res.json()).toMatchObject({ code: "ticketTaken" });
+    expect((await manage(cookie, id)).entries.find((e) => e.id === other.id)).toMatchObject({ ticket: "601", dishName: "Green" });
+  });
+
+  it("drops the new photo when a clash stops the save, on add and on edit", async () => {
+    const cookie = await login("photo-clash@example.com");
+    const { id, categoryId } = await makePro(cookie);
+    await addEntry(cookie, categoryId, { cookName: "A", ticket: "700" });
+    const stored = async () => (await env.PHOTOS.list({ prefix: `events/${id}/` })).objects.map((o) => o.key);
+
+    const form = new FormData();
+    form.set("cookName", "B");
+    form.set("ticket", "700");
+    form.set("photo", jpeg());
+    expect((await call(`/api/categories/${categoryId}/entries`, { method: "POST", cookie, body: form })).status).toBe(409);
+    expect(await stored()).toEqual([]);
+
+    const withPhoto = new FormData();
+    withPhoto.set("cookName", "C");
+    withPhoto.set("ticket", "701");
+    withPhoto.set("photo", jpeg());
+    const c = await (await call(`/api/categories/${categoryId}/entries`, { method: "POST", cookie, body: withPhoto })).json<{ id: string; photoKey: string }>();
+    const edit = new FormData();
+    edit.set("ticket", "700");
+    edit.set("photo", jpeg());
+    expect((await call(`/api/entries/${c.id}`, { method: "PATCH", cookie, body: edit })).status).toBe(409);
+    // The dish keeps its old photo, and the new one isn't left behind.
+    expect(await stored()).toEqual([c.photoKey]);
+  });
+
+  it("still answers 409 when removing the refused photo fails", async () => {
+    const cookie = await login("cleanup-fails@example.com");
+    const { categoryId } = await makePro(cookie);
+    await addEntry(cookie, categoryId, { cookName: "A", ticket: "750" });
+    const failing = vi.spyOn(env.PHOTOS, "delete").mockRejectedValue(new Error("R2 down"));
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const form = new FormData();
+      form.set("cookName", "B");
+      form.set("ticket", "750");
+      form.set("photo", jpeg());
+      const res = await call(`/api/categories/${categoryId}/entries`, { method: "POST", cookie, body: form });
+      expect(res.status).toBe(409);
+      expect(await res.json()).toMatchObject({ code: "ticketTaken" });
+      expect(failing).toHaveBeenCalled();
+    } finally {
+      failing.mockRestore();
+      quiet.mockRestore();
+    }
+  });
+
+  it("answers 404, not a clash, when the dish is deleted while it's being edited", async () => {
+    const cookie = await login("gone@example.com");
+    const { categoryId } = await makePro(cookie);
+    const entry = await (await addEntry(cookie, categoryId, { cookName: "A", ticket: "760" })).json<{ id: string }>();
+    // Delete the row between the edit's read and its write: the first UPDATE on entries runs after the read.
+    const prepare = env.DB.prepare.bind(env.DB);
+    const spy = vi.spyOn(env.DB, "prepare").mockImplementation((sql: string) => {
+      if (sql.startsWith("UPDATE entries")) {
+        spy.mockRestore();
+        return { bind: (...args: unknown[]) => ({ run: async () => {
+          await prepare("DELETE FROM entries WHERE id = ?").bind(entry.id).run();
+          return prepare(sql).bind(...args).run();
+        } }) } as unknown as D1PreparedStatement;
+      }
+      return prepare(sql);
+    });
+    const res = await patchEntry(cookie, entry.id, { ticket: "761" });
+    expect(res.status).toBe(404);
+    expect(await res.json()).toMatchObject({ code: "entryNotFound" });
+  });
+
+  it("lets only one of two saves at the same moment take a ticket", async () => {
+    const cookie = await login("race@example.com");
+    const { id, categoryId } = await makePro(cookie);
+    const results = await Promise.all([
+      addEntry(cookie, categoryId, { cookName: "A", ticket: "800" }),
+      addEntry(cookie, categoryId, { cookName: "B", ticket: "800" }),
+    ]);
+    expect(results.map((r) => r.status).sort()).toEqual([201, 409]);
+    expect((await manage(cookie, id)).entries.filter((e) => e.ticket === "800")).toHaveLength(1);
   });
 
   it("keeps family events as they were: a dish is required and tickets are ignored", async () => {
