@@ -75,20 +75,15 @@ describe("a food type's publish date", () => {
     expect(heldBack("2027-09-02", types).guideIds.size).toBe(0);
   });
 
-  it("holds only BBQ back in today's registry, until 2027-01-15 Texas time (SW-142)", () => {
-    expect(FOOD_TYPES.filter((t) => t.publishDate).map((t) => [t.id, t.publishDate])).toEqual([["bbq", "2027-01-15"]]);
-    const before = heldBack("2027-01-14");
-    expect([...before.sheetIds]).toEqual(["bbq"]);
-    expect([...before.guideIds]).toEqual(["bbq"]);
-    expect(heldBack("2027-01-15").sheetIds.size).toBe(0);
+  it("holds nothing back in today's registry: BBQ went live early (Gary 2026-12-14, SW-142)", () => {
+    expect(FOOD_TYPES.some((t) => t.publishDate)).toBe(false);
+    expect(heldBack("2026-12-14").sheetIds.size).toBe(0);
   });
 
   it("flips on the Texas day, not the UTC day, at the midnight edge", () => {
-    // 2027-01-15 05:59 UTC is still 23:59 on the 14th in Texas (CST, UTC-6); 06:00 UTC is midnight.
-    expect(heldBack(todayInTexas(new Date("2027-01-15T05:59:00Z"))).sheetIds.has("bbq")).toBe(true);
-    expect(heldBack(todayInTexas(new Date("2027-01-15T06:00:00Z"))).sheetIds.has("bbq")).toBe(false);
-    // The daily deploy at 11:15 UTC on the day itself publishes it.
-    expect(heldBack(todayInTexas(new Date("2027-01-15T11:15:00Z"))).sheetIds.size).toBe(0);
+    // 2027-09-01 04:59 UTC is still 23:59 on the 31st in Texas (CDT, UTC-5); 05:00 UTC is midnight.
+    expect(heldBack(todayInTexas(new Date("2027-09-01T04:59:00Z")), types).sheetIds.has("tamales")).toBe(true);
+    expect(heldBack(todayInTexas(new Date("2027-09-01T05:00:00Z")), types).sheetIds.has("tamales")).toBe(false);
   });
 
   it("names no food in the printables index description, so a held-back one can't leak through it", () => {
@@ -103,7 +98,7 @@ describe("a food type's publish date", () => {
     const held = { sheetIds: new Set(["bbq"]), guideIds: new Set(["bbq"]) };
     expect(liveSheets(printEn, held).sheets.map((s) => s.id)).toEqual(["pie", "cookie", "chili"]);
     expect(liveGuides(guidesEn, held).guides.map((g) => g.id)).toEqual(["pie", "cookie", "sugar-cookies", "chili"]);
-    expect(liveSheets(printEn, heldBack("2027-01-15")).sheets).toHaveLength(4);
+    expect(liveSheets(printEn, heldBack("2026-12-14")).sheets).toHaveLength(4);
   });
 });
 
