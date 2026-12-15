@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { requireKind } from "../../src/worker/access";
 import type { Env } from "../../src/worker/env";
 import { call, jpeg, login, makeEntry, send } from "./helpers";
@@ -170,6 +170,48 @@ describe("raffle-ticket numbers (rules 3 and 4)", () => {
     expect((await call(`/api/entries/${c.id}`, { method: "PATCH", cookie, body: edit })).status).toBe(409);
     // The dish keeps its old photo, and the new one isn't left behind.
     expect(await stored()).toEqual([c.photoKey]);
+  });
+
+  it("still answers 409 when removing the refused photo fails", async () => {
+    const cookie = await login("cleanup-fails@example.com");
+    const { categoryId } = await makePro(cookie);
+    await addEntry(cookie, categoryId, { cookName: "A", ticket: "750" });
+    const failing = vi.spyOn(env.PHOTOS, "delete").mockRejectedValue(new Error("R2 down"));
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const form = new FormData();
+      form.set("cookName", "B");
+      form.set("ticket", "750");
+      form.set("photo", jpeg());
+      const res = await call(`/api/categories/${categoryId}/entries`, { method: "POST", cookie, body: form });
+      expect(res.status).toBe(409);
+      expect(await res.json()).toMatchObject({ code: "ticketTaken" });
+      expect(failing).toHaveBeenCalled();
+    } finally {
+      failing.mockRestore();
+      quiet.mockRestore();
+    }
+  });
+
+  it("answers 404, not a clash, when the dish is deleted while it's being edited", async () => {
+    const cookie = await login("gone@example.com");
+    const { categoryId } = await makePro(cookie);
+    const entry = await (await addEntry(cookie, categoryId, { cookName: "A", ticket: "760" })).json<{ id: string }>();
+    // Delete the row between the edit's read and its write: the first UPDATE on entries runs after the read.
+    const prepare = env.DB.prepare.bind(env.DB);
+    const spy = vi.spyOn(env.DB, "prepare").mockImplementation((sql: string) => {
+      if (sql.startsWith("UPDATE entries")) {
+        spy.mockRestore();
+        return { bind: (...args: unknown[]) => ({ run: async () => {
+          await prepare("DELETE FROM entries WHERE id = ?").bind(entry.id).run();
+          return prepare(sql).bind(...args).run();
+        } }) } as unknown as D1PreparedStatement;
+      }
+      return prepare(sql);
+    });
+    const res = await patchEntry(cookie, entry.id, { ticket: "761" });
+    expect(res.status).toBe(404);
+    expect(await res.json()).toMatchObject({ code: "entryNotFound" });
   });
 
   it("lets only one of two saves at the same moment take a ticket", async () => {

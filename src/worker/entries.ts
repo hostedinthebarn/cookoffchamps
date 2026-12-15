@@ -67,6 +67,15 @@ function ticketTaken(ticket: string): HttpError {
   return new HttpError(409, `Ticket ${ticket} is already on another dish`, "ticketTaken");
 }
 
+/** Removes a photo the refused save had stored. Best effort: a failed delete only leaves an unlinked file, and the caller's real answer still goes back. */
+async function dropPhoto(env: Env, key: string): Promise<void> {
+  try {
+    await env.PHOTOS.delete(key);
+  } catch (err) {
+    console.error("photo cleanup failed", key, err);
+  }
+}
+
 /** POST /api/categories/:id/entries (form: cookName, dishName, photo?, ticket?) */
 export async function addEntry(request: Request, env: Env, categoryId: string): Promise<Response> {
   const email = await requireSession(request, env);
@@ -91,7 +100,7 @@ export async function addEntry(request: Request, env: Env, categoryId: string): 
     .first<{ number: number }>();
   if (!row) {
     // Only a ticket clash stops the insert. Its photo was stored first, so take it back out.
-    if (photoKey) await env.PHOTOS.delete(photoKey);
+    if (photoKey) await dropPhoto(env, photoKey);
     throw ticketTaken(ticket!);
   }
   return json({ id, number: row.number, photoKey, ticket }, 201);
@@ -120,9 +129,10 @@ export async function updateEntry(request: Request, env: Env, entryId: string): 
     .bind(cookName, dishName, photoKey, ticket, entryId, ticket, event.id, ticket, entryId)
     .run();
   if (result.meta.changes === 0) {
-    // The entry exists (entryEvent found it), so only a ticket clash stops the update.
-    // Keep the old photo and drop the new one.
-    if (photo) await env.PHOTOS.delete(photoKey!);
+    // A ticket clash, or the dish was deleted since it was read. Keep the old photo and drop the new one.
+    if (photo) await dropPhoto(env, photoKey!);
+    const still = await env.DB.prepare("SELECT 1 FROM entries WHERE id = ?").bind(entryId).first();
+    if (!still) throw new HttpError(404, "Entry not found", "entryNotFound");
     throw ticketTaken(ticket!);
   }
   // Only now is the old photo replaced for good.
