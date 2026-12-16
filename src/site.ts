@@ -1,6 +1,6 @@
 // The one place the site's own values live in code (SW-158; Gary, 2026-11-28: "we NEVER want to
 // hard code things like that"). Every page, email and date check reads them from here, and
-// test/site-config.test.ts fails if one of them appears as a literal anywhere else in src/.
+// test/client/site-config.test.ts fails if one of them appears as a literal anywhere else in src/.
 //
 // The Worker's deployment values (APP_ORIGIN, EMAIL_FROM) stay in wrangler.jsonc, because the
 // Worker reads them from its env; the build, which has no env, reads these. The same test
