@@ -166,8 +166,8 @@ async function respond(request: Request, env: Env, url: URL, isApi: boolean): Pr
 /**
  * The surfaces that link back to the home page with a ?ref=: the results page and
  * the reveal (SW-59), the QR codes on the printables (SW-62), the guides' closing links (SW-63)
- * the social posts, one ref per platform: fb, ig, yt, pin (BIZ-57), and links from our blog,
- * hostedinthebarn.com: blog (BLOG-35).
+ * the social posts, one ref per platform: fb, ig, yt, pin (BIZ-57), and links from our blog
+ * (the parent site): blog (BLOG-35).
  */
 const REFS = new Set([...printableRefs(), ...guideRefs(), "results", "reveal", "fb", "ig", "yt", "pin", "blog"]);
 

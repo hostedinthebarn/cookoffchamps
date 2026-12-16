@@ -1,3 +1,4 @@
+import { PRIVACY_EMAIL, SITE_HOST } from "../site";
 import type { HelpContent } from "./content";
 
 // The public Q&A in Spanish (SW-27): a translation of content.ts with the same
@@ -40,7 +41,7 @@ export const es: HelpContent = {
           id: "how-to-vote",
           q: "¿Cómo voto?",
           a: [
-            "Escanea el código QR del cartel o de la tarjeta de un platillo. No necesitas app ni cuenta. Si tu teléfono no lo escanea, entra a cookoffchamps.com y escribe el código de 6 caracteres del cartel. Luego toca tu platillo favorito en cada categoría.",
+            `Escanea el código QR del cartel o de la tarjeta de un platillo. No necesitas app ni cuenta. Si tu teléfono no lo escanea, entra a ${SITE_HOST} y escribe el código de 6 caracteres del cartel. Luego toca tu platillo favorito en cada categoría.`,
           ],
         },
         {
@@ -372,7 +373,7 @@ export const es: HelpContent = {
           id: "cook-data",
           q: "¿Qué guardan de quienes cocinan?",
           a: [
-            "El nombre que quien organiza escribe para cada platillo, el nombre del platillo y su foto. Los invitados no ven el nombre de quien cocinó hasta el anuncio de ganadores. Si cocinaste y quieres que quitemos tu nombre o tu foto, pídeselo a quien organiza o escribe a privacy@cookoffchamps.com.",
+            `El nombre que quien organiza escribe para cada platillo, el nombre del platillo y su foto. Los invitados no ven el nombre de quien cocinó hasta el anuncio de ganadores. Si cocinaste y quieres que quitemos tu nombre o tu foto, pídeselo a quien organiza o escribe a ${PRIVACY_EMAIL}.`,
           ],
         },
         {

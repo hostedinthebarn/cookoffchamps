@@ -1,4 +1,5 @@
-import { escapeHtml, ORIGIN } from "../help/render";
+import { escapeHtml } from "../help/render";
+import { ORIGIN, PARENT_SITE_URL, SITE_HOST } from "../site";
 import { privacyFooterLink } from "../privacy/render";
 import type { Part, PrintablesContent, Section, Sheet } from "./content";
 
@@ -33,7 +34,7 @@ function part(p: Part, foot: string): string {
   if (p.kind === "slips") {
     const slip = `<div class="slip"><p class="slip-title">${escapeHtml(p.heading)}</p>${p.lines
       .map((l) => `<p class="slip-line"><span>${escapeHtml(l)}</span><span class="blank">#</span></p>`)
-      .join("")}<p class="slip-url">cookoffchamps.com</p></div>`;
+      .join("")}<p class="slip-url">${SITE_HOST}</p></div>`;
     return `<section class="sheet slips">${slip.repeat(SLIPS_PER_PAGE)}${foot}</section>`;
   }
   if (p.kind === "scores") {
@@ -106,7 +107,7 @@ ${alternates}
 ${s.main}
     </main>
     <footer class="site-footer no-print">
-      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="https://hostedinthebarn.com">Hosted in the Barn</a>
+      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">Hosted in the Barn</a>
     </footer>
   </body>
 </html>
