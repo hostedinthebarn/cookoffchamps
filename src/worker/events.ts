@@ -118,7 +118,8 @@ export async function manageEvent(request: Request, env: Env, eventId: string): 
     judges: judges!.results,
     paperVotes: paper!.results,
     paperBallots: event.paper_ballots,
-    heardFrom: event.heard_from,
+    // The creator's answer (MKT-149): a co-organizer gets null, not the value.
+    heardFrom: role === "creator" ? event.heard_from : null,
     // Scoring (SW-25): the criteria and settings, and who has scored what (rule 15).
     judging: {
       criteria: await listCriteria(env, eventId),
