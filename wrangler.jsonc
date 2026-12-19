@@ -8,7 +8,8 @@
   "assets": {
     "directory": "public",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    // The Worker picks between the app shell and a 404 itself (page() in src/worker/index.ts, SW-204).
+    "not_found_handling": "none",
     "run_worker_first": true
   },
   // One public origin. workers.dev is off: magic links point at APP_ORIGIN, and

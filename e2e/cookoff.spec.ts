@@ -513,3 +513,12 @@ test("an emailed link survives a scanner, and the code signs in the tab that ask
   await expect(late.getByText("expired or was already used")).toBeVisible();
   await other.close();
 });
+
+test("built pages open, and a page that doesn't exist says so with a 404 (SW-204)", async ({ page, request }) => {
+  for (const path of ["/guides/thanksgiving-pie-contest/", "/help/", "/printables/pie-contest-ballot.pdf", "/robots.txt"]) {
+    expect([path, (await request.get(path)).status()]).toEqual([path, 200]);
+  }
+  const res = await page.goto("/guides/thanksgiving-pie-");
+  expect(res!.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+});
