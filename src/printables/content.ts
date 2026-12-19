@@ -142,7 +142,7 @@ export const en: PrintablesContent = {
       title: "Free Chili Cook-Off Ballot and Judging Sheet (PDF)",
       h1: "Free printable chili cook-off ballot and judging sheet",
       description:
-        "Print a free chili cook-off ballot and judging sheet, both in one PDF, or let guests vote on their phones. Free from Cookoff Champs.",
+        "Free printable chili cook-off ballot and judging sheet (PDF): score cards for guests, a sheet for the judges and a tally to count votes. Or vote by phone with a QR code.",
       intro:
         "One free PDF for a chili cook-off: ballots for the guests, a judging sheet for the judges and a tally sheet to count the votes.",
       sections: [
