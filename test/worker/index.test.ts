@@ -48,8 +48,9 @@ describe("worker routing", () => {
     }
   });
 
-  it("still serves the real pages and files", async () => {
-    for (const path of ["/guides/thanksgiving-pie-contest/", "/help/", "/printables/pie-contest-ballot.pdf", "/app.js", "/robots.txt"]) {
+  // Only files in git: CI runs these tests before the build. The built pages are checked in e2e.
+  it("still serves the site's own files", async () => {
+    for (const path of ["/app.css", "/favicon.svg", "/signin.js"]) {
       expect([path, (await call(path)).status]).toEqual([path, 200]);
     }
   });
