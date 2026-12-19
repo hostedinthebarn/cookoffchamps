@@ -45,6 +45,10 @@ describe("worker routing", () => {
     await visit("/guides/thanksgiving-pie-contest/?ref=pin");
     // Links from our blog posts (BLOG-35).
     await visit("/guides/thanksgiving-pie-contest/?ref=blog");
+    // Links to the sales landing page, in both languages (SW-41).
+    await visit("/welcome/?ref=fb");
+    await visit("/es/bienvenido/?ref=ig");
+    await visit("/welcome/?ref=blog");
     // Unknown refs, files that aren't pages and other methods aren't counted.
     await visit("/?ref=spam");
     await visit("/app.js?ref=fb");
@@ -69,11 +73,11 @@ describe("worker routing", () => {
     // A browser that mentions WhatsApp later on is a person opening the link, so it counts.
     await visit("/?ref=yt", { headers: { "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 WhatsApp/2.24.1" } });
     expect(await hits()).toEqual([
-      { ref: "blog", hits: 1 },
+      { ref: "blog", hits: 2 },
       { ref: "chili", hits: 1 },
-      { ref: "fb", hits: 1 },
+      { ref: "fb", hits: 2 },
       { ref: "guide-pie", hits: 1 },
-      { ref: "ig", hits: 2 },
+      { ref: "ig", hits: 3 },
       { ref: "pin", hits: 4 },
       { ref: "results", hits: 2 },
       { ref: "reveal", hits: 1 },

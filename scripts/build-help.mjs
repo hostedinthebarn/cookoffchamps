@@ -26,6 +26,8 @@ await build({
       `export { en as storiesEn } from "./src/stories/content.ts";`,
       `export { FOOD_TYPES, heldBack as foodHeldBack, liveSheets, liveGuides } from "./src/shared/foodTypes.ts";`,
       `export { qrSvg } from "./src/client/qr.ts";`,
+      `export { landingPage, landingPaths } from "./src/landing/render.ts";`,
+      `export { en as landingEn, es as landingEs } from "./src/landing/content.ts";`,
       `export { privacyPage } from "./src/privacy/render.ts";`,
       `export { en as privacyEn, es as privacyEs } from "./src/privacy/content.ts";`,
     ].join("\n"),
@@ -40,7 +42,7 @@ await build({
   outfile: tmp,
   logLevel: "warning",
 });
-const { helpPage, sitemap, robots, en, es, sheetPage, indexPage, printablePaths, printEn, printEs, guidePage, guidePaths, guidesEn, guidesEs, storyPage, storiesIndexPage, storyPaths, todayInTexas, publishedStories, withLiveStoryLinks, storiesEn, FOOD_TYPES, foodHeldBack, liveSheets, liveGuides, qrSvg, qrTarget, privacyPage, privacyEn, privacyEs } = await import(`${pathToFileURL(tmp).href}?t=${Date.now()}`);
+const { helpPage, sitemap, robots, en, es, sheetPage, indexPage, printablePaths, printEn, printEs, guidePage, guidePaths, guidesEn, guidesEs, storyPage, storiesIndexPage, storyPaths, todayInTexas, publishedStories, withLiveStoryLinks, storiesEn, FOOD_TYPES, foodHeldBack, liveSheets, liveGuides, qrSvg, qrTarget, privacyPage, privacyEn, privacyEs, landingPage, landingPaths, landingEn, landingEs } = await import(`${pathToFileURL(tmp).href}?t=${Date.now()}`);
 
 const versions = [en, es]; // English first: it's the x-default for search engines
 for (const content of versions) {
@@ -91,7 +93,11 @@ for (const story of liveStories.stories) write(story.path, storyPage(liveStories
 const privacyVersions = [privacyEn, privacyEs];
 for (const content of privacyVersions) write(content.path, privacyPage(content, privacyVersions));
 
-fs.writeFileSync(path.join(pub, "sitemap.xml"), sitemap([...printablePaths(printVersions), ...guidePaths(guideVersions), ...storyPaths(liveStories)]));
+// The sales landing page (SW-41): /welcome/ and /es/bienvenido/.
+const landingVersions = [landingEn, landingEs];
+for (const content of landingVersions) write(content.path, landingPage(content, landingVersions));
+
+fs.writeFileSync(path.join(pub, "sitemap.xml"), sitemap([...landingPaths(landingVersions), ...printablePaths(printVersions), ...guidePaths(guideVersions), ...storyPaths(liveStories)]));
 fs.writeFileSync(path.join(pub, "robots.txt"), robots());
 
 await build({
