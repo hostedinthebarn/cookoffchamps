@@ -1,3 +1,4 @@
+import { APP_PATHS } from "../shared/appPaths";
 import { ApiError } from "./api";
 import { h, mount } from "./dom";
 import { detectLang, errorText, langName, m, otherLang, setLang } from "./i18n";
@@ -18,13 +19,13 @@ export interface Ctx {
 export type View = (ctx: Ctx, ...params: string[]) => Promise<void | (() => void)>;
 
 const ROUTES: [RegExp, View][] = [
-  [/^\/$/, homeView],
-  [/^\/c\/([^/]+)$/, codeView],
-  [/^\/v\/([^/]+)$/, voteView],
-  [/^\/e\/([^/]+)$/, manageView],
-  [/^\/e\/([^/]+)\/reveal$/, revealView],
-  [/^\/e\/([^/]+)\/print\/(poster|cards)$/, printView],
-  [/^\/j\/([^/]+)$/, judgeView],
+  [APP_PATHS.home, homeView],
+  [APP_PATHS.code, codeView],
+  [APP_PATHS.vote, voteView],
+  [APP_PATHS.manage, manageView],
+  [APP_PATHS.reveal, revealView],
+  [APP_PATHS.print, printView],
+  [APP_PATHS.judge, judgeView],
 ];
 
 export function findRoute(path: string): { view: View; params: string[] } | null {

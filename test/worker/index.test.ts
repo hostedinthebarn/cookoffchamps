@@ -28,6 +28,32 @@ describe("worker routing", () => {
     expect(await res.text()).toContain("Cookoff Champs");
   });
 
+  it("answers 200 with the app shell for every address the app draws", async () => {
+    const shell = await (await call("/")).text();
+    for (const path of ["/c/K7QM2X", "/v/abc", "/v/abc?lang=es", "/e/abc", "/e/abc/reveal", "/e/abc/print/poster", "/e/abc/print/cards", "/j/abc"]) {
+      const res = await call(path);
+      expect([path, res.status]).toEqual([path, 200]);
+      expect(await res.text()).toBe(shell);
+    }
+  });
+
+  it("answers 404 for an address that is neither a page nor part of the app (SW-204)", async () => {
+    const shell = await (await call("/")).text();
+    // The first is the one Google flagged: Facebook shows a long link cut short.
+    for (const path of ["/guides/thanksgiving-pie-", "/made-up", "/guides/", "/e/", "/e/abc/print/flyers", "/package.json"]) {
+      const res = await call(path);
+      expect([path, res.status]).toEqual([path, 404]);
+      expect(res.headers.get("content-type")).toContain("text/html");
+      expect(await res.text()).toBe(shell); // the app draws its own "not found" page, with a link home
+    }
+  });
+
+  it("still serves the real pages and files", async () => {
+    for (const path of ["/guides/thanksgiving-pie-contest/", "/help/", "/printables/pie-contest-ballot.pdf", "/app.js", "/robots.txt"]) {
+      expect([path, (await call(path)).status]).toEqual([path, 200]);
+    }
+  });
+
   it("counts page visits from ref links, per source and day (SW-59, BIZ-60)", async () => {
     const hits = () =>
       env.DB.prepare("SELECT ref, hits FROM ref_counts ORDER BY ref").all<{ ref: string; hits: number }>().then((r) => r.results);
