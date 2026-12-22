@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ORIGIN, sitemap } from "../../src/help/render";
 import { en, es } from "../../src/landing/content";
-import { landingJsonLd, landingPage, landingPaths, OG_IMAGE } from "../../src/landing/render";
+import { landingJsonLd, landingPage, landingPaths } from "../../src/landing/render";
 
 const versions = [en, es];
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
@@ -34,10 +34,10 @@ describe("the sales landing page (SW-41)", () => {
     expect(doc.querySelector('link[hreflang="x-default"]')!.getAttribute("href")).toBe(`${ORIGIN}/welcome/`);
     expect(doc.querySelector("a.lang")!.getAttribute("href")).toBe("/es/bienvenido/");
     expect(meta(doc, 'meta[property="og:url"]')).toBe(`${ORIGIN}/welcome/`);
-    expect(meta(doc, 'meta[property="og:image"]')).toBe(`${ORIGIN}${OG_IMAGE}`);
+    expect(meta(doc, 'meta[property="og:image"]')).toBe(`${ORIGIN}${en.ogImage}`);
     expect(meta(doc, 'meta[property="og:image:width"]')).toBe("1200");
     expect(meta(doc, 'meta[name="twitter:card"]')).toBe("summary_large_image");
-    expect(meta(doc, 'meta[name="twitter:image"]')).toBe(`${ORIGIN}${OG_IMAGE}`);
+    expect(meta(doc, 'meta[name="twitter:image"]')).toBe(`${ORIGIN}${en.ogImage}`);
     expect(meta(doc, 'meta[property="og:locale"]')).toBe("en_US");
     expect(meta(parse(landingPage(es, versions)), 'meta[property="og:locale"]')).toBe("es_US");
     expect(parse(landingPage(es, versions)).documentElement.lang).toBe("es");
@@ -62,7 +62,7 @@ describe("the sales landing page (SW-41)", () => {
     const [app, faq] = JSON.parse(raw);
     expect(app["@type"]).toBe("SoftwareApplication");
     expect(app.url).toBe(`${ORIGIN}/welcome/`);
-    expect(app.image).toBe(`${ORIGIN}${OG_IMAGE}`);
+    expect(app.image).toBe(`${ORIGIN}${en.ogImage}`);
     expect(app.offers).toBeUndefined();
     expect(app.aggregateRating).toBeUndefined();
     expect(faq["@type"]).toBe("FAQPage");
@@ -101,10 +101,9 @@ describe("the sales landing page (SW-41)", () => {
     expect(xml).toContain(`<loc>${ORIGIN}/es/bienvenido/</loc>`);
   });
 
-  it("has a share image of the right size, kept in the deploy folder", () => {
-    const png = readFileSync(`public${OG_IMAGE}`);
-    expect(png.readUInt32BE(16)).toBe(1200);
-    expect(png.readUInt32BE(20)).toBe(630);
+  it("gives each language its own share image, beside its page", () => {
+    for (const c of [en, es]) expect(c.ogImage.startsWith(c.path)).toBe(true);
+    expect(en.ogImage).not.toBe(es.ogImage);
   });
 
   it("keeps the site address out of its source: it comes from ORIGIN", () => {

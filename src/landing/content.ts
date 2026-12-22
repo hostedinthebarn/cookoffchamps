@@ -55,6 +55,12 @@ export interface LandingContent {
   partOf: string;
   /** schema.org applicationCategory. */
   category: string;
+  /** The share image (built by scripts/build-og.mjs), beside the page. */
+  ogImage: string;
+  /** The share image's one-sentence line under the headline. */
+  ogTagline: string;
+  /** The share image's last line, after the product name. */
+  ogFoot: string;
 }
 
 export const en: LandingContent = {
@@ -105,6 +111,9 @@ export const en: LandingContent = {
   printablesHref: "/printables/",
   partOf: "Part of",
   category: "LifestyleApplication",
+  ogImage: "/welcome/og.png",
+  ogTagline: "Guests scan a QR code and vote blind, and you reveal the winners 3rd to 1st.",
+  ogFoot: "free for family cookoffs",
 };
 
 export const es: LandingContent = {
@@ -155,4 +164,7 @@ export const es: LandingContent = {
   printablesHref: "/es/imprimibles/",
   partOf: "Parte de",
   category: "LifestyleApplication",
+  ogImage: "/es/bienvenido/og.png",
+  ogTagline: "Tus invitados escanean un código QR y votan a ciegas, y tú anuncias a los ganadores del 3.º al 1.er lugar.",
+  ogFoot: "gratis para concursos familiares",
 };

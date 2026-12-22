@@ -34,3 +34,7 @@ export const PARENT_SITE_NAME = "Hosted in the Barn";
 
 /** The browser chrome color for each scheme (the page background in public/app.css). */
 export const THEME_COLORS = { light: "#fffaf3", dark: "#1a1310" } as const;
+
+/** The brand's text and accent colors (public/app.css --ink, --muted, --accent), for images drawn in code,
+ * such as the share image. SW-215 makes app.css read the same source. */
+export const BRAND_COLORS = { ink: "#2b1d14", muted: "#6b5544", accent: "#c2410c" } as const;

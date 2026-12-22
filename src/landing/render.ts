@@ -1,13 +1,12 @@
 import { escapeHtml, ORIGIN } from "../help/render";
 import { PARENT_SITE_NAME, PARENT_SITE_URL, SITE_NAME, THEME_COLORS } from "../site";
 import type { LandingContent } from "./content";
+import { OG_HEIGHT, OG_WIDTH } from "./og";
 
 // The sales landing page (SW-41) is plain HTML written at build time, like the help and story pages, so
 // search engines and link previews can read it. Everything from content.ts is escaped. The site's
 // address comes from ORIGIN, never from a literal here (tests guard it).
 
-/** The share image, 1200x630, rendered from scripts/og-landing.svg with `rsvg-convert -w 1200 -h 630`. */
-export const OG_IMAGE = "/og-landing.png";
 
 /** Every "<" is written as \u003c, so no text can close the script element or open a comment. */
 function ld(data: unknown): string {
@@ -27,7 +26,7 @@ export function landingJsonLd(content: LandingContent): string {
       inLanguage: content.lang,
       applicationCategory: content.category,
       operatingSystem: "Any (web browser)",
-      image: `${ORIGIN}${OG_IMAGE}`,
+      image: `${ORIGIN}${content.ogImage}`,
       publisher: { "@type": "Organization", name: PARENT_SITE_NAME, url: PARENT_SITE_URL },
     },
     {
@@ -50,7 +49,7 @@ function videoBlock(content: LandingContent): string {
 
 export function landingPage(content: LandingContent, versions: LandingContent[] = [content]): string {
   const url = `${ORIGIN}${content.path}`;
-  const image = `${ORIGIN}${OG_IMAGE}`;
+  const image = `${ORIGIN}${content.ogImage}`;
   const title = `${content.title} · ${SITE_NAME}`;
   const alternates = versions
     .map((v) => `    <link rel="alternate" hreflang="${escapeHtml(v.lang)}" href="${ORIGIN}${escapeHtml(v.path)}" />`)
@@ -76,8 +75,8 @@ ${alternates}
     <meta property="og:description" content="${escapeHtml(content.description)}" />
     <meta property="og:url" content="${escapeHtml(url)}" />
     <meta property="og:image" content="${escapeHtml(image)}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="${OG_WIDTH}" />
+    <meta property="og:image:height" content="${OG_HEIGHT}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(content.description)}" />

@@ -282,7 +282,14 @@ test("the sales page is real HTML at /welcome/, linked from the clean login scre
   const html = await raw.text();
   expect(html).toContain('"@type":"SoftwareApplication"');
   expect(html).toContain('<link rel="canonical" href="https://cookoffchamps.com/welcome/" />');
-  expect((await request.get("/og-landing.png")).status()).toBe(200);
+  // Each language's share image is built beside its page, 1200x630 (SW-41).
+  for (const image of ["/welcome/og.png", "/es/bienvenido/og.png"]) {
+    const png = await request.get(image);
+    expect(png.status()).toBe(200);
+    const bytes = await png.body();
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
+  }
+  expect(html).toContain('<meta property="og:image" content="https://cookoffchamps.com/welcome/og.png" />');
   expect((await request.get("/es/bienvenido/")).status()).toBe(200);
   expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>https://cookoffchamps.com/welcome/</loc>");
 
