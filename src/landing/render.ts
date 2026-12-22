@@ -1,4 +1,5 @@
 import { escapeHtml, ORIGIN } from "../help/render";
+import { PARENT_SITE_NAME, PARENT_SITE_URL, SITE_NAME, THEME_COLORS } from "../site";
 import type { LandingContent } from "./content";
 
 // The sales landing page (SW-41) is plain HTML written at build time, like the help and story pages, so
@@ -20,14 +21,14 @@ export function landingJsonLd(content: LandingContent): string {
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "Cookoff Champs",
+      name: SITE_NAME,
       description: content.description,
       url,
       inLanguage: content.lang,
       applicationCategory: content.category,
       operatingSystem: "Any (web browser)",
       image: `${ORIGIN}${OG_IMAGE}`,
-      publisher: { "@type": "Organization", name: "Hosted in the Barn", url: "https://hostedinthebarn.com" },
+      publisher: { "@type": "Organization", name: PARENT_SITE_NAME, url: PARENT_SITE_URL },
     },
     {
       "@context": "https://schema.org",
@@ -50,7 +51,7 @@ function videoBlock(content: LandingContent): string {
 export function landingPage(content: LandingContent, versions: LandingContent[] = [content]): string {
   const url = `${ORIGIN}${content.path}`;
   const image = `${ORIGIN}${OG_IMAGE}`;
-  const title = `${content.title} · Cookoff Champs`;
+  const title = `${content.title} · ${SITE_NAME}`;
   const alternates = versions
     .map((v) => `    <link rel="alternate" hreflang="${escapeHtml(v.lang)}" href="${ORIGIN}${escapeHtml(v.path)}" />`)
     .concat(`    <link rel="alternate" hreflang="x-default" href="${ORIGIN}${escapeHtml(versions[0]!.path)}" />`)
@@ -69,7 +70,7 @@ export function landingPage(content: LandingContent, versions: LandingContent[] 
     <link rel="canonical" href="${escapeHtml(url)}" />
 ${alternates}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Cookoff Champs" />
+    <meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />
     <meta property="og:locale" content="${content.lang === "es" ? "es_US" : "en_US"}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(content.description)}" />
@@ -81,8 +82,8 @@ ${alternates}
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(content.description)}" />
     <meta name="twitter:image" content="${escapeHtml(image)}" />
-    <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1310" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="${THEME_COLORS.light}" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="${THEME_COLORS.dark}" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -91,7 +92,7 @@ ${alternates}
   </head>
   <body class="help landing-page">
     <header class="masthead">
-      <a class="brand" href="${escapeHtml(content.appHref)}"><img src="/favicon.svg" alt="" width="34" height="34" />Cookoff Champs</a>
+      <a class="brand" href="${escapeHtml(content.appHref)}"><img src="/favicon.svg" alt="" width="34" height="34" />${escapeHtml(SITE_NAME)}</a>
       ${switches}
     </header>
     <main>
@@ -127,7 +128,7 @@ ${content.faqs.map((f) => `        <details class="faq card"><summary><h3>${esca
       </section>
     </main>
     <footer class="site-footer">
-      <a href="${escapeHtml(content.printablesHref)}">${escapeHtml(content.printablesLink)}</a> · <a href="${escapeHtml(content.helpHref)}">${escapeHtml(content.helpLink)}</a> · <a href="${escapeHtml(content.privacyHref)}">${escapeHtml(content.privacyLink)}</a> · ${escapeHtml(content.partOf)} <a href="https://hostedinthebarn.com">Hosted in the Barn</a>
+      <a href="${escapeHtml(content.printablesHref)}">${escapeHtml(content.printablesLink)}</a> · <a href="${escapeHtml(content.helpHref)}">${escapeHtml(content.helpLink)}</a> · <a href="${escapeHtml(content.privacyHref)}">${escapeHtml(content.privacyLink)}</a> · ${escapeHtml(content.partOf)} <a href="${escapeHtml(PARENT_SITE_URL)}">${escapeHtml(PARENT_SITE_NAME)}</a>
     </footer>
   </body>
 </html>
