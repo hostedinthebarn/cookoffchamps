@@ -276,6 +276,36 @@ test("the help page is plain HTML, linked from every page, and its filter works"
   expect(await sitemap.text()).toContain("<loc>https://cookoffchamps.com/help/</loc>");
 });
 
+test("the sales page is real HTML at /welcome/, linked from the clean login screen, and leads back to the login form (SW-41)", async ({ page, request }) => {
+  const raw = await request.get("/welcome/");
+  expect(raw.status()).toBe(200);
+  const html = await raw.text();
+  expect(html).toContain('"@type":"SoftwareApplication"');
+  expect(html).toContain('<link rel="canonical" href="https://cookoffchamps.com/welcome/" />');
+  // Each language's share image is built beside its page, 1200x630 (SW-41).
+  for (const image of ["/welcome/og.png", "/es/bienvenido/og.png"]) {
+    const png = await request.get(image);
+    expect(png.status()).toBe(200);
+    const bytes = await png.body();
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
+  }
+  expect(html).toContain('<meta property="og:image" content="https://cookoffchamps.com/welcome/og.png" />');
+  expect((await request.get("/es/bienvenido/")).status()).toBe(200);
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>https://cookoffchamps.com/welcome/</loc>");
+
+  // The login screen carries no ad copy, only a small link.
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "Cookoff Champs" })).toBeVisible();
+  await expect(page.getByText("Run your cookoff with voting")).toHaveCount(0);
+  await page.getByRole("link", { name: "What is Cookoff Champs?" }).click();
+  await expect(page).toHaveURL(/\/welcome\/$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Run your cookoff with voting on your guests' phones" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.getByRole("link", { name: "Start a free cookoff" }).first().click();
+  await expect(page).toHaveURL(/\/#login$/);
+  await expect(page.getByRole("button", { name: "Email me a link" })).toBeVisible();
+});
+
 test("the site works in Spanish: a phone set to Spanish, the switch, and the Spanish help page (SW-27)", async ({ browser, request }) => {
   const context = await browser.newContext({ locale: "es-MX" });
   const page = await context.newPage();

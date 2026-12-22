@@ -165,7 +165,7 @@ function createForm(ctx: Ctx, proPreview: boolean): HTMLElement {
   );
 }
 
-/** The brand, small, once logged in. (Logged out, the landing hero below takes its place.) */
+/** The brand, small, once logged in. (Logged out it is the same small brand; the sales page is /welcome/, SW-41.) */
 function hero(): HTMLElement {
   return h(
     "header",
@@ -176,29 +176,9 @@ function hero(): HTMLElement {
   );
 }
 
-/**
- * The logged-out landing hero (MKT-82, approved 2026-11-16): who it's for and what it does, the cost,
- * and one next step. Log in stays visible without scrolling (rule from 2026-11-13): a link at the top of
- * the hero, and "Start a cookoff" goes to the same login form.
- */
-function landingHero(): HTMLElement {
-  const t = m().home;
-  return h(
-    "header",
-    { class: "hero landing" },
-    h("a", { class: "hero-login", href: "#login" }, t.logIn),
-    logo(),
-    h("p", { class: "wordmark" }, "Cookoff Champs"),
-    h("h1", {}, t.headline),
-    h("p", { class: "lede" }, t.lede),
-    h("p", { class: "lede muted" }, t.costLine),
-    h(
-      "p",
-      { class: "hero-actions" },
-      h("a", { class: "button", href: "#login" }, t.startCookoff),
-      h("a", { class: "button secondary", href: "/help/#how-to-vote" }, t.howVotingWorks),
-    ),
-  );
+/** A small link from the login screen to the sales page, in the visitor's language. */
+function whatIsLink(): HTMLElement {
+  return h("p", { class: "muted what-is" }, h("a", { href: lang() === "es" ? "/es/bienvenido/" : "/welcome/" }, m().home.whatIs));
 }
 
 export async function homeView(ctx: Ctx): Promise<void> {
@@ -211,7 +191,8 @@ export async function homeView(ctx: Ctx): Promise<void> {
   }
 
   if (!email) {
-    mount(ctx.root, landingHero(), codeForm(ctx), loginForm(ctx));
+    // The login screen stays clean (Gary, 2026-10-27); the sales page is /welcome/ (SW-41).
+    mount(ctx.root, hero(), codeForm(ctx), loginForm(ctx), whatIsLink());
     return;
   }
 

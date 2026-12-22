@@ -24,3 +24,17 @@ export const CONTACT_EMAIL = `gary@${SITE_HOST}`;
 
 /** The zone the publish-date gate counts days in (SW-124). */
 export const SITE_TIME_ZONE = "America/Chicago";
+
+/** The product's name: page titles, the header brand, Open Graph and JSON-LD (Gary, 2026-12-22: "NEVER
+ * hard code anything that could be a variable"). */
+export const SITE_NAME = "Cookoff Champs";
+
+/** The parent brand's name, beside PARENT_SITE_URL in footers and as the JSON-LD publisher. */
+export const PARENT_SITE_NAME = "Hosted in the Barn";
+
+/** The browser chrome color for each scheme (the page background in public/app.css). */
+export const THEME_COLORS = { light: "#fffaf3", dark: "#1a1310" } as const;
+
+/** The brand's text and accent colors (public/app.css --ink, --muted, --accent), for images drawn in code,
+ * such as the share image. SW-215 makes app.css read the same source. */
+export const BRAND_COLORS = { ink: "#2b1d14", muted: "#6b5544", accent: "#c2410c" } as const;

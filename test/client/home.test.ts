@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { setLang } from "../../src/client/i18n";
 import { codeView, homeView } from "../../src/client/views/home";
 import { byText, fakeApi, fill, flush, makeCtx, submit } from "./helpers";
 
@@ -15,17 +16,22 @@ describe("home, logged out", () => {
     expect(byText(ctx.root, "h2", "Here to vote?")).toBeTruthy();
     expect(byText(ctx.root, "h2", "Running a cookoff?")).toBeTruthy();
     expect(ctx.root.querySelector(".error")).toBeNull();
-    // The landing hero (MKT-82), with the rosette as decoration only.
+    // The login screen stays clean (SW-41): the small brand, no ad copy, and a link to the sales page.
     const hero = ctx.root.querySelector(".hero")!;
-    expect(hero.classList.contains("compact")).toBe(false);
-    expect(hero.querySelector("h1")!.textContent).toBe("Run your cookoff with voting on your guests' phones");
-    expect(hero.querySelector(".wordmark")!.textContent).toBe("Cookoff Champs");
-    expect(hero.querySelector("img")!.getAttribute("alt")).toBe("");
-    // Log in is the hero's first element, and both it and "Start a cookoff" lead to the login form.
-    expect(hero.firstElementChild!.textContent).toBe("Log in");
-    expect(hero.querySelectorAll('a[href="#login"]').length).toBe(2);
+    expect(hero.classList.contains("compact")).toBe(true);
+    expect(ctx.root.querySelector(".hero.landing")).toBeNull();
     expect(ctx.root.querySelector("form#login")).toBeTruthy();
-    expect(hero.querySelector('a[href="/help/#how-to-vote"]')!.textContent).toBe("How voting works");
+    expect(ctx.root.querySelector(".what-is a")!.getAttribute("href")).toBe("/welcome/");
+    expect(ctx.root.querySelector(".what-is a")!.textContent).toBe("What is Cookoff Champs?");
+  });
+
+  it("links to the Spanish sales page in Spanish", async () => {
+    fakeApi({ "GET /api/me": [401, {}] });
+    setLang("es", false);
+    const ctx = makeCtx();
+    await homeView(ctx);
+    setLang("en", false);
+    expect(ctx.root.querySelector(".what-is a")!.getAttribute("href")).toBe("/es/bienvenido/");
   });
 
   it("says when a login link has expired", async () => {
