@@ -7,6 +7,8 @@
 // The heard_from line, "How long" addition and first dated note (MKT-149) are Counsel's MKT-148 wording; the Spanish needs a native-speaker read.
 // Not legal advice.
 
+import { CONTACT_EMAIL, PRIVACY_EMAIL } from "../site";
+
 export interface PrivacySection {
   id: string;
   title: string;
@@ -34,7 +36,7 @@ export interface PrivacyContent {
 }
 
 /** The address for privacy questions and requests; it must be routed to a real inbox. */
-export const PRIVACY_EMAIL = "privacy@cookoffchamps.com";
+export { PRIVACY_EMAIL };
 
 export const en: PrivacyContent = {
   lang: "en",
@@ -44,7 +46,7 @@ export const en: PrivacyContent = {
   linkText: "Privacy Policy",
   description: "What Cookoff Champs keeps about organizers, cooks and guests, for how long, and who else handles it.",
   updatedLabel: "Last updated",
-  updated: "2026-12-07",
+  updated: "2026-12-14",
   appHref: "/",
   helpLink: "Help and questions",
   helpHref: "/help/#privacy",
@@ -71,7 +73,7 @@ export const en: PrivacyContent = {
       id: "emails",
       title: "Emails from us",
       body: [
-        "We email organizers their login links, and co-organizers their invites. After your event, Gary, who built Cookoff Champs, may email you once from gary@cookoffchamps.com to ask how it went. If you reply that you'd rather not hear from us, we won't email you again. We don't add you to a mailing list or use your address for advertising.",
+        `We email organizers their login links, and co-organizers their invites. After your event, Gary, who built Cookoff Champs, may email you once from ${CONTACT_EMAIL} to ask how it went. If you reply that you'd rather not hear from us, we won't email you again. We don't add you to a mailing list or use your address for advertising.`,
       ],
     },
     {
@@ -91,14 +93,14 @@ export const en: PrivacyContent = {
       id: "social",
       title: "Our social media accounts",
       body: [
-        "When you comment on or message our Facebook, Instagram or YouTube accounts, we keep your username, what you wrote and our reply, so we can answer you and check our replies. Cindy, our AI assistant, writes some replies and tells you she's an AI. We delete our copy after 30 days. Those platforms keep their own copies under their own policies. We never sell these messages or use them for advertising.",
+        "When you comment on or message our Facebook, Instagram or YouTube accounts, we keep your username, what you wrote and our reply, so we can answer you and check our replies. Cindy, our AI assistant, writes some replies and tells you she's an AI. We delete our copy within 30 days. Those platforms keep their own copies under their own policies. We never sell these messages or use them for advertising.",
       ],
     },
     {
       id: "how-long",
       title: "How long",
       body: [
-        "Login links: 15 minutes. Sessions: 30 days. Vote cookie: one year. Scrambled IP addresses: a day at most. Events, votes, photos and how-you-heard answers: until the event's creator deletes it.",
+        "Login links: 15 minutes. Sessions: 30 days. Vote cookie: one year. Scrambled IP addresses: a day at most. Events, votes, photos and how-you-heard answers: until the event's creator deletes it. Comments and messages on our social media accounts: up to 30 days. YouTube comments: up to 30 days.",
       ],
     },
     {
@@ -114,7 +116,7 @@ export const en: PrivacyContent = {
       title: "Who else handles it",
       body: [
         "Cloudflare (hosting, storage, anti-bot check, visit counts) and Resend (email). They process it for us, not for themselves. We don't sell data.",
-        "Google handles the email Gary sends and receives from gary@cookoffchamps.com, including your reply if you write back.",
+        `Google handles the email Gary sends and receives from ${CONTACT_EMAIL}, including your reply if you write back.`,
         "Anthropic runs the AI that reads messages and comments on our social media accounts and writes Cindy's replies. It handles them only for us, not for its own purposes.",
         "We also read the analytics for our own social media accounts (Facebook, Instagram, YouTube and Pinterest) to see how our posts do. That's about our posts and holds nothing about the people who use the app.",
       ],
@@ -134,6 +136,7 @@ export const en: PrivacyContent = {
         "2026-11-27: Added \"Emails from us\" and Google under \"Who else handles it\". After an event, we may email the organizer once to ask how it went.",
         "2026-12-07: Organizers can now tell us how they heard about Cookoff Champs. It's optional, one answer per event, and it's deleted with the event.",
         "2026-12-07: Said that Anthropic handles social media messages only for us.",
+        "2026-12-14: Social media comments and messages, YouTube included, are kept up to 30 days.",
       ],
     },
   ],
@@ -147,7 +150,7 @@ export const es: PrivacyContent = {
   linkText: "Política de privacidad",
   description: "Qué guarda Cookoff Champs de quien organiza, quien cocina y los invitados, por cuánto tiempo y quién más lo maneja.",
   updatedLabel: "Última actualización",
-  updated: "2026-12-07",
+  updated: "2026-12-14",
   appHref: "/?lang=es",
   helpLink: "Ayuda y preguntas",
   helpHref: "/es/ayuda/#privacy",
@@ -174,7 +177,7 @@ export const es: PrivacyContent = {
       id: "emails",
       title: "Correos que te enviamos",
       body: [
-        "A quien organiza le enviamos sus enlaces para entrar, y a quien coorganiza, su invitación. Después de tu concurso, Gary, quien creó Cookoff Champs, puede escribirte una sola vez desde gary@cookoffchamps.com para preguntarte cómo te fue. Si le respondes que prefieres que no te escriba, no te volvemos a escribir. No te agregamos a ninguna lista de correo ni usamos tu correo para publicidad.",
+        `A quien organiza le enviamos sus enlaces para entrar, y a quien coorganiza, su invitación. Después de tu concurso, Gary, quien creó Cookoff Champs, puede escribirte una sola vez desde ${CONTACT_EMAIL} para preguntarte cómo te fue. Si le respondes que prefieres que no te escriba, no te volvemos a escribir. No te agregamos a ninguna lista de correo ni usamos tu correo para publicidad.`,
       ],
     },
     {
@@ -194,14 +197,14 @@ export const es: PrivacyContent = {
       id: "social",
       title: "Nuestras cuentas en redes sociales",
       body: [
-        "Cuando comentas o nos escribes en nuestras cuentas de Facebook, Instagram o YouTube, guardamos tu nombre de usuario, lo que escribiste y nuestra respuesta, para poder contestarte y revisar nuestras respuestas. Cindy, nuestra asistente de IA, escribe algunas respuestas y te dice que es una IA. Borramos nuestra copia después de 30 días. Esas plataformas guardan sus propias copias según sus propias políticas. Nunca vendemos estos mensajes ni los usamos para publicidad.",
+        "Cuando comentas o nos escribes en nuestras cuentas de Facebook, Instagram o YouTube, guardamos tu nombre de usuario, lo que escribiste y nuestra respuesta, para poder contestarte y revisar nuestras respuestas. Cindy, nuestra asistente de IA, escribe algunas respuestas y te dice que es una IA. Borramos nuestra copia en un plazo de 30 días. Esas plataformas guardan sus propias copias según sus propias políticas. Nunca vendemos estos mensajes ni los usamos para publicidad.",
       ],
     },
     {
       id: "how-long",
       title: "Por cuánto tiempo",
       body: [
-        "Enlaces de acceso: 15 minutos. Sesiones: 30 días. Cookie del voto: un año. Direcciones IP codificadas: un día como máximo. Concursos, votos, fotos y respuestas sobre cómo supiste de nosotros: hasta que quien creó el concurso lo borre.",
+        "Enlaces de acceso: 15 minutos. Sesiones: 30 días. Cookie del voto: un año. Direcciones IP codificadas: un día como máximo. Concursos, votos, fotos y respuestas sobre cómo supiste de nosotros: hasta que quien creó el concurso lo borre. Comentarios y mensajes en nuestras cuentas de redes sociales: hasta 30 días. Comentarios de YouTube: hasta 30 días.",
       ],
     },
     {
@@ -217,7 +220,7 @@ export const es: PrivacyContent = {
       title: "Quién más lo maneja",
       body: [
         "Cloudflare (alojamiento, almacenamiento, verificación contra robots y conteo de visitas) y Resend (correo). Lo procesan por nosotros, no para sí mismos. No vendemos datos.",
-        "Google maneja el correo que Gary envía y recibe desde gary@cookoffchamps.com, incluida tu respuesta si le escribes.",
+        `Google maneja el correo que Gary envía y recibe desde ${CONTACT_EMAIL}, incluida tu respuesta si le escribes.`,
         "Anthropic hace funcionar la IA que lee los mensajes y comentarios de nuestras cuentas en redes sociales y escribe las respuestas de Cindy. Lo hace solo para nosotros, no para sus propios fines.",
         "También leemos las estadísticas de nuestras propias cuentas en redes sociales (Facebook, Instagram, YouTube y Pinterest) para ver cómo les va a nuestras publicaciones. Son datos sobre nuestras publicaciones y no incluyen nada sobre las personas que usan la app.",
       ],
@@ -237,6 +240,7 @@ export const es: PrivacyContent = {
         "2026-11-27: Agregamos \"Correos que te enviamos\" y a Google en \"Quién más lo maneja\". Después de un concurso, podemos escribirle una sola vez a quien organizó para preguntarle cómo le fue.",
         "2026-12-07: Quien organiza ahora puede decirnos cómo supo de Cookoff Champs. Es opcional, una respuesta por concurso, y se borra con el concurso.",
         "2026-12-07: Aclaramos que Anthropic trata los mensajes de redes sociales solo para nosotros.",
+        "2026-12-14: Los comentarios y mensajes de redes sociales, incluidos los de YouTube, se guardan hasta 30 días.",
       ],
     },
   ],

@@ -95,6 +95,18 @@ describe("heard_from", () => {
     expect((await stored(id))?.heard_from).toBeNull();
   });
 
+  it("is returned to the creator only: a co-organizer's GET has no value (SW-178)", async () => {
+    const { host, id } = await revealedEvent();
+    expect((await put(id, "friend", host)).status).toBe(200);
+    const coEmail = `co-${crypto.randomUUID()}@example.com`;
+    await send(`/api/events/${id}/organizers`, "POST", { email: coEmail }, host);
+    const co = await login(coEmail);
+    const fromCo = (await (await call(`/api/events/${id}`, { cookie: co })).json()) as { heardFrom: unknown };
+    expect(fromCo.heardFrom).toBeNull();
+    const fromHost = (await (await call(`/api/events/${id}`, { cookie: host })).json()) as { heardFrom: unknown };
+    expect(fromHost.heardFrom).toBe("friend");
+  });
+
   it("is checked by the database too: the CHECK refuses a value outside the list", async () => {
     const { id } = await revealedEvent();
     await expect(env.DB.prepare("UPDATE events SET heard_from = 'twitter' WHERE id = ?").bind(id).run()).rejects.toThrow();

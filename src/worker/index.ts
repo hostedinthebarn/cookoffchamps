@@ -1,3 +1,4 @@
+import { isAppPath } from "../shared/appPaths";
 import { logout, me, requestLogin, signInForm, verifyCode, verifyLogin } from "./auth";
 import { readOutbox } from "./email";
 import { addEntry, deleteEntry, updateEntry } from "./entries";
@@ -129,7 +130,7 @@ export async function route(request: Request, env: Env): Promise<Response> {
 // Every request reaches the Worker first (run_worker_first in wrangler.jsonc), so
 // www and plain http can redirect to the one origin that magic links and
 // Turnstile are set up for, and every response gets the security headers. Paths
-// outside /api/ are then served from public/ by the assets binding.
+// outside /api/ are then served from public/ by the assets binding, or by the app shell (page()).
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -151,7 +152,7 @@ async function respond(request: Request, env: Env, url: URL, isApi: boolean): Pr
       if (pins) return pins;
     }
     await countRef(request, env, url);
-    return env.ASSETS.fetch(request);
+    return page(request, env, url);
   }
   if (isCrossSite(request)) return error(403, "Cross-site request refused");
   try {
@@ -164,10 +165,22 @@ async function respond(request: Request, env: Env, url: URL, isApi: boolean): Pr
 }
 
 /**
+ * A file from public/, or the app shell. The shell goes out with a 200 only for an address the app draws; any other
+ * address gets it with a 404, so people still see the app's "not found" page and search engines get a true answer.
+ */
+async function page(request: Request, env: Env, url: URL): Promise<Response> {
+  const asset = await env.ASSETS.fetch(request);
+  if (asset.status !== 404) return asset;
+  // A fresh request, so a browser's If-None-Match can't turn the shell into an empty 304.
+  const shell = await env.ASSETS.fetch(new Request(new URL("/", url), { method: request.method }));
+  return new Response(shell.body, { status: isAppPath(url.pathname) ? 200 : 404, headers: shell.headers });
+}
+
+/**
  * The surfaces that link back to the home page with a ?ref=: the results page and
  * the reveal (SW-59), the QR codes on the printables (SW-62), the guides' closing links (SW-63)
- * the social posts, one ref per platform: fb, ig, yt, pin (BIZ-57), and links from our blog,
- * hostedinthebarn.com: blog (BLOG-35).
+ * the social posts, one ref per platform: fb, ig, yt, pin (BIZ-57), and links from our blog
+ * (the parent site): blog (BLOG-35).
  */
 const REFS = new Set([...printableRefs(), ...guideRefs(), "results", "reveal", "fb", "ig", "yt", "pin", "blog"]);
 

@@ -1,4 +1,5 @@
-import { escapeHtml, ORIGIN } from "../help/render";
+import { escapeHtml } from "../help/render";
+import { ORIGIN, PARENT_SITE_URL, SITE_TIME_ZONE } from "../site";
 import { privacyFooterLink } from "../privacy/render";
 import type { Part, StoriesContent, Story } from "./content";
 
@@ -63,7 +64,7 @@ function head(title: string, description: string, url: string, type: string, ext
 
 function foot(content: StoriesContent): string {
   return `    <footer class="site-footer">
-      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="https://hostedinthebarn.com">Hosted in the Barn</a>
+      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">Hosted in the Barn</a>
     </footer>
   </body>
 </html>
@@ -110,10 +111,10 @@ export function storyPaths(content: StoriesContent): string[] {
 // its PR open (open PRs get left behind or merged by accident). The build leaves out every story
 // whose datePublished is still ahead, and the daily scheduled deploy (ci.yml) publishes it on the day.
 
-/** Today's date in Texas (America/Chicago) as YYYY-MM-DD, the day each datePublished is compared with. */
+/** Today's date in the site's time zone (SITE_TIME_ZONE) as YYYY-MM-DD, the day each datePublished is compared with. */
 export function todayInTexas(now: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Chicago",
+    timeZone: SITE_TIME_ZONE,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

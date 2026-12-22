@@ -1,3 +1,4 @@
+import { PRIVACY_EMAIL, SITE_HOST } from "../site";
 // The public Q&A (SW-24), approved by Gary 2026-10-26. Words live here, apart
 // from the page template; the Spanish version (SW-27) is content-es.ts, a
 // translation with the same sections and question ids, so an answer's #anchor
@@ -84,7 +85,7 @@ export const en: HelpContent = {
           id: "how-to-vote",
           q: "How do I vote?",
           a: [
-            "Scan the QR code on the poster or on a dish's tent card. No app, no account. If your phone won't scan, go to cookoffchamps.com and type the 6-character code from the poster. Then tap your favorite dish in each category.",
+            `Scan the QR code on the poster or on a dish's tent card. No app, no account. If your phone won't scan, go to ${SITE_HOST} and type the 6-character code from the poster. Then tap your favorite dish in each category.`,
           ],
         },
         {
@@ -412,7 +413,7 @@ export const en: HelpContent = {
           id: "cook-data",
           q: "What do you store about cooks?",
           a: [
-            "The name the organizer types in for each dish, the dish name and its photo. Guests don't see the cook's name until the reveal. If you're a cook and want your name or photo taken down, ask the organizer, or email privacy@cookoffchamps.com.",
+            `The name the organizer types in for each dish, the dish name and its photo. Guests don't see the cook's name until the reveal. If you're a cook and want your name or photo taken down, ask the organizer, or email ${PRIVACY_EMAIL}.`,
           ],
         },
         {

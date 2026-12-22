@@ -140,6 +140,6 @@ describe("GET /pins/", () => {
     await upload({ pins: [pin()] });
     const res = await call("/pins/pins.json");
     expect(await res.text()).not.toContain("2026-11-28-pin-10");
-    expect((await call("/pins/")).status).toBe(200); // the app shell, like any unknown page
+    expect((await call("/pins/")).status).toBe(404); // like any unknown page
   });
 });

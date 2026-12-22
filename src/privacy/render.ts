@@ -1,4 +1,5 @@
-import { escapeHtml, ORIGIN } from "../help/render";
+import { escapeHtml } from "../help/render";
+import { ORIGIN, PARENT_SITE_URL } from "../site";
 import { en, es, type PrivacyContent } from "./content";
 
 // The privacy page (BIZ-38) is plain HTML written at build time, like the help
@@ -59,7 +60,7 @@ ${content.sections
       <p><a href="${escapeHtml(content.helpHref)}">${escapeHtml(content.helpLink)}</a></p>
     </main>
     <footer class="site-footer">
-      ${escapeHtml(content.partOf)} <a href="https://hostedinthebarn.com">Hosted in the Barn</a>
+      ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">Hosted in the Barn</a>
     </footer>
   </body>
 </html>

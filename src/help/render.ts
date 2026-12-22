@@ -1,10 +1,11 @@
+import { ORIGIN, PARENT_SITE_URL } from "../site";
 import type { Block, HelpContent, Question } from "./content";
 
 // The public help pages are plain HTML written at build time (SW-24), not drawn
 // by the app's JavaScript, so search engines and link previews can read them.
 // Everything that comes from content.ts is escaped.
 
-export const ORIGIN = "https://cookoffchamps.com";
+export { ORIGIN };
 
 export function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -107,7 +108,7 @@ ${s.id === "privacy" ? `        <p>${escapeHtml(content.privacyNote)} <a href="$
       <p><a class="button" href="${escapeHtml(content.appHref)}">${escapeHtml(content.backToApp)}</a></p>
     </main>
     <footer class="site-footer">
-      <a href="${escapeHtml(content.printablesHref)}">${escapeHtml(content.printablesLink)}</a> · <a href="${escapeHtml(content.privacyHref)}">${escapeHtml(content.privacyLink)}</a> · ${content.guides.map((g) => `<a href="${escapeHtml(g.href)}">${escapeHtml(g.text)}</a>`).join(" · ")} · <a href="/third-party-notices.txt">${escapeHtml(content.noticesLink)}</a> · ${escapeHtml(content.partOf)} <a href="https://hostedinthebarn.com">Hosted in the Barn</a>
+      <a href="${escapeHtml(content.printablesHref)}">${escapeHtml(content.printablesLink)}</a> · <a href="${escapeHtml(content.privacyHref)}">${escapeHtml(content.privacyLink)}</a> · ${content.guides.map((g) => `<a href="${escapeHtml(g.href)}">${escapeHtml(g.text)}</a>`).join(" · ")} · <a href="/third-party-notices.txt">${escapeHtml(content.noticesLink)}</a> · ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">Hosted in the Barn</a>
     </footer>
   </body>
 </html>
