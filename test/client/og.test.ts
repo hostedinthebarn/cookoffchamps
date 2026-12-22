@@ -20,9 +20,7 @@ describe("the landing share image (SW-41)", () => {
     const es3 = headlineLines(es.headline);
     expect(es3.lines.length).toBeLessThanOrEqual(3);
     expect(es3.size).toBeLessThan(54);
-    const long = headlineLines("word ".repeat(60));
-    expect(long.size).toBe(40);
-    expect(long.lines.length).toBeGreaterThan(3);
+    expect(() => headlineLines("word ".repeat(60))).toThrow(/shorten it to fit 3/);
   });
 
   it("steps the footer down when it's long, and stops at the smallest size", () => {
@@ -50,7 +48,7 @@ describe("the landing share image (SW-41)", () => {
   });
 
   it("escapes the words it draws", () => {
-    const svg = ogImageSvg({ ...en, headline: "Pie & <chili>", ogTagline: "a \"quote\"" }, "x\"y");
+    const svg = ogImageSvg({ ...en, lang: 'e"n', headline: "Pie & <chili>", ogTagline: "a \"quote\"" }, "x\"y");
     expect(svgDoc(svg).querySelector("parsererror")).toBeNull();
     expect(lines(svg)[0]).toBe("Pie & <chili>");
   });

@@ -120,7 +120,7 @@ export const es: LandingContent = {
   lang: "es",
   langName: "Español",
   path: "/es/bienvenido/",
-  title: "Organiza tu concurso con votación desde los teléfonos de tus invitados",
+  title: "Organiza tu concurso con votación por teléfono",
   description:
     `${SITE_NAME}: tus invitados escanean un código QR y votan por su platillo favorito, sin app y sin cuenta. Votación a ciegas, ganadores del 3.º al 1.er lugar. Gratis para concursos familiares y de patio.`,
   headline: "Organiza tu concurso con votación desde los teléfonos de tus invitados",

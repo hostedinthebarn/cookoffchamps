@@ -27,7 +27,7 @@ await build({
       `export { FOOD_TYPES, heldBack as foodHeldBack, liveSheets, liveGuides } from "./src/shared/foodTypes.ts";`,
       `export { qrSvg } from "./src/client/qr.ts";`,
       `export { landingPage, landingPaths } from "./src/landing/render.ts";`,
-      `export { ogImageSvg } from "./src/landing/og.ts";`,
+      `export { ogImageSvg, OG_TEXT_RIGHT, OG_TEXT_BOTTOM } from "./src/landing/og.ts";`,
       `export { en as landingEn, es as landingEs } from "./src/landing/content.ts";`,
       `export { privacyPage } from "./src/privacy/render.ts";`,
       `export { en as privacyEn, es as privacyEs } from "./src/privacy/content.ts";`,
@@ -43,7 +43,7 @@ await build({
   outfile: tmp,
   logLevel: "warning",
 });
-const { helpPage, sitemap, robots, en, es, sheetPage, indexPage, printablePaths, printEn, printEs, guidePage, guidePaths, guidesEn, guidesEs, storyPage, storiesIndexPage, storyPaths, todayInTexas, publishedStories, withLiveStoryLinks, storiesEn, FOOD_TYPES, foodHeldBack, liveSheets, liveGuides, qrSvg, qrTarget, privacyPage, privacyEn, privacyEs, landingPage, landingPaths, landingEn, landingEs, ogImageSvg } = await import(`${pathToFileURL(tmp).href}?t=${Date.now()}`);
+const { helpPage, sitemap, robots, en, es, sheetPage, indexPage, printablePaths, printEn, printEs, guidePage, guidePaths, guidesEn, guidesEs, storyPage, storiesIndexPage, storyPaths, todayInTexas, publishedStories, withLiveStoryLinks, storiesEn, FOOD_TYPES, foodHeldBack, liveSheets, liveGuides, qrSvg, qrTarget, privacyPage, privacyEn, privacyEs, landingPage, landingPaths, landingEn, landingEs, ogImageSvg, OG_TEXT_RIGHT, OG_TEXT_BOTTOM } = await import(`${pathToFileURL(tmp).href}?t=${Date.now()}`);
 
 const versions = [en, es]; // English first: it's the x-default for search engines
 for (const content of versions) {
@@ -99,9 +99,10 @@ const landingVersions = [landingEn, landingEs];
 for (const content of landingVersions) write(content.path, landingPage(content, landingVersions));
 // Their share images: the SVG goes to scripts/build-og.mjs, which renders each PNG beside its page.
 const icon = `data:image/svg+xml;base64,${fs.readFileSync(path.join(pub, "favicon.svg")).toString("base64")}`;
+fs.mkdirSync(path.join(root, ".wrangler"), { recursive: true });
 fs.writeFileSync(
   path.join(root, ".wrangler", "og-build.json"),
-  JSON.stringify(landingVersions.map((c) => ({ out: c.ogImage, svg: ogImageSvg(c, icon) }))),
+  JSON.stringify(landingVersions.map((c) => ({ out: c.ogImage, svg: ogImageSvg(c, icon), right: OG_TEXT_RIGHT, bottom: OG_TEXT_BOTTOM }))),
 );
 
 fs.writeFileSync(path.join(pub, "sitemap.xml"), sitemap([...landingPaths(landingVersions), ...printablePaths(printVersions), ...guidePaths(guideVersions), ...storyPaths(liveStories)]));

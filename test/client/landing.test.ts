@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { ORIGIN, sitemap } from "../../src/help/render";
 import { en, es } from "../../src/landing/content";
 import { landingJsonLd, landingPage, landingPaths } from "../../src/landing/render";
+import { SITE_NAME } from "../../src/site";
 
 const versions = [en, es];
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
@@ -21,7 +22,8 @@ describe("the sales landing page (SW-41)", () => {
 
   it("has a search-friendly title and description", () => {
     for (const c of versions) {
-      expect(c.title.length).toBeLessThanOrEqual(75);
+      // As rendered: the page title gets " · " and the site name after it (render.ts).
+      expect(`${c.title} · ${SITE_NAME}`.length).toBeLessThanOrEqual(75);
       expect(c.description.length).toBeLessThanOrEqual(215);
     }
   });
