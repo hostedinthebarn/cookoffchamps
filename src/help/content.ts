@@ -1,4 +1,4 @@
-import { PRIVACY_EMAIL, SITE_HOST } from "../site";
+import { PARENT_SITE_NAME, PRIVACY_EMAIL, SITE_HOST, SITE_NAME } from "../site";
 // The public Q&A (SW-24), approved by Gary 2026-10-26. Words live here, apart
 // from the page template; the Spanish version (SW-27) is content-es.ts, a
 // translation with the same sections and question ids, so an answer's #anchor
@@ -56,11 +56,11 @@ export const en: HelpContent = {
   path: "/help/",
   title: "Help and questions",
   description:
-    "How Cookoff Champs works: blind voting by QR code, running a family cookoff, the 3-2-1 reveal, and what we store.",
+    `How ${SITE_NAME} works: blind voting by QR code, running a family cookoff, the 3-2-1 reveal, and what we store.`,
   intro: "How voting works, how to run a cookoff, and what we keep about you. Type below to find a question.",
   filterLabel: "Find a question",
   noMatches: "No questions match that. Try a shorter word.",
-  backToApp: "Go to Cookoff Champs",
+  backToApp: `Go to ${SITE_NAME}`,
   appHref: "/",
   linkLabel: "Link to this answer",
   printablesLink: "Free printables",
@@ -378,7 +378,7 @@ export const en: HelpContent = {
           id: "organizer-data",
           q: "What do you store about organizers?",
           a: [
-            "Your email address and the events you run. Login links work once and expire after 15 minutes. Once you're logged in, you stay logged in on that browser for 30 days. After your event, Gary may email you once to ask how it went. After the reveal you can also choose to tell us how you heard about Cookoff Champs: one answer per event, from a fixed list, kept with the event and deleted with it.",
+            `Your email address and the events you run. Login links work once and expire after 15 minutes. Once you're logged in, you stay logged in on that browser for 30 days. After your event, Gary may email you once to ask how it went. After the reveal you can also choose to tell us how you heard about ${SITE_NAME}: one answer per event, from a fixed list, kept with the event and deleted with it.`,
           ],
         },
         {
@@ -432,9 +432,9 @@ export const en: HelpContent = {
         },
         {
           id: "who-runs-it",
-          q: "Who runs Cookoff Champs?",
+          q: `Who runs ${SITE_NAME}?`,
           a: [
-            "Hosted in the Barn, from a barn office in rural Texas. It started as the app for our own family cookoffs. The code is open source on GitHub.",
+            `${PARENT_SITE_NAME}, from a barn office in rural Texas. It started as the app for our own family cookoffs. The code is open source on GitHub.`,
           ],
         },
       ],

@@ -1,3 +1,4 @@
+import { SITE_NAME } from "../site";
 // Holiday search pages (SW-63): one guide per thing people search for. Each holds
 // real advice, links to its printable (SW-62) and ends by pointing at the app.
 // Words live here, apart from the template; content-es.ts is the Spanish version
@@ -72,7 +73,7 @@ export const en: GuidesContent = {
   moreGuides: "More guides",
   runItTitle: "Run it in the app",
   runItText:
-    "Cookoff Champs is free for family and friends. Set up your event, add each entry, print the QR poster and let guests vote on their phones, blind. When you are ready, the reveal shows third, second and then first place, one click at a time.",
+    `${SITE_NAME} is free for family and friends. Set up your event, add each entry, print the QR poster and let guests vote on their phones, blind. When you are ready, the reveal shows third, second and then first place, one click at a time.`,
   runItButton: "Run your own cookoff, free",
   partOf: "Part of",
   guides: [
@@ -296,7 +297,7 @@ export const en: GuidesContent = {
         { q: "How many cookies does it make?", a: "King Arthur says about 5 dozen at 2 inches." },
       ],
       credit: "Recipe: King Arthur Baking, Holiday butter cookies. We have no connection to King Arthur Baking.",
-      runItText: "Run the whole contest in the Cookoff Champs app: guests vote on their phones, free, without seeing who baked what.",
+      runItText: `Run the whole contest in the ${SITE_NAME} app: guests vote on their phones, free, without seeing who baked what.`,
     },
     {
       id: "chili",

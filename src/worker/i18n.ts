@@ -1,3 +1,4 @@
+import { SITE_NAME } from "../site";
 // The organizer's emails in English or Spanish (SW-27). There are no accounts to
 // hold a setting, so the app sends the language it's showing with each request
 // that sends an email: a login link comes in the language it was asked for in,
@@ -26,21 +27,21 @@ export interface Invite {
 
 const TEXT = {
   en: {
-    subject: "Your Cookoff Champs login link",
-    intro: "Here's your link to log in to Cookoff Champs.",
+    subject: `Your ${SITE_NAME} login link`,
+    intro: `Here's your link to log in to ${SITE_NAME}.`,
     inviteSubject: (i: Invite) => `You're helping run ${i.eventName}`,
     inviteIntro: (i: Invite) =>
-      `${i.by} has made you a co-organizer of "${i.eventName}" on Cookoff Champs. This link logs you in and opens the event.`,
+      `${i.by} has made you a co-organizer of "${i.eventName}" on ${SITE_NAME}. This link logs you in and opens the event.`,
     code: (code: string) => `Or type this code where you asked to log in: ${code}`,
     footer: "Either one works once and expires in 15 minutes. If you didn't ask for it, ignore this email.",
     inviteFooter: "The link works once and expires in 15 minutes. If you didn't expect it, ignore this email.",
   },
   es: {
-    subject: "Tu enlace para entrar a Cookoff Champs",
-    intro: "Aquí está tu enlace para entrar a Cookoff Champs.",
+    subject: `Tu enlace para entrar a ${SITE_NAME}`,
+    intro: `Aquí está tu enlace para entrar a ${SITE_NAME}.`,
     inviteSubject: (i: Invite) => `Te invitaron a organizar ${i.eventName}`,
     inviteIntro: (i: Invite) =>
-      `${i.by} te agregó al equipo organizador de "${i.eventName}" en Cookoff Champs. Este enlace te da acceso y abre el concurso.`,
+      `${i.by} te agregó al equipo organizador de "${i.eventName}" en ${SITE_NAME}. Este enlace te da acceso y abre el concurso.`,
     code: (code: string) => `O escribe este código donde pediste entrar: ${code}`,
     footer: "Cualquiera de los dos funciona una sola vez y vence en 15 minutos. Si no lo pediste, ignora este correo.",
     inviteFooter: "El enlace funciona una sola vez y vence en 15 minutos. Si no esperabas este correo, ignóralo.",
@@ -57,8 +58,8 @@ export function loginEmail(lang: Lang, invite?: Invite): LoginEmailText {
 
 /** The page an emailed link opens, for the moment before it signs in. */
 const SIGN_IN_PAGE: Record<Lang, { title: string; button: string }> = {
-  en: { title: "Log in to Cookoff Champs", button: "Log in" },
-  es: { title: "Entrar a Cookoff Champs", button: "Entrar" },
+  en: { title: `Log in to ${SITE_NAME}`, button: "Log in" },
+  es: { title: `Entrar a ${SITE_NAME}`, button: "Entrar" },
 };
 
 export const signInPage = (lang: Lang) => SIGN_IN_PAGE[lang];

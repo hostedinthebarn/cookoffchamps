@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Friendly family cookoffs: blind voting by QR code, winners revealed 3rd to 1st." />
+    <meta name="theme-color" content="{{THEME_LIGHT}}" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="{{THEME_DARK}}" media="(prefers-color-scheme: dark)" />
+    <title>{{SITE_NAME}}</title>
+    <!-- SW-102: the app shell is served for every app route and unknown path (SPA fallback), so without
+         this Google sees many identical pages and reports "Duplicate without user-selected canonical". -->
+    <link rel="canonical" href="{{ORIGIN}}/" />
+    <link rel="icon" href="{{FAVICON_SVG}}" type="image/svg+xml" />
+    <link rel="icon" href="{{FAVICON_PNG}}" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="masthead no-print">
+      <a class="brand" href="/"><img src="{{FAVICON_SVG}}" alt="" width="34" height="34" />{{SITE_NAME}}</a>
+      <span id="lang-switch"></span>
+    </header>
+    <main id="app">
+      <h1>{{SITE_NAME}}</h1>
+      <noscript>{{SITE_NAME}} needs JavaScript turned on. / {{SITE_NAME}} necesita JavaScript.</noscript>
+    </main>
+    <footer class="site-footer no-print">
+      <a id="help-link" href="/help/">Help and questions</a> · <a id="printables-link" href="/printables/">Free printables</a> · <a id="privacy-link" href="/privacy/">Privacy</a> · <span id="part-of">Part of</span> <a href="{{PARENT_SITE_URL}}">{{PARENT_SITE_NAME}}</a>
+    </footer>
+  </body>
+</html>

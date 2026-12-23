@@ -1,25 +1,25 @@
 /*
- * Cookoff Champs. County-fair prize ribbons, made modern: warm cream paper,
+ * {{SITE_NAME}}. County-fair prize ribbons, made modern: warm cream paper,
  * paprika for action, gold/silver/bronze for the podium.
  *
  * Every colour and font is a custom property on :root, so a sibling site (say,
- * the Hosted in the Barn suite) can retheme by overriding this block alone.
+ * the {{PARENT_SITE_NAME}} suite) can retheme by overriding this block alone.
  * Every text pairing measures at least 4.5:1 (3:1 for large text and UI parts)
  * in both themes; the ratios are in the commit that introduced this palette.
  */
 :root {
   /* Surfaces and text */
-  --bg: #fffaf3;
+  --bg: {{THEME_LIGHT}};
   --bg-deep: #fbefdf;
   --card: #ffffff;
-  --ink: #2b1d14;
-  --muted: #6b5544;
+  --ink: {{BRAND_INK}};
+  --muted: {{BRAND_MUTED}};
   --line: #ead8c4;
   --field: #fffdf9;
   --field-line: #9c8670; /* 3:1+ on card and bg: input borders are UI components */
 
   /* Brand */
-  --accent: #c2410c;
+  --accent: {{BRAND_ACCENT}};
   --accent-hover: #9a3412;
   --accent-ink: #ffffff;
   --accent-soft: #fdf0e4;
@@ -39,7 +39,7 @@
   --bronze: #d99059;
   --bronze-deep: #a85a24;
   --bronze-ink: #8a4114;
-  --on-metal: #2b1d14; /* numerals on a medal, in both themes */
+  --on-metal: {{BRAND_INK}}; /* numerals on a medal, in both themes */
   --confetti-extra: #3b82f6;
 
   /* Gingham band along the top of the page */
@@ -62,7 +62,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1a1310;
+    --bg: {{THEME_DARK}};
     --bg-deep: #241a14;
     --card: #261c16;
     --ink: #f7ede2;
@@ -73,7 +73,7 @@
 
     --accent: #fb8a3c;
     --accent-hover: #fda766;
-    --accent-ink: #1a1310;
+    --accent-ink: {{THEME_DARK}};
     --accent-soft: #3a2416;
     --good: #4ade80;
     --good-ink: #0d2416;

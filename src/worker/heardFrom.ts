@@ -1,4 +1,4 @@
-// "How did you hear about Cookoff Champs?" (MKT-149): one optional answer per
+// "How did you hear about us?" (MKT-149): one optional answer per
 // event, from a fixed list, set by the event's creator once the results are out.
 // It lives on the event row and goes with it. It is never exported to analytics
 // or ads, and nothing is emailed because of it; the privacy page says so.

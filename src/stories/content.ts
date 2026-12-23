@@ -1,3 +1,4 @@
+import { SITE_NAME } from "../site";
 // Story pages (SW-124): a longer, sourced page behind each story post. Words live
 // here, apart from the template (render.ts). English only for now; a Spanish
 // version is not planned unless Gary asks. The text of each story is approved by
@@ -52,7 +53,7 @@ export const en: StoriesContent = {
   indexTitle: "Stories",
   indexDescription: "Short, sourced stories behind the dishes we judge: where Christmas cookies and the cookie swap come from, and more.",
   indexIntro: "Short stories behind the dishes people cook and compete over, each with its sources.",
-  publisher: "Cookoff Champs",
+  publisher: SITE_NAME,
   publishedOn: "Published",
   sourcesTitle: "Sources",
   closing: {

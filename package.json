@@ -7,13 +7,15 @@
   "type": "module",
   "scripts": {
     "dev": "npm run build && wrangler dev",
+    "pretest": "node scripts/build-shell.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
+    "precoverage": "node scripts/build-shell.mjs",
     "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.client.json",
     "lint": "npm run typecheck && eslint . --max-warnings 0",
     "db:migrate:local": "wrangler d1 migrations apply cookoffchamps --local",
-    "build": "esbuild src/client/main.ts --bundle --minify --sourcemap --format=esm --target=es2022 --outfile=public/app.js && node scripts/build-help.mjs && node scripts/build-og.mjs && node scripts/build-printables.mjs && node scripts/build-notices.mjs",
+    "build": "node scripts/build-shell.mjs && esbuild src/client/main.ts --bundle --minify --sourcemap --format=esm --target=es2022 --outfile=public/app.js && node scripts/build-help.mjs && node scripts/build-og.mjs && node scripts/build-printables.mjs && node scripts/build-notices.mjs",
     "check-publish": "node scripts/check-publish.mjs",
     "e2e": "playwright test",
     "deploy": "npm run build && npm run check-publish && wrangler deploy"

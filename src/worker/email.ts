@@ -1,5 +1,6 @@
 import type { Env } from "./env";
 import { HttpError } from "./http";
+import { SITE_NAME } from "../site";
 
 export interface Email {
   to: string;
@@ -27,7 +28,7 @@ export async function sendEmail(env: Env, email: Email): Promise<void> {
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      from: `Cookoff Champs <${env.EMAIL_FROM}>`,
+      from: `${SITE_NAME} <${env.EMAIL_FROM}>`,
       to: [email.to],
       subject: email.subject,
       text: email.text,

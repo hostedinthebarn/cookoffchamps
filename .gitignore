@@ -9,6 +9,10 @@ coverage/
 .DS_Store
 !.dev.vars.example
 public/app.js
+public/app.css
+public/index.html
+public/site.webmanifest
+public/favicon.svg
 public/app.js.map
 # Written by scripts/build-help.mjs from src/help/, src/privacy/ and the others
 public/help/

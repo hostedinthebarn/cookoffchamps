@@ -1,14 +1,16 @@
-// Renders the PNG icons from public/favicon.svg with Playwright's Chromium, so
+// Renders the PNG icons from the built favicon (from src/shell/ by build-shell.mjs) with Playwright's Chromium, so
 // the SVG stays the single source. Run after changing the SVG:
 //   node scripts/make-icons.mjs
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { loadSite } from "./site-config.mjs";
 
 const pub = path.join(import.meta.dirname, "..", "public");
 const svg = fs.readFileSync(path.join(pub, "favicon.svg"), "utf8");
 const src = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
-const CREAM = "#fffaf3";
+const { THEME_COLORS } = await loadSite();
+const CREAM = THEME_COLORS.light;
 
 // [file, canvas px, rosette px, background]. Home-screen icons get the cream
 // page colour, and the rosette sits inside the maskable safe zone (80%).

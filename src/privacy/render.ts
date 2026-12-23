@@ -1,5 +1,5 @@
 import { escapeHtml } from "../help/render";
-import { ORIGIN, PARENT_SITE_URL } from "../site";
+import { FAVICON_PNG, FAVICON_SVG, ORIGIN, PARENT_SITE_NAME, PARENT_SITE_URL, SITE_NAME, THEME_COLORS } from "../site";
 import { en, es, type PrivacyContent } from "./content";
 
 // The privacy page (BIZ-38) is plain HTML written at build time, like the help
@@ -26,24 +26,24 @@ export function privacyPage(content: PrivacyContent, versions: PrivacyContent[] 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>${escapeHtml(content.title)} · Cookoff Champs</title>
+    <title>${escapeHtml(content.title)} · ${escapeHtml(SITE_NAME)}</title>
     <meta name="description" content="${escapeHtml(content.description)}" />
     <link rel="canonical" href="${escapeHtml(url)}" />
 ${alternates}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="${escapeHtml(content.title)} · Cookoff Champs" />
+    <meta property="og:title" content="${escapeHtml(content.title)} · ${escapeHtml(SITE_NAME)}" />
     <meta property="og:description" content="${escapeHtml(content.description)}" />
     <meta property="og:url" content="${escapeHtml(url)}" />
-    <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1310" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <meta name="theme-color" content="${THEME_COLORS.light}" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="${THEME_COLORS.dark}" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="${FAVICON_SVG}" type="image/svg+xml" />
+    <link rel="icon" href="${FAVICON_PNG}" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/app.css" />
   </head>
   <body class="help privacy">
     <header class="masthead">
-      <a class="brand" href="${escapeHtml(content.appHref)}"><img src="/favicon.svg" alt="" width="34" height="34" />Cookoff Champs</a>
+      <a class="brand" href="${escapeHtml(content.appHref)}"><img src="${FAVICON_SVG}" alt="" width="34" height="34" />${escapeHtml(SITE_NAME)}</a>
       ${switches}
     </header>
     <main>
@@ -60,7 +60,7 @@ ${content.sections
       <p><a href="${escapeHtml(content.helpHref)}">${escapeHtml(content.helpLink)}</a></p>
     </main>
     <footer class="site-footer">
-      ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">Hosted in the Barn</a>
+      ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">${escapeHtml(PARENT_SITE_NAME)}</a>
     </footer>
   </body>
 </html>
