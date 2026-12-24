@@ -71,7 +71,7 @@ export const en: LandingContent = {
   description:
     `${SITE_NAME}: guests scan a QR code and vote for their favorite dish, with no app and no account. Blind voting, winners revealed 3rd to 1st. Free for family and backyard cookoffs.`,
   headline: "Run your cookoff with voting on your guests' phones",
-  lede: "Pie, chili, cookie or BBQ: guests scan a QR code and pick their favorite dish. They need no app and no account. Voting is blind, so people vote for the food, and you reveal the winners when you're ready.",
+  lede: `${SITE_NAME} counts the votes, so you have no paper ballots to tally. Pie, chili, cookie or BBQ: guests scan a QR code and pick their favorite dish. They need no app and no account. Voting is blind, so people vote for the food, and you reveal the winners when you're ready.`,
   costLine: "Backyard and family cookoffs are free, with no limit on events. Judged events with scored categories will be a paid option. They aren't open yet.",
   startText: "Start a free cookoff",
   startHref: "/#login",
@@ -124,7 +124,7 @@ export const es: LandingContent = {
   description:
     `${SITE_NAME}: tus invitados escanean un código QR y votan por su platillo favorito, sin app y sin cuenta. Votación a ciegas, ganadores del 3.º al 1.er lugar. Gratis para concursos familiares y de patio.`,
   headline: "Organiza tu concurso con votación desde los teléfonos de tus invitados",
-  lede: "Pay, chili, galletas o barbacoa: tus invitados escanean un código QR y eligen su platillo favorito. No necesitan app ni cuenta. La votación es a ciegas, así que votan por la comida, y tú anuncias a los ganadores cuando quieras.",
+  lede: `${SITE_NAME} cuenta los votos, así que no tienes que contar boletas de papel. Pay, chili, galletas o barbacoa: tus invitados escanean un código QR y eligen su platillo favorito. No necesitan app ni cuenta. La votación es a ciegas, así que votan por la comida, y tú anuncias a los ganadores cuando quieras.`,
   costLine: "Los concursos familiares y de patio son gratis, sin límite de eventos. Los eventos con jueces y categorías calificadas serán una opción de pago. Todavía no están disponibles.",
   startText: "Organizar un concurso gratis",
   startHref: "/?lang=es#login",
