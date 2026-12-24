@@ -3,6 +3,7 @@ import type { Ctx } from "../app";
 import { dateEl, h, logo, mount } from "../dom";
 import { errorText, lang, m } from "../i18n";
 import type { EventSummary } from "../types";
+import { SITE_NAME } from "../../site";
 
 function codeForm(ctx: Ctx): HTMLElement {
   const t = m().home;
@@ -171,7 +172,7 @@ function hero(): HTMLElement {
     "header",
     { class: "hero compact" },
     logo(),
-    h("h1", {}, "Cookoff Champs"),
+    h("h1", {}, `${SITE_NAME}`),
     h("p", { class: "tagline" }, m().home.tagline),
   );
 }
@@ -245,7 +246,7 @@ export async function codeView(ctx: Ctx, code: string): Promise<void> {
     ctx.navigate(`/v/${id}`);
   } catch (err) {
     if (err instanceof ApiError && err.status === 429) {
-      mount(ctx.root, h("h1", {}, "Cookoff Champs"), h("p", { class: "error" }, errorText(err)), codeForm(ctx));
+      mount(ctx.root, h("h1", {}, `${SITE_NAME}`), h("p", { class: "error" }, errorText(err)), codeForm(ctx));
       return;
     }
     if (!(err instanceof ApiError && err.status === 404)) throw err;

@@ -1,5 +1,5 @@
 import { escapeHtml } from "../help/render";
-import { ORIGIN, PARENT_SITE_URL, SITE_TIME_ZONE } from "../site";
+import { FAVICON_PNG, FAVICON_SVG, ORIGIN, PARENT_SITE_NAME, PARENT_SITE_URL, SITE_NAME, SITE_TIME_ZONE, THEME_COLORS } from "../site";
 import { privacyFooterLink } from "../privacy/render";
 import type { Part, StoriesContent, Story } from "./content";
 
@@ -48,23 +48,23 @@ function head(title: string, description: string, url: string, type: string, ext
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${escapeHtml(url)}" />
     <meta property="og:image" content="${ORIGIN}/apple-touch-icon.png" />
-    <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1310" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <meta name="theme-color" content="${THEME_COLORS.light}" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="${THEME_COLORS.dark}" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="${FAVICON_SVG}" type="image/svg+xml" />
+    <link rel="icon" href="${FAVICON_PNG}" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/app.css" />${extra}
   </head>
   <body class="help guide story">
     <header class="masthead">
-      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34" />Cookoff Champs</a>
+      <a class="brand" href="/"><img src="${FAVICON_SVG}" alt="" width="34" height="34" />${escapeHtml(SITE_NAME)}</a>
     </header>
 `;
 }
 
 function foot(content: StoriesContent): string {
   return `    <footer class="site-footer">
-      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">Hosted in the Barn</a>
+      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">${escapeHtml(PARENT_SITE_NAME)}</a>
     </footer>
   </body>
 </html>

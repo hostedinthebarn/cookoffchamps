@@ -1,4 +1,5 @@
 import type { Env } from "./env";
+import { SITE_NAME } from "../site";
 
 /**
  * Pinterest pin feeds (SW-122): one RSS 2.0 feed per board, which Pinterest's auto-publish reads, so the
@@ -96,7 +97,7 @@ export function renderFeed(board: string, pins: Pin[], origin: string, now: Date
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>${xml(`Cookoff Champs: ${BOARDS[board]!}`)}</title>
+    <title>${xml(`${SITE_NAME}: ${BOARDS[board]!}`)}</title>
     <link>${xml(`${origin}/`)}</link>
     <description>${xml(`Pins for the ${BOARDS[board]!} board.`)}</description>
 ${items.join("\n")}

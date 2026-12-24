@@ -1,13 +1,13 @@
 {
-  "name": "Cookoff Champs",
-  "short_name": "Cookoff",
+  "name": "{{SITE_NAME}}",
+  "short_name": "{{SITE_SHORT_NAME}}",
   "description": "Friendly family cookoffs: blind voting by QR code, winners revealed 3rd to 1st.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fffaf3",
-  "theme_color": "#c2410c",
+  "background_color": "{{THEME_LIGHT}}",
+  "theme_color": "{{BRAND_ACCENT}}",
   "icons": [
-    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "{{FAVICON_SVG}}", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
     { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
     { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
     { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }

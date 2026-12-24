@@ -1,5 +1,5 @@
 import { escapeHtml } from "../help/render";
-import { ORIGIN, PARENT_SITE_URL, SITE_HOST } from "../site";
+import { FAVICON_PNG, FAVICON_SVG, ORIGIN, PARENT_SITE_NAME, PARENT_SITE_URL, SITE_HOST, SITE_NAME, THEME_COLORS } from "../site";
 import { privacyFooterLink } from "../privacy/render";
 import type { Part, PrintablesContent, Section, Sheet } from "./content";
 
@@ -52,7 +52,7 @@ function part(p: Part, foot: string): string {
 
 /** The foot of every printed page: the mark, the QR code and the way to the app. */
 function sheetFoot(content: PrintablesContent, qrSvg: string): string {
-  return `<footer class="sheet-foot"><div class="qr">${qrSvg}</div><p><img src="/favicon.svg" alt="" width="28" height="28" /> <strong>${escapeHtml(
+  return `<footer class="sheet-foot"><div class="qr">${qrSvg}</div><p><img src="${FAVICON_SVG}" alt="" width="28" height="28" /> <strong>${escapeHtml(
     content.runItFree,
   )}</strong><br />${escapeHtml(content.skipThePaper)}</p></footer>`;
 }
@@ -83,31 +83,31 @@ function page(content: PrintablesContent, versions: PrintablesContent[], s: Shel
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>${escapeHtml(s.title)} · Cookoff Champs</title>
+    <title>${escapeHtml(s.title)} · ${escapeHtml(SITE_NAME)}</title>
     <meta name="description" content="${escapeHtml(s.description)}" />
     <link rel="canonical" href="${escapeHtml(url)}" />
 ${alternates}
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="${escapeHtml(s.title)} · Cookoff Champs" />
+    <meta property="og:title" content="${escapeHtml(s.title)} · ${escapeHtml(SITE_NAME)}" />
     <meta property="og:description" content="${escapeHtml(s.description)}" />
     <meta property="og:url" content="${escapeHtml(url)}" />
-    <meta name="theme-color" content="#fffaf3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1310" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <meta name="theme-color" content="${THEME_COLORS.light}" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="${THEME_COLORS.dark}" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="${FAVICON_SVG}" type="image/svg+xml" />
+    <link rel="icon" href="${FAVICON_PNG}" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/app.css" />
   </head>
   <body class="help printables">
     <header class="masthead no-print">
-      <a class="brand" href="${escapeHtml(content.appHref)}"><img src="/favicon.svg" alt="" width="34" height="34" />Cookoff Champs</a>
+      <a class="brand" href="${escapeHtml(content.appHref)}"><img src="${FAVICON_SVG}" alt="" width="34" height="34" />${escapeHtml(SITE_NAME)}</a>
       ${switches}
     </header>
     <main>
 ${s.main}
     </main>
     <footer class="site-footer no-print">
-      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">Hosted in the Barn</a>
+      ${privacyFooterLink(content.lang)} · ${escapeHtml(content.partOf)} <a href="${PARENT_SITE_URL}">${escapeHtml(PARENT_SITE_NAME)}</a>
     </footer>
   </body>
 </html>

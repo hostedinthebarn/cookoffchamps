@@ -1,3 +1,4 @@
+import { SITE_NAME } from "../../site";
 // Every word the app shows, in English (SW-27). es.ts has the same shape, so a
 // missing Spanish string is a type error. Names people type (events, cooks,
 // dishes, categories) are never translated.
@@ -69,7 +70,7 @@ export const en = {
 
   home: {
     tagline: "Blind tasting, honest votes, and winners revealed 3rd to 1st.",
-    whatIs: "What is Cookoff Champs?",
+    whatIs: `What is ${SITE_NAME}?`,
     hereToVote: "Here to vote?",
     typeCode: "Type the code from the poster ",
     codePlaceholder: "e.g. K7QM2X",
@@ -173,7 +174,7 @@ export const en = {
     paperWarn: (name: string, paper: number, handedOut: number) =>
       `${name}: ${paper} paper votes, but only ${handedOut} ballots were handed out. Check the counts.`,
     // How they heard about us (MKT-149)
-    heardTitle: "How did you hear about Cookoff Champs?",
+    heardTitle: `How did you hear about ${SITE_NAME}?`,
     heardHint: "Optional, and one answer per cookoff. We keep it with this cookoff and delete it with it. We use it only to see which ways of finding us work.",
     heardOptions: { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", google: "Google", friend: "A friend", other: "Other" } as Record<string, string>,
     heardSaved: "Thanks! Saved.",

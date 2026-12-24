@@ -3,11 +3,11 @@
 // sections in the same order. Every fact was checked against the code, and the Q&A
 // in src/help/ must say the same things: change both together.
 // The Pro events section (BIZ-72) is Counsel's BIZ-45 second-pass draft; its Spanish needs native-speaker review (SW-29 style).
-// Until BIZ-1 forms the LLC the party is "Hosted in the Barn"; then name it here.
+// Until BIZ-1 forms the LLC the party is the parent brand (PARENT_SITE_NAME); then name it here.
 // The heard_from line, "How long" addition and first dated note (MKT-149) are Counsel's MKT-148 wording; the Spanish needs a native-speaker read.
 // Not legal advice.
 
-import { CONTACT_EMAIL, PRIVACY_EMAIL } from "../site";
+import { CONTACT_EMAIL, PARENT_SITE_NAME, PRIVACY_EMAIL, SITE_NAME } from "../site";
 
 export interface PrivacySection {
   id: string;
@@ -44,7 +44,7 @@ export const en: PrivacyContent = {
   path: "/privacy/",
   title: "Privacy Policy",
   linkText: "Privacy Policy",
-  description: "What Cookoff Champs keeps about organizers, cooks and guests, for how long, and who else handles it.",
+  description: `What ${SITE_NAME} keeps about organizers, cooks and guests, for how long, and who else handles it.`,
   updatedLabel: "Last updated",
   updated: "2026-12-14",
   appHref: "/",
@@ -55,7 +55,7 @@ export const en: PrivacyContent = {
     {
       id: "who",
       title: "Who we are",
-      body: [`Cookoff Champs is run by Hosted in the Barn. Questions or requests: ${PRIVACY_EMAIL}.`],
+      body: [`${SITE_NAME} is run by ${PARENT_SITE_NAME}. Questions or requests: ${PRIVACY_EMAIL}.`],
     },
     {
       id: "what-we-keep",
@@ -73,7 +73,7 @@ export const en: PrivacyContent = {
       id: "emails",
       title: "Emails from us",
       body: [
-        `We email organizers their login links, and co-organizers their invites. After your event, Gary, who built Cookoff Champs, may email you once from ${CONTACT_EMAIL} to ask how it went. If you reply that you'd rather not hear from us, we won't email you again. We don't add you to a mailing list or use your address for advertising.`,
+        `We email organizers their login links, and co-organizers their invites. After your event, Gary, who built ${SITE_NAME}, may email you once from ${CONTACT_EMAIL} to ask how it went. If you reply that you'd rather not hear from us, we won't email you again. We don't add you to a mailing list or use your address for advertising.`,
       ],
     },
     {
@@ -134,7 +134,7 @@ export const en: PrivacyContent = {
       body: [
         "We'll date this page and note what changed.",
         "2026-11-27: Added \"Emails from us\" and Google under \"Who else handles it\". After an event, we may email the organizer once to ask how it went.",
-        "2026-12-07: Organizers can now tell us how they heard about Cookoff Champs. It's optional, one answer per event, and it's deleted with the event.",
+        `2026-12-07: Organizers can now tell us how they heard about ${SITE_NAME}. It's optional, one answer per event, and it's deleted with the event.`,
         "2026-12-07: Said that Anthropic handles social media messages only for us.",
         "2026-12-14: Social media comments and messages, YouTube included, are kept up to 30 days.",
       ],
@@ -148,7 +148,7 @@ export const es: PrivacyContent = {
   path: "/es/privacidad/",
   title: "Política de privacidad",
   linkText: "Política de privacidad",
-  description: "Qué guarda Cookoff Champs de quien organiza, quien cocina y los invitados, por cuánto tiempo y quién más lo maneja.",
+  description: `Qué guarda ${SITE_NAME} de quien organiza, quien cocina y los invitados, por cuánto tiempo y quién más lo maneja.`,
   updatedLabel: "Última actualización",
   updated: "2026-12-14",
   appHref: "/?lang=es",
@@ -159,7 +159,7 @@ export const es: PrivacyContent = {
     {
       id: "who",
       title: "Quiénes somos",
-      body: [`Cookoff Champs está a cargo de Hosted in the Barn. Preguntas o solicitudes: ${PRIVACY_EMAIL}.`],
+      body: [`${SITE_NAME} está a cargo de ${PARENT_SITE_NAME}. Preguntas o solicitudes: ${PRIVACY_EMAIL}.`],
     },
     {
       id: "what-we-keep",
@@ -177,7 +177,7 @@ export const es: PrivacyContent = {
       id: "emails",
       title: "Correos que te enviamos",
       body: [
-        `A quien organiza le enviamos sus enlaces para entrar, y a quien coorganiza, su invitación. Después de tu concurso, Gary, quien creó Cookoff Champs, puede escribirte una sola vez desde ${CONTACT_EMAIL} para preguntarte cómo te fue. Si le respondes que prefieres que no te escriba, no te volvemos a escribir. No te agregamos a ninguna lista de correo ni usamos tu correo para publicidad.`,
+        `A quien organiza le enviamos sus enlaces para entrar, y a quien coorganiza, su invitación. Después de tu concurso, Gary, quien creó ${SITE_NAME}, puede escribirte una sola vez desde ${CONTACT_EMAIL} para preguntarte cómo te fue. Si le respondes que prefieres que no te escriba, no te volvemos a escribir. No te agregamos a ninguna lista de correo ni usamos tu correo para publicidad.`,
       ],
     },
     {
@@ -238,7 +238,7 @@ export const es: PrivacyContent = {
       body: [
         "Pondremos fecha a esta página y anotaremos qué cambió.",
         "2026-11-27: Agregamos \"Correos que te enviamos\" y a Google en \"Quién más lo maneja\". Después de un concurso, podemos escribirle una sola vez a quien organizó para preguntarle cómo le fue.",
-        "2026-12-07: Quien organiza ahora puede decirnos cómo supo de Cookoff Champs. Es opcional, una respuesta por concurso, y se borra con el concurso.",
+        `2026-12-07: Quien organiza ahora puede decirnos cómo supo de ${SITE_NAME}. Es opcional, una respuesta por concurso, y se borra con el concurso.`,
         "2026-12-07: Aclaramos que Anthropic trata los mensajes de redes sociales solo para nosotros.",
         "2026-12-14: Los comentarios y mensajes de redes sociales, incluidos los de YouTube, se guardan hasta 30 días.",
       ],

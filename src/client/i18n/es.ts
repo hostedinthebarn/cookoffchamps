@@ -1,5 +1,6 @@
 import type { ErrorCode } from "../../shared/errors";
 import type { Messages } from "./en";
+import { SITE_NAME } from "../../site";
 
 // Spanish (SW-27), for Texas and Mexican Spanish: "tú", "platillo", "concurso".
 // ⚠️ Drafted by Claude 2026-10-26 and not yet checked by a native speaker; when
@@ -69,7 +70,7 @@ export const es: Messages = {
 
   home: {
     tagline: "Cata a ciegas, votos honestos y ganadores anunciados del 3.º al 1.º.",
-    whatIs: "¿Qué es Cookoff Champs?",
+    whatIs: `¿Qué es ${SITE_NAME}?`,
     hereToVote: "¿Vienes a votar?",
     typeCode: "Escribe el código del cartel ",
     codePlaceholder: "p. ej. K7QM2X",
@@ -171,7 +172,7 @@ export const es: Messages = {
     paperWarn: (name, paper, handedOut) =>
       `${name}: ${paper} votos en papel, pero solo se repartieron ${handedOut} boletas. Revisa los conteos.`,
     // Cómo supieron de nosotros (MKT-149)
-    heardTitle: "¿Cómo supiste de Cookoff Champs?",
+    heardTitle: `¿Cómo supiste de ${SITE_NAME}?`,
     heardHint: "Es opcional, y una sola respuesta por concurso. La guardamos con este concurso y se borra con él. Solo la usamos para ver qué formas de encontrarnos funcionan.",
     heardOptions: { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", google: "Google", friend: "Una amistad", other: "Otro" },
     heardSaved: "¡Gracias! Guardado.",

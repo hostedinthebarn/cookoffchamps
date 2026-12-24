@@ -1,4 +1,4 @@
-import { PRIVACY_EMAIL, SITE_HOST } from "../site";
+import { PARENT_SITE_NAME, PRIVACY_EMAIL, SITE_HOST, SITE_NAME } from "../site";
 import type { HelpContent } from "./content";
 
 // The public Q&A in Spanish (SW-27): a translation of content.ts with the same
@@ -12,11 +12,11 @@ export const es: HelpContent = {
   path: "/es/ayuda/",
   title: "Ayuda y preguntas",
   description:
-    "Cómo funciona Cookoff Champs: votación a ciegas con código QR, cómo organizar un concurso familiar de cocina, el anuncio de ganadores del 3.º al 1.º y qué datos guardamos.",
+    `Cómo funciona ${SITE_NAME}: votación a ciegas con código QR, cómo organizar un concurso familiar de cocina, el anuncio de ganadores del 3.º al 1.º y qué datos guardamos.`,
   intro: "Cómo se vota, cómo organizar un concurso y qué guardamos de ti. Escribe abajo para buscar una pregunta.",
   filterLabel: "Buscar una pregunta",
   noMatches: "Ninguna pregunta coincide. Prueba con una palabra más corta.",
-  backToApp: "Ir a Cookoff Champs",
+  backToApp: `Ir a ${SITE_NAME}`,
   appHref: "/?lang=es",
   linkLabel: "Enlace a esta respuesta",
   printablesLink: "Imprimibles gratis",
@@ -338,7 +338,7 @@ export const es: HelpContent = {
           id: "organizer-data",
           q: "¿Qué guardan de quien organiza?",
           a: [
-            "Tu correo y los concursos que organizas. Los enlaces para entrar funcionan una sola vez y vencen en 15 minutos. Ya que entraste, tu sesión sigue abierta en ese navegador por 30 días. Después de tu concurso, Gary puede escribirte una sola vez para preguntarte cómo te fue. Después de anunciar a los ganadores también puedes decirnos, si quieres, cómo supiste de Cookoff Champs: una respuesta por concurso, de una lista fija, que se guarda con el concurso y se borra con él.",
+            `Tu correo y los concursos que organizas. Los enlaces para entrar funcionan una sola vez y vencen en 15 minutos. Ya que entraste, tu sesión sigue abierta en ese navegador por 30 días. Después de tu concurso, Gary puede escribirte una sola vez para preguntarte cómo te fue. Después de anunciar a los ganadores también puedes decirnos, si quieres, cómo supiste de ${SITE_NAME}: una respuesta por concurso, de una lista fija, que se guarda con el concurso y se borra con él.`,
           ],
         },
         {
@@ -392,9 +392,9 @@ export const es: HelpContent = {
         },
         {
           id: "who-runs-it",
-          q: "¿Quién está detrás de Cookoff Champs?",
+          q: `¿Quién está detrás de ${SITE_NAME}?`,
           a: [
-            "Hosted in the Barn, desde una oficina en un granero en el campo de Texas. Empezó como la app para los concursos de cocina de nuestra propia familia. El código es abierto y está en GitHub.",
+            `${PARENT_SITE_NAME}, desde una oficina en un granero en el campo de Texas. Empezó como la app para los concursos de cocina de nuestra propia familia. El código es abierto y está en GitHub.`,
           ],
         },
       ],

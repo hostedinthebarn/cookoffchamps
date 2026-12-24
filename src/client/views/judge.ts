@@ -4,6 +4,7 @@ import { confirmDialog } from "../dialog";
 import { dateEl, h, mount } from "../dom";
 import { errorText, m } from "../i18n";
 import type { JudgeCard, JudgeDish, JudgePage } from "../types";
+import { SITE_NAME } from "../../site";
 
 /**
  * /j/:id, a judge's personal page (SW-25, rule 5). Opening the link is all a
@@ -19,7 +20,7 @@ export async function judgeView(ctx: Ctx, judgeId: string): Promise<void> {
     page = await api<JudgePage>(path);
   } catch (err) {
     if (!(err instanceof ApiError && err.status === 404)) throw err;
-    mount(ctx.root, h("h1", {}, "Cookoff Champs"), h("p", { class: "error" }, t.badLink));
+    mount(ctx.root, h("h1", {}, `${SITE_NAME}`), h("p", { class: "error" }, t.badLink));
     return;
   }
   const notice = h("p", { class: "status", role: "status" });

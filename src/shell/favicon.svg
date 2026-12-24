@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Cookoff Champs</title>
+  <title>{{SITE_NAME}}</title>
   <style>
-    .tail-a{fill:#9a2f0b}.tail-b{fill:#c2410c}.rosette{fill:#d9480f}.ring{fill:#fff4dc}.medal{fill:#f2b234}.star{fill:#c2410c}
+    .tail-a{fill:#9a2f0b}.tail-b{fill:{{BRAND_ACCENT}}}.rosette{fill:#d9480f}.ring{fill:#fff4dc}.medal{fill:#f2b234}.star{fill:{{BRAND_ACCENT}}}
     @media (prefers-color-scheme: dark){.tail-a{fill:#e2632a}.tail-b{fill:#f97f3c}.rosette{fill:#fb8a3c}.ring{fill:#2a1a10}.star{fill:#2a1a10}}
   </style>
   <path class="tail-a" d="M24 36 L14 60 L21 56.5 L24 63 L33 39 Z"/>

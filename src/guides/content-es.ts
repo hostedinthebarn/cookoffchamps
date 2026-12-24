@@ -2,6 +2,7 @@
 // content.ts. Es una traducción, no una página distinta. Gary aprueba el texto
 // antes de publicarlo.
 import type { GuidesContent } from "./content";
+import { SITE_NAME } from "../site";
 
 export const es: GuidesContent = {
   lang: "es",
@@ -14,7 +15,7 @@ export const es: GuidesContent = {
   moreGuides: "Más guías",
   runItTitle: "Hazlo en la app",
   runItText:
-    "Cookoff Champs es gratis para la familia y los amigos. Crea tu evento, agrega cada participante, imprime el cartel con el código QR y deja que los invitados voten desde el celular, a ciegas. Cuando quieras, la revelación muestra el tercer, el segundo y por último el primer lugar, con un clic cada vez.",
+    `${SITE_NAME} es gratis para la familia y los amigos. Crea tu evento, agrega cada participante, imprime el cartel con el código QR y deja que los invitados voten desde el celular, a ciegas. Cuando quieras, la revelación muestra el tercer, el segundo y por último el primer lugar, con un clic cada vez.`,
   runItButton: "Organiza tu concurso, gratis",
   partOf: "Parte de",
   guides: [
@@ -236,7 +237,7 @@ export const es: GuidesContent = {
         { q: "¿Cuántas galletas salen?", a: "King Arthur dice que unas 5 docenas de 2 pulgadas." },
       ],
       credit: "Receta: King Arthur Baking, Holiday butter cookies. No tenemos ninguna relación con King Arthur Baking.",
-      runItText: "Organiza todo el concurso en la app Cookoff Champs: los invitados votan desde el teléfono, gratis y sin saber quién hizo cada galleta.",
+      runItText: `Organiza todo el concurso en la app ${SITE_NAME}: los invitados votan desde el teléfono, gratis y sin saber quién hizo cada galleta.`,
     },
     {
       id: "chili",

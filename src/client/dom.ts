@@ -1,4 +1,5 @@
 import { dateLocale, m } from "./i18n";
+import { FAVICON_SVG } from "../site";
 
 export { ordinal } from "./i18n/en";
 
@@ -57,5 +58,5 @@ export function madeWith(ref: "results" | "reveal"): HTMLElement {
 
 /** The rosette mark. Decorative wherever it appears next to the name. */
 export function logo(cls = "logo"): HTMLElement {
-  return h("img", { src: "/favicon.svg", alt: "", class: cls, width: 104, height: 104 });
+  return h("img", { src: FAVICON_SVG, alt: "", class: cls, width: 104, height: 104 });
 }

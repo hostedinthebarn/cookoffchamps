@@ -1,4 +1,4 @@
-import { SITE_HOST } from "../site";
+import { SITE_HOST, SITE_NAME } from "../site";
 // Free holiday printables (SW-62): ballots and score sheets people print for their
 // own contests. They're there to bring organizers in from search and from the
 // paper itself, so every sheet carries a QR code to run the contest in the app,
@@ -85,7 +85,7 @@ export const en: PrintablesContent = {
   allPrintables: "All printables",
   skipThePaper: "Skip the paper: guests vote on their phones and the app counts.",
   runItFree: `Run your own cookoff, free at ${SITE_HOST}`,
-  backToApp: "Go to Cookoff Champs",
+  backToApp: `Go to ${SITE_NAME}`,
   partOf: "Part of",
   sheets: [
     {
@@ -159,10 +159,10 @@ export const en: PrintablesContent = {
           linkText: "Download the PDF",
         },
         {
-          heading: "Rather vote on phones? Run it free on Cookoff Champs",
+          heading: `Rather vote on phones? Run it free on ${SITE_NAME}`,
           text: "Skip the paper: guests vote on their phones and the app counts.",
           to: "app",
-          linkText: "Go to Cookoff Champs",
+          linkText: `Go to ${SITE_NAME}`,
         },
       ],
       tips: [
@@ -209,10 +209,10 @@ export const en: PrintablesContent = {
           linkText: "Download the PDF",
         },
         {
-          heading: "Rather vote on phones? Run it free on Cookoff Champs",
+          heading: `Rather vote on phones? Run it free on ${SITE_NAME}`,
           text: "Skip the paper: guests vote on their phones and the app counts.",
           to: "app",
-          linkText: "Go to Cookoff Champs",
+          linkText: `Go to ${SITE_NAME}`,
         },
       ],
       tips: [
