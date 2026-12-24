@@ -5,6 +5,15 @@ import { errorText, lang, m } from "../i18n";
 import type { EventSummary } from "../types";
 import { SITE_NAME } from "../../site";
 
+/**
+ * Where this visitor came from, for the funnel counter (MKT-258): the ?ref= they arrived with, or the ?from=
+ * the emailed sign-in link brings back. It is read from the address bar only; nothing is kept in the browser.
+ * The Worker checks it against its list, so an unknown value counts as no source.
+ */
+function funnelRef(ctx: Ctx): string | undefined {
+  return ctx.url.searchParams.get("from") ?? ctx.url.searchParams.get("ref") ?? undefined;
+}
+
 function codeForm(ctx: Ctx): HTMLElement {
   const t = m().home;
   const input = h("input", {
@@ -59,7 +68,8 @@ function loginCodeForm(ctx: Ctx, email: string): HTMLElement {
         }
         // The code is spent and the session is started, so a failure from here on is the page's, not the
         // code's: going home through the app shows its own error, with a link that tries again.
-        ctx.navigate("/");
+        const from = funnelRef(ctx);
+        ctx.navigate(from ? `/?from=${encodeURIComponent(from)}` : "/");
       },
     },
     h("label", {}, t.loginCodeLabel, code),
@@ -83,7 +93,7 @@ function loginForm(ctx: Ctx): HTMLElement {
         const to = email.value; // read once: the field can be edited while the email is on its way
         try {
           // The login email comes in the language the app is showing (SW-27).
-          await api("/api/auth/login", { method: "POST", body: { email: to, lang: lang() } });
+          await api("/api/auth/login", { method: "POST", body: { email: to, lang: lang(), ref: funnelRef(ctx) } });
           status.textContent = t.checkEmail(to);
           document.getElementById("login-code")?.remove();
           form.after(loginCodeForm(ctx, to));
@@ -149,7 +159,7 @@ function createForm(ctx: Ctx, proPreview: boolean): HTMLElement {
       onsubmit: async (e: Event) => {
         e.preventDefault();
         try {
-          const body = { name: name.value, date: date.value, kind: chosenKind(kinds) };
+          const body = { name: name.value, date: date.value, kind: chosenKind(kinds), ref: funnelRef(ctx) };
           const { id } = await api<{ id: string }>("/api/events", { method: "POST", body });
           ctx.navigate(`/e/${id}`);
         } catch (err) {
