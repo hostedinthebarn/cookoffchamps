@@ -227,7 +227,7 @@ export async function verifyLogin(request: Request, env: Env): Promise<Response>
   if (!email) return new Response(null, { status: 303, headers: { location: "/?login=expired" } });
   return new Response(null, {
     status: 303,
-    headers: { location: withFrom(safeNext(form.get("next")), knownRef(form.get(FROM_PARAM))), "set-cookie": await startSession(env, email) },
+    headers: { location: safeNext(withFrom(safeNext(form.get("next")), knownRef(form.get(FROM_PARAM)))), "set-cookie": await startSession(env, email) },
   });
 }
 

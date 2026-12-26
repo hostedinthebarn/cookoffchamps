@@ -62,6 +62,12 @@ describe("funnel counter (MKT-258)", () => {
     expect(res.headers.get("location")).toBe("/?login=expired");
   });
 
+  it("never redirects off the site, even with a ref, when next starts with /./ and a second slash", async () => {
+    await send("/api/auth/login", "POST", { email: "o@example.com", ref: "fb", next: "/.//evil.example" });
+    const res = await openLink(await latestLink("o@example.com"));
+    expect(res.headers.get("location")).toBe("/");
+  });
+
   it("keeps the ref on a next path that already has a query or fragment", () => {
     expect(withFrom("/e/1?x=1#top", "fb")).toBe("/e/1?x=1&from=fb#top");
     expect(withFrom("/", null)).toBe("/");
