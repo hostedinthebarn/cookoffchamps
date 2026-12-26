@@ -10,6 +10,7 @@ import {
 } from "./access";
 import { requireSession, sendLoginLink } from "./auth";
 import type { Env } from "./env";
+import { countStep, knownRef } from "./funnel";
 import { HttpError, json, optionalDate, readJson, requireEmail, requireText } from "./http";
 import { langOf, loginEmail } from "./i18n";
 import { listCriteria, progress } from "./judging";
@@ -73,6 +74,9 @@ export async function createEvent(request: Request, env: Env): Promise<Response>
     env.DB.prepare("INSERT INTO organizers (event_id, email, role) VALUES (?, ?, 'creator')").bind(id, email),
     env.DB.prepare("INSERT INTO categories (id, event_id, name, position) VALUES (?, ?, 'Main', 1)").bind(newId(), id),
   ]);
+  // The funnel's last step (MKT-258). The ref comes only from the create form's own request, checked against
+  // the list; it is counted and dropped, never kept on the event or the account.
+  await countStep(env, "event_created", knownRef(body.ref));
   return json({ id, code }, 201);
 }
 

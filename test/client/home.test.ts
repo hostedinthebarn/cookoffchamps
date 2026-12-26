@@ -61,6 +61,23 @@ describe("home, logged out", () => {
     expect(ctx.root.querySelector(".status")!.textContent).toContain("Check gary@example.com");
   });
 
+  it("sends the ?ref= it arrived with along with the login request, and nowhere else (MKT-258)", async () => {
+    const calls = fakeApi({ "GET /api/me": [401, {}], "POST /api/auth/login": { ok: true }, "POST /api/auth/code": { ok: true } });
+    const ctx = makeCtx("/?ref=guide-pie");
+    document.body.append(ctx.root);
+    await homeView(ctx);
+    fill(ctx.root, "email", "gary@example.com");
+    submit(ctx.root.querySelector("form#login")!);
+    await flush();
+    expect(calls.find((c) => c.path === "/api/auth/login")!.body).toEqual({ email: "gary@example.com", lang: "en", ref: "guide-pie" });
+    fill(ctx.root.querySelector<HTMLFormElement>("#login-code")!, "loginCode", "123 456");
+    submit(ctx.root.querySelector("#login-code")!);
+    await flush();
+    expect(ctx.navigate).toHaveBeenCalledWith("/?from=guide-pie");
+    expect(document.cookie).toBe("");
+    ctx.root.remove();
+  });
+
   it("signs in with the emailed code in the tab that asked (SW-148)", async () => {
     const calls = fakeApi({ "GET /api/me": [401, {}], "POST /api/auth/login": { ok: true } });
     const ctx = makeCtx();
@@ -184,6 +201,20 @@ describe("home, logged in", () => {
     await flush();
     expect(calls.at(-1)!.body).toEqual({ name: "Chili Night", date: "2026-11-01", kind: "family" });
     expect(ctx.navigate).toHaveBeenCalledWith("/e/new1");
+  });
+
+  it("sends the ref that came back through the sign-in link when creating an event (MKT-258)", async () => {
+    const calls = fakeApi({
+      "GET /api/me": { email: "g@example.com" },
+      "GET /api/events": { events: [] },
+      "POST /api/events": [201, { id: "new3", code: "XYZ" }],
+    });
+    const ctx = makeCtx("/?from=fb");
+    await homeView(ctx);
+    fill(ctx.root, "name", "Chili Night");
+    submit(ctx.root.querySelector("form")!);
+    await flush();
+    expect(calls.at(-1)!.body).toMatchObject({ name: "Chili Night", ref: "fb" });
   });
 
   it("offers Pro as a free preview when it's on, and creates a pro event (SW-25)", async () => {

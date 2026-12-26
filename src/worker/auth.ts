@@ -6,6 +6,7 @@
 import { proPreview } from "./access";
 import { cookie, readCookie } from "./cookies";
 import { sendEmail } from "./email";
+import { countStep, FROM_PARAM, knownRef, withFrom } from "./funnel";
 import type { Env } from "./env";
 import { HttpError, json, readJson, requireEmail } from "./http";
 import { langOf, loginEmail, signInPage, type LoginEmailText } from "./i18n";
@@ -96,13 +97,17 @@ export function newCode(draw = () => crypto.getRandomValues(new Uint32Array(1))[
   return String(n % 1_000_000).padStart(6, "0");
 }
 
-/** Emails a single-use login link that lands on `next` once signed in, with a code if the text has a place for one; 429 past the rate limits. */
+/**
+ * Emails a single-use login link that lands on `next` once signed in, with a code if the text has a place for one; 429 past the rate limits.
+ * `ref` is a known source (MKT-258): it rides in the link so the create form can still see it, and is never stored with the token.
+ */
 export async function sendLoginLink(
   env: Env,
   request: Request,
   email: string,
   next: string,
   text: LoginEmailText,
+  ref: string | null = null,
 ): Promise<void> {
   const ip = clientIp(request);
   const ipHash = ip ? await hashIp(env, ip) : null;
@@ -121,7 +126,7 @@ export async function sendLoginLink(
       text.code ? await hashCode(env, email, code) : null,
     )
     .run();
-  const link = `${env.APP_ORIGIN}/api/auth/verify?token=${token}&next=${encodeURIComponent(safeNext(next))}&lang=${text.lang}`;
+  const link = `${env.APP_ORIGIN}/api/auth/verify?token=${token}&next=${encodeURIComponent(safeNext(next))}&lang=${text.lang}${ref ? `&${FROM_PARAM}=${ref}` : ""}`;
   try {
     await sendEmail(env, {
       to: email,
@@ -143,7 +148,10 @@ export async function sendLoginLink(
 export async function requestLogin(request: Request, env: Env): Promise<Response> {
   const body = await readJson(request);
   const email = requireEmail(body.email);
-  await sendLoginLink(env, request, email, safeNext(typeof body.next === "string" ? body.next : null), loginEmail(langOf(body.lang)));
+  const ref = knownRef(body.ref);
+  await sendLoginLink(env, request, email, safeNext(typeof body.next === "string" ? body.next : null), loginEmail(langOf(body.lang)), ref);
+  // The funnel's second step (MKT-258): counted only once the limits and the send have passed.
+  await countStep(env, "signin", ref);
   return json({ ok: true });
 }
 
@@ -176,6 +184,7 @@ export async function signInForm(request: Request): Promise<Response> {
 <h1>${t.title}</h1>
 ${field("token", params.get("token") ?? "")}
 ${field("next", safeNext(params.get("next")))}
+${knownRef(params.get(FROM_PARAM)) ? field(FROM_PARAM, params.get(FROM_PARAM)!) : ""}
 <button type="submit">${t.button}</button>
 </form>
 </main>
@@ -218,7 +227,7 @@ export async function verifyLogin(request: Request, env: Env): Promise<Response>
   if (!email) return new Response(null, { status: 303, headers: { location: "/?login=expired" } });
   return new Response(null, {
     status: 303,
-    headers: { location: safeNext(form.get("next")), "set-cookie": await startSession(env, email) },
+    headers: { location: safeNext(withFrom(safeNext(form.get("next")), knownRef(form.get(FROM_PARAM)))), "set-cookie": await startSession(env, email) },
   });
 }
 

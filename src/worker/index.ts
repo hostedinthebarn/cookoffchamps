@@ -17,6 +17,7 @@ import {
   totals,
   updateEvent,
 } from "./events";
+import { countStep, REFS } from "./funnel";
 import { setHeardFrom } from "./heardFrom";
 import { error, HttpError, json } from "./http";
 import { addJudge, judgePage, revokeJudge } from "./judges";
@@ -28,7 +29,6 @@ import { cookComments, exportResults } from "./results";
 import { servePins } from "./pins";
 import { purgeIpHashes } from "./purge";
 import { canonicalRedirect, isCrossSite, withSecurityHeaders } from "./security";
-import { guideRefs, printableRefs } from "../shared/foodTypes";
 
 type Handler = (request: Request, env: Env, ...params: string[]) => Promise<Response>;
 
@@ -177,14 +177,6 @@ async function page(request: Request, env: Env, url: URL): Promise<Response> {
 }
 
 /**
- * The surfaces that link back to the home page with a ?ref=: the results page and
- * the reveal (SW-59), the QR codes on the printables (SW-62), the guides' closing links (SW-63)
- * the social posts, one ref per platform: fb, ig, yt, pin (BIZ-57), and links from our blog
- * (the parent site): blog (BLOG-35).
- */
-const REFS = new Set([...printableRefs(), ...guideRefs(), "results", "reveal", "fb", "ig", "yt", "pin", "blog"]);
-
-/**
  * Link-preview fetchers, crawlers and scripts. They open every link a profile or
  * post carries, so on the night the social profiles were set up they counted 40
  * "visits" before anything was posted (BIZ-60). WhatsApp's preview fetcher is
@@ -215,4 +207,6 @@ async function countRef(request: Request, env: Env, url: URL): Promise<void> {
   } catch (err) {
     console.error(err);
   }
+  // The funnel's first step (MKT-258): the same visit, counted in its own table so the steps line up.
+  await countStep(env, "landing", ref);
 }
