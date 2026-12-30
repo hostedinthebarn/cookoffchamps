@@ -53,9 +53,9 @@ describe("the sales landing page (SW-41)", () => {
     const doc = parse(landingPage(en, versions));
     expect(doc.querySelectorAll("h1")).toHaveLength(1);
     expect(doc.querySelector("h1")!.textContent).toBe("Run your cookoff with voting on your guests' phones");
-    const starts = [...doc.querySelectorAll("a.button")].filter((a) => a.getAttribute("href") === "/#login");
+    const starts = [...doc.querySelectorAll("a.button")].filter((a) => a.getAttribute("href") === "/?ref=welcome#login");
     expect(starts).toHaveLength(2);
-    expect(parse(landingPage(es, versions)).querySelector('a.button[href="/?lang=es#login"]')).toBeTruthy();
+    expect(parse(landingPage(es, versions)).querySelector('a.button[href="/?ref=welcome&lang=es#login"]')).toBeTruthy();
   });
 
   it("makes SoftwareApplication and FAQPage data from the same words, without a price or a rating", () => {
