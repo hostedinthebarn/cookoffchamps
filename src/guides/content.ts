@@ -382,14 +382,14 @@ export const en: GuidesContent = {
         { name: "Taste small", text: "A two-ounce cup per chili is enough, with crackers or plain rice between tastes." },
         { name: "Close voting before the second half", text: "Close voting early enough to reveal at halftime or after the game." },
         { name: "Reveal in order", text: "Show third, second and then first place, one at a time." },
-        { name: "Break ties", text: "Break ties by the highest Taste score. If it's still tied, re-vote between only the tied chilis." },
+        { name: "Break ties", text: "If two chilis tie, re-vote between only the tied chilis." },
       ],
       sections: [
         {
           id: "ballot",
           heading: "Print the ballot, or vote on phones",
           body: [
-            "The free printable has a ballot slip for each guest, a judging sheet and a tally sheet. Guests pick the best chili and the best garnish, and the judges' sheet scores five things from 1 to 5.",
+            "The free printable has a ballot slip for each guest and a tally sheet to count the votes. Guests pick their favorite chili and the best garnish.",
             `Rather skip the paper? Make a free event on ${SITE_NAME}, add each chili by name or photo, and print the QR poster. Guests scan and vote once. Nobody sees who cooked what.`,
           ],
         },
@@ -398,14 +398,14 @@ export const en: GuidesContent = {
           heading: "Breaking ties",
           body: [
             "Settle ties before anyone tastes, so nobody feels the rules changed.",
-            { list: ["Taste first: the highest Taste score wins.", "Still tied: re-vote between the tied chilis only."] },
+            "If two chilis tie, the tied ones go to a re-vote, between those chilis only.",
           ],
         },
         {
           id: "kids",
           heading: "Kids' entries",
           body: [
-            "Kids can enter too. Give their chili a number like anyone else's, and judge it the same way.",
+            "Kids can enter too. Give their chili a number like anyone else's, and put it on the same ballot.",
           ],
         },
       ],
@@ -413,8 +413,8 @@ export const en: GuidesContent = {
         { q: "How many chilis can I judge?", a: "Most home parties do four to eight. More than eight and palates tire." },
         { q: "Do guests need an account?", a: "No. They scan the QR code and vote once from their phone." },
         { q: "Is it free?", a: "Yes, for family and friends events." },
-        { q: "Can we use paper only?", a: "Yes. The ballot prints on one page and works with a pen and a bowl for the slips." },
-        { q: "How do we score fairly?", a: "Use the same five categories for everyone and average the ballots. The ballot explains it." },
+        { q: "Can we use paper only?", a: "Yes. The ballot slips print on one page, and a pen and a bowl are all you need." },
+        { q: "How do we pick a winner fairly?", a: "Everyone votes the same way, once. The most votes win, and a tie goes to a re-vote." },
       ],
     },
     {

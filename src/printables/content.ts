@@ -189,16 +189,16 @@ export const en: PrintablesContent = {
       path: "/printables/super-bowl-chili-ballot/",
       ref: "superbowl",
       guidePath: "/guides/super-bowl-chili-cookoff/",
-      title: "Free Super Bowl Chili Ballot and Score Sheet (PDF)",
+      title: "Free Super Bowl Chili Ballot and Tally Sheet (PDF)",
       h1: "Free Super Bowl chili cookoff ballot",
       description:
         "Run a Super Bowl chili cookoff at your party. Free printable ballot, free phone voting by QR code, and a tie-break rule so nobody argues at halftime.",
       intro:
-        "One free page for a Super Bowl chili cookoff: a ballot for each guest, a judging sheet for the judges and a tally sheet to count the votes.",
+        "One free PDF for a Super Bowl chili cookoff: a ballot slip for each guest and a tally sheet to count the votes.",
       sections: [
         {
           heading: "Super Bowl chili ballot",
-          text: "Guests pick the best chili and the best garnish on one page. The judging sheet scores five things from 1 to 5. It's all in the PDF.",
+          text: "Six ballot slips to a page, cut apart. Each guest picks their favorite chili and the best garnish. It's in the PDF.",
           to: "pdf",
           linkText: "Download the PDF",
         },
@@ -213,19 +213,10 @@ export const en: PrintablesContent = {
         "Set the rule before anyone cooks: crock pots only, or any pot, and a serving cap, for example one cup of chili per dish per guest.",
         "Number the pots, not the cooks. Blind voting keeps friendships intact.",
         "Taste small. A two-ounce cup per chili is enough, and crackers or plain rice help between tastes.",
-        "Break ties by the highest Taste score. If it's still tied, re-vote between only the tied chilis.",
+        "If two chilis tie, re-vote between only the tied chilis.",
       ],
       parts: [
         { kind: "slips", heading: "Super Bowl chili ballot", lines: ["Pick of the party (chili number)", "Best garnish (chili number)"] },
-        {
-          kind: "scores",
-          heading: "Super Bowl chili judging sheet",
-          scale: "Score each from 1 (meh) to 5 (seconds, please).",
-          judge: "Judge",
-          entry: "Chili #",
-          criteria: ["Taste", "Heat", "Texture", "Aroma and look", "Overall"],
-          total: "Total",
-        },
         { kind: "tally", heading: "Super Bowl chili tally", columns: ["Chili #", "Chili", "Cook", "Votes", "Total"], note: TALLY_NOTE },
       ],
     },
