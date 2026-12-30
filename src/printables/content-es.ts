@@ -103,6 +103,42 @@ export const es: PrintablesContent = {
       ],
     },
     {
+      id: "superbowl",
+      path: "/es/imprimibles/boleta-chili-super-bowl/",
+      ref: "superbowl",
+      guidePath: "/es/guias/concurso-de-chili-super-bowl/",
+      title: "Boleta y hoja de conteo gratis para el Super Bowl (PDF)",
+      h1: "Boleta gratis para el concurso de chili del Super Bowl",
+      description:
+        "Organiza un concurso de chili en tu fiesta del Super Bowl. Boleta imprimible gratis, votación por código QR desde el celular y una regla de desempate.",
+      intro:
+        "Un PDF gratis para un concurso de chili en el Super Bowl: una boleta para cada invitado y una hoja para contar los votos.",
+      sections: [
+        {
+          heading: "Boleta del concurso de chili del Super Bowl",
+          text: "Seis boletas por hoja para recortar. Cada invitado elige su chili favorito y el mejor adorno. Está en el PDF.",
+          to: "pdf",
+          linkText: "Descargar el PDF",
+        },
+        {
+          heading: `¿Prefieres votar con el celular? Hazlo gratis en ${SITE_NAME}`,
+          text: "Crea un evento gratis, agrega cada chili e imprime el cartel con el código QR. Los invitados lo escanean y votan una vez. Nadie sabe quién cocinó cada uno.",
+          to: "app",
+          linkText: "Organiza tu propio concurso, gratis",
+        },
+      ],
+      tips: [
+        "Define las reglas antes de cocinar: solo ollas de cocción lenta o cualquier olla, y una porción máxima por invitado.",
+        "Numera las ollas, no a los cocineros. La votación a ciegas cuida la amistad.",
+        "Prueba porciones pequeñas. Con unos 60 ml de cada chili basta; galletas saladas o arroz blanco ayudan entre una prueba y otra.",
+        "Desempate: si dos chilis empatan, se vota de nuevo solo entre los empatados.",
+      ],
+      parts: [
+        { kind: "slips", heading: "Boleta del concurso de chili del Super Bowl", lines: ["Favorito de la fiesta (número de chili)", "Mejor adorno (número de chili)"] },
+        { kind: "tally", heading: "Conteo del chili del Super Bowl", columns: ["N.º de chili", "Chili", "Cocinero", "Votos", "Total"], note: TALLY_NOTE },
+      ],
+    },
+    {
       id: "bbq",
       path: "/es/imprimibles/hoja-del-jurado-concurso-de-barbacoa/",
       ref: "bbq",

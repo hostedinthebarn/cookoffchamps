@@ -58,6 +58,15 @@ export const FOOD_TYPES: FoodType[] = [
     season: "Fall to Super Bowl: October to February",
   },
   {
+    id: "superbowl",
+    label: { en: "Super Bowl", es: "Super Bowl" },
+    preset: "chili",
+    sheetId: "superbowl",
+    guideIds: ["superbowl"],
+    board: "Super Bowl chili",
+    season: "Super Bowl: January to February",
+  },
+  {
     id: "bbq",
     label: { en: "BBQ", es: "Barbacoa" },
     preset: "bbq",
