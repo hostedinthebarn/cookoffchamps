@@ -4,14 +4,15 @@
 
 import type { Env } from "./env";
 import { guideRefs, printableRefs } from "../shared/foodTypes";
+import { LANDING_REF } from "../shared/refs";
 
 /**
  * The surfaces that link back to the home page with a ?ref=: the results page and
  * the reveal (SW-59), the QR codes on the printables (SW-62), the guides' closing links (SW-63)
  * the social posts, one ref per platform: fb, ig, yt, pin (BIZ-57), and links from our blog
- * (the parent site): blog (BLOG-35).
+ * (the parent site): blog (BLOG-35), and the landing pages' Start buttons: welcome (MKT-290).
  */
-export const REFS = new Set([...printableRefs(), ...guideRefs(), "results", "reveal", "fb", "ig", "yt", "pin", "blog"]);
+export const REFS = new Set([...printableRefs(), ...guideRefs(), "results", "reveal", "fb", "ig", "yt", "pin", "blog", LANDING_REF]);
 
 export type FunnelStep = "landing" | "signin" | "event_created";
 

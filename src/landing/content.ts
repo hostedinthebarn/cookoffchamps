@@ -1,4 +1,5 @@
 import { SITE_NAME } from "../site";
+import { LANDING_REF } from "../shared/refs";
 // The sales landing page (SW-41), at /welcome/ and /es/bienvenido/. The login screen at / stays clean
 // (Gary, 2026-10-27); this is where marketing traffic goes, and it links into the app.
 // Words live here, apart from the template (render.ts). The headline, lede and cost line are the
@@ -74,7 +75,7 @@ export const en: LandingContent = {
   lede: `${SITE_NAME} counts the votes, so you have no paper ballots to tally. Pie, chili, cookie or BBQ: guests scan a QR code and pick their favorite dish. They need no app and no account. Voting is blind, so people vote for the food, and you reveal the winners when you're ready.`,
   costLine: "Backyard and family cookoffs are free, with no limit on events. Judged events with scored categories will be a paid option. They aren't open yet.",
   startText: "Start a free cookoff",
-  startHref: "/#login",
+  startHref: `/?ref=${LANDING_REF}#login`,
   voteText: "Try voting with a code",
   voteHref: "/",
   appHref: "/",
@@ -127,7 +128,7 @@ export const es: LandingContent = {
   lede: `${SITE_NAME} cuenta los votos, así que no tienes que contar boletas de papel. Pay, chili, galletas o barbacoa: tus invitados escanean un código QR y eligen su platillo favorito. No necesitan app ni cuenta. La votación es a ciegas, así que votan por la comida, y tú anuncias a los ganadores cuando quieras.`,
   costLine: "Los concursos familiares y de patio son gratis, sin límite de eventos. Los eventos con jueces y categorías calificadas serán una opción de pago. Todavía no están disponibles.",
   startText: "Organizar un concurso gratis",
-  startHref: "/?lang=es#login",
+  startHref: `/?ref=${LANDING_REF}&lang=es#login`,
   voteText: "Probar la votación con un código",
   voteHref: "/?lang=es",
   appHref: "/?lang=es",

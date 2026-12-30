@@ -25,6 +25,18 @@ describe("funnel counter (MKT-258)", () => {
     expect(await rows()).toEqual([{ step: "landing", ref: "fb", hits: 3 }]);
   });
 
+  it("counts a visitor from a landing-page Start button under the welcome ref, from landing to sign-in (MKT-290)", async () => {
+    expect(knownRef("welcome")).toBe("welcome");
+    const visit = (path: string) => call(path, { headers: { "user-agent": BROWSER } });
+    await visit("/?ref=welcome#login"); // the English Start button
+    await visit("/?ref=welcome&lang=es#login"); // the Spanish one
+    await send("/api/auth/login", "POST", { email: "w@example.com", ref: "welcome" });
+    expect(await rows()).toEqual([
+      { step: "landing", ref: "welcome", hits: 2 },
+      { step: "signin", ref: "welcome", hits: 1 },
+    ]);
+  });
+
   it("counts a sign-in request under its ref, with no ref when none or an unknown one comes", async () => {
     await send("/api/auth/login", "POST", { email: "a@example.com", ref: "pin" });
     await send("/api/auth/login", "POST", { email: "b@example.com", ref: "spam" });

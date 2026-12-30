@@ -302,7 +302,7 @@ test("the sales page is real HTML at /welcome/, linked from the clean login scre
   await expect(page.getByRole("heading", { level: 1, name: "Run your cookoff with voting on your guests' phones" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("link", { name: "Start a free cookoff" }).first().click();
-  await expect(page).toHaveURL(/\/#login$/);
+  await expect(page).toHaveURL(/\/\?ref=welcome#login$/); // the landing page is counted as the source (MKT-290)
   await expect(page.getByRole("button", { name: "Email me a link" })).toBeVisible();
 });
 
