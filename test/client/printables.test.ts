@@ -45,7 +45,7 @@ describe("printables content (SW-62)", () => {
     const paths = printablePaths(versions);
     expect(paths).toContain("/printables/");
     expect(paths).toContain("/es/imprimibles/boleta-concurso-de-chili/");
-    expect(paths).toHaveLength(10);
+    expect(paths).toHaveLength(12);
     const xml = sitemap(paths);
     expect(xml).toContain(`<loc>${ORIGIN}/help/</loc>`);
     expect(xml).toContain(`<loc>${ORIGIN}/printables/chili-cookoff-ballot/</loc>`);

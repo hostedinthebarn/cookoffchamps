@@ -367,6 +367,57 @@ export const en: GuidesContent = {
       ],
     },
     {
+      id: "superbowl",
+      path: "/guides/super-bowl-chili-cookoff/",
+      printableId: "superbowl",
+      title: "How to run a Super Bowl chili cookoff",
+      description:
+        "How to run a Super Bowl chili cookoff at your party: set the rules, taste blind, break ties and reveal at halftime. Free printable ballot.",
+      intro:
+        "Chili and the big game go together. A cookoff turns a pile of slow cookers into the main event, and a few rules keep it fair.",
+      stepsTitle: "The short version",
+      steps: [
+        { name: "Set the rules", text: "Before anyone cooks: crock pots only, or any pot, and a serving cap, for example one cup per dish per guest." },
+        { name: "Number the pots", text: "Number the pots, not the cooks. Blind voting keeps friendships intact." },
+        { name: "Taste small", text: "A two-ounce cup per chili is enough, with crackers or plain rice between tastes." },
+        { name: "Close voting before the second half", text: "Close voting early enough to reveal at halftime or after the game." },
+        { name: "Reveal in order", text: "Show third, second and then first place, one at a time." },
+        { name: "Break ties", text: "Break ties by the highest Taste score. If it's still tied, re-vote between only the tied chilis." },
+      ],
+      sections: [
+        {
+          id: "ballot",
+          heading: "Print the ballot, or vote on phones",
+          body: [
+            "The free printable has a ballot slip for each guest, a judging sheet and a tally sheet. Guests pick the best chili and the best garnish, and the judges' sheet scores five things from 1 to 5.",
+            `Rather skip the paper? Make a free event on ${SITE_NAME}, add each chili by name or photo, and print the QR poster. Guests scan and vote once. Nobody sees who cooked what.`,
+          ],
+        },
+        {
+          id: "ties",
+          heading: "Breaking ties",
+          body: [
+            "Settle ties before anyone tastes, so nobody feels the rules changed.",
+            { list: ["Taste first: the highest Taste score wins.", "Still tied: re-vote between the tied chilis only."] },
+          ],
+        },
+        {
+          id: "kids",
+          heading: "Kids' entries",
+          body: [
+            "Kids can enter too. Give their chili a number like anyone else's, and judge it the same way.",
+          ],
+        },
+      ],
+      faq: [
+        { q: "How many chilis can I judge?", a: "Most home parties do four to eight. More than eight and palates tire." },
+        { q: "Do guests need an account?", a: "No. They scan the QR code and vote once from their phone." },
+        { q: "Is it free?", a: "Yes, for family and friends events." },
+        { q: "Can we use paper only?", a: "Yes. The ballot prints on one page and works with a pen and a bowl for the slips." },
+        { q: "How do we score fairly?", a: "Use the same five categories for everyone and average the ballots. The ballot explains it." },
+      ],
+    },
+    {
       id: "bbq",
       path: "/guides/backyard-bbq-cookoff/",
       printableId: "bbq",

@@ -58,8 +58,8 @@ describe("the food type registry (SW-123)", () => {
   });
 
   it("lists the refs the Worker counts: every printable and every guide", () => {
-    expect(printableRefs()).toEqual(["pie", "cookie", "chili", "bbq"]);
-    expect(guideRefs()).toEqual(["guide-pie", "guide-cookie", "guide-sugar-cookies", "guide-chili", "guide-bbq"]);
+    expect(printableRefs()).toEqual(["pie", "cookie", "chili", "superbowl", "bbq"]);
+    expect(guideRefs()).toEqual(["guide-pie", "guide-cookie", "guide-sugar-cookies", "guide-chili", "guide-superbowl", "guide-bbq"]);
   });
 });
 
@@ -96,9 +96,9 @@ describe("a food type's publish date", () => {
 
   it("leaves held-back sheets and guides out of the content", () => {
     const held = { sheetIds: new Set(["bbq"]), guideIds: new Set(["bbq"]) };
-    expect(liveSheets(printEn, held).sheets.map((s) => s.id)).toEqual(["pie", "cookie", "chili"]);
-    expect(liveGuides(guidesEn, held).guides.map((g) => g.id)).toEqual(["pie", "cookie", "sugar-cookies", "chili"]);
-    expect(liveSheets(printEn, heldBack("2026-12-14")).sheets).toHaveLength(4);
+    expect(liveSheets(printEn, held).sheets.map((s) => s.id)).toEqual(["pie", "cookie", "chili", "superbowl"]);
+    expect(liveGuides(guidesEn, held).guides.map((g) => g.id)).toEqual(["pie", "cookie", "sugar-cookies", "chili", "superbowl"]);
+    expect(liveSheets(printEn, heldBack("2026-12-14")).sheets).toHaveLength(5);
   });
 });
 

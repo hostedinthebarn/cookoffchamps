@@ -307,6 +307,57 @@ export const es: GuidesContent = {
       ],
     },
     {
+      id: "superbowl",
+      path: "/es/guias/concurso-de-chili-super-bowl/",
+      printableId: "superbowl",
+      title: "Cómo organizar un concurso de chili para el Super Bowl",
+      description:
+        "Cómo organizar un concurso de chili en tu fiesta del Super Bowl: fija las reglas, prueba a ciegas, desempata y revela en el medio tiempo. Boleta imprimible gratis.",
+      intro:
+        "El chili y el partido grande van juntos. Un concurso convierte las ollas de cocción lenta en el plato fuerte, y unas cuantas reglas lo mantienen justo.",
+      stepsTitle: "Lo esencial",
+      steps: [
+        { name: "Define las reglas", text: "Antes de cocinar: solo ollas de cocción lenta o cualquier olla, y una porción máxima por invitado." },
+        { name: "Numera las ollas", text: "Numera las ollas, no a los cocineros. La votación a ciegas cuida la amistad." },
+        { name: "Prueba porciones pequeñas", text: "Unos 60 ml de cada chili basta, con galletas saladas o arroz blanco entre una prueba y otra." },
+        { name: "Cierra la votación antes del segundo tiempo", text: "Ciérrala a tiempo para revelar en el medio tiempo o al terminar el partido." },
+        { name: "Revela en orden", text: "Muestra el tercer lugar, el segundo y por último el primero, uno a la vez." },
+        { name: "Desempata", text: "Gana la mayor calificación en Sabor. Si sigue el empate, se vota de nuevo solo entre los empatados." },
+      ],
+      sections: [
+        {
+          id: "ballot",
+          heading: "Imprime la boleta o vota con el celular",
+          body: [
+            "La hoja imprimible gratis trae una boleta para cada invitado, una hoja para el jurado y una hoja para contar los votos. Los invitados eligen el mejor chili y el mejor adorno, y la hoja del jurado califica cinco aspectos del 1 al 5.",
+            `¿Prefieres dejar el papel? Crea un evento gratis en ${SITE_NAME}, agrega cada chili con su nombre o foto e imprime el cartel con el código QR. Los invitados lo escanean y votan una vez. Nadie sabe quién cocinó cada uno.`,
+          ],
+        },
+        {
+          id: "ties",
+          heading: "Cómo desempatar",
+          body: [
+            "Decide cómo se resuelven los empates antes de probar, para que nadie sienta que cambiaron las reglas.",
+            { list: ["Primero el sabor: gana la calificación más alta en Sabor.", "Si sigue el empate: se vota de nuevo solo entre los chilis empatados."] },
+          ],
+        },
+        {
+          id: "kids",
+          heading: "Los chilis de los niños",
+          body: [
+            "Los niños también pueden participar. Dales un número a su chili como a cualquier otro, y califícalo igual.",
+          ],
+        },
+      ],
+      faq: [
+        { q: "¿Cuántos chilis se pueden juzgar?", a: "En casa, lo normal son entre cuatro y ocho. Con más de ocho el paladar se cansa." },
+        { q: "¿Los invitados necesitan cuenta?", a: "No. Escanean el código QR y votan una vez desde su celular." },
+        { q: "¿Es gratis?", a: "Sí, para eventos con familia y amigos." },
+        { q: "¿Se puede usar solo papel?", a: "Sí. La boleta cabe en una hoja y solo hace falta un bolígrafo y un recipiente para las boletas." },
+        { q: "¿Cómo calificar con justicia?", a: "Las mismas cinco categorías para todos, y se promedian las boletas. La boleta lo explica." },
+      ],
+    },
+    {
       id: "bbq",
       path: "/es/guias/concurso-de-barbacoa-en-casa/",
       printableId: "bbq",
