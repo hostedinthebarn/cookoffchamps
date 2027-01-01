@@ -23,7 +23,7 @@ describe("guides content (SW-63)", () => {
     const shape = (c: GuidesContent) =>
       c.guides.map((g) => [g.id, g.printableId, g.steps.length, g.sections.map((s) => s.id), g.faq.length]);
     expect(shape(es)).toEqual(shape(en));
-    expect(en.guides.map((g) => g.id)).toEqual(["pie", "cookie", "sugar-cookies", "chili", "superbowl", "bbq"]);
+    expect(en.guides.map((g) => g.id)).toEqual(["pie", "cookie", "sugar-cookies", "chili", "superbowl", "bbq", "chili-rules", "cookie-rules", "soup"]);
   });
 
   it("publishes English under /guides/ and Spanish under /es/guias/", () => {
@@ -39,7 +39,7 @@ describe("guides content (SW-63)", () => {
 
   it("lists every guide in the sitemap", () => {
     const paths = guidePaths(versions);
-    expect(paths).toHaveLength(12);
+    expect(paths).toHaveLength(18);
     const xml = sitemap([...printablePaths(printables), ...paths]);
     expect(xml).toContain(`<loc>${ORIGIN}/guides/judge-a-chili-cookoff/</loc>`);
     expect(xml).toContain(`<loc>${ORIGIN}/es/guias/concurso-de-pays-de-accion-de-gracias/</loc>`);
@@ -104,10 +104,12 @@ describe("a guide's page", () => {
   });
 
   it("covers the advice each guide promises: blind voting, ties and kids", () => {
-    for (const g of en.guides.filter((x) => x.id !== "sugar-cookies")) {
+    // A recipe and the two rules pages promise something else (the rules pages have their own test), and soup has no kids' part.
+    const exempt = ["sugar-cookies", "chili-rules", "cookie-rules"];
+    for (const g of en.guides.filter((x) => !exempt.includes(x.id))) {
       const ids = g.sections.map((s) => s.id);
       expect(ids).toContain("ties");
-      expect(ids).toContain("kids");
+      if (g.id !== "soup") expect(ids).toContain("kids");
     }
     expect(en.guides.find((g) => g.id === "pie")!.sections.map((s) => s.id)).toContain("blind");
   });
@@ -184,6 +186,44 @@ describe("the sugar cookie guide (MKT-123)", () => {
     const nums = (c: GuidesContent) =>
       JSON.stringify(find(c).sections.slice(0, 2).map((s) => s.body.filter((b) => typeof b !== "string" && "list" in b).map((b) => (b as { list: string[] }).list.map((i) => i.replace(/ g\b/g, "g").match(/\((\d+g?) ?g?\)|\d+ \d\/\d|\d\/\d|\d+/g)))));
     expect(nums(es)).toEqual(nums(en));
+  });
+});
+
+describe("the rules pages and the soup guide (MKT-297)", () => {
+  const find = (c: GuidesContent, id: string) => c.guides.find((g) => g.id === id)!;
+  const numbered = (c: GuidesContent, id: string) =>
+    find(c, id).sections.flatMap((s) => s.body).flatMap((b) => (typeof b !== "string" && "numbered" in b ? b.numbered : []));
+
+  it("prints each template as one numbered list, with the same 11 rules in both languages", () => {
+    for (const id of ["chili-rules", "cookie-rules"]) {
+      for (const c of versions) {
+        const rules = [...doc(c, id).querySelectorAll("#rules ol li")].map((li) => li.textContent);
+        expect(rules).toHaveLength(11);
+        expect(rules).toEqual(numbered(c, id));
+      }
+      // The same blanks to fill in, rule by rule.
+      const blanks = (c: GuidesContent) => numbered(c, id).map((r) => r.match(/\[/g)?.length ?? 0);
+      expect(blanks(es)).toEqual(blanks(en));
+    }
+  });
+
+  it("keeps the numbers the same in both languages: amounts, scores and temperatures", () => {
+    const words = (c: GuidesContent, id: string) => JSON.stringify(find(c, id).sections.map((s) => s.body));
+    const nums = (t: string) => (t.replace(/ \(\d+°C\)/g, "").match(/\d+(\.\d+)?/g) ?? []).sort();
+    for (const id of ["chili-rules", "cookie-rules", "soup"]) expect(nums(words(es, id))).toEqual(nums(words(en, id)));
+  });
+
+  it("links only to pages the site builds", () => {
+    const built = new Set([...guidePaths(versions), ...printablePaths(printables)]);
+    for (const c of versions) {
+      for (const id of ["chili-rules", "cookie-rules", "soup"]) {
+        const hrefs = [...doc(c, id).querySelectorAll("main a")].map((a) => a.getAttribute("href")!).filter((h) => h.startsWith("/") && !h.startsWith("/?") && !h.endsWith(".pdf"));
+        for (const h of hrefs) expect(built.has(h), `${id} (${c.lang}) links ${h}`).toBe(true);
+      }
+    }
+    for (const p of printables) {
+      for (const s of p.sheets) for (const x of s.sections ?? []) if (x.to.startsWith("/")) expect(built.has(x.to), `${s.id} links ${x.to}`).toBe(true);
+    }
   });
 });
 

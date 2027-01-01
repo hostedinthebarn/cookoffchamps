@@ -18,6 +18,7 @@ function part(p: string | { text: string; href: string }): string {
 
 function block(b: Block): string {
   if (typeof b === "string") return `<p>${escapeHtml(b)}</p>`;
+  if ("numbered" in b) return `<ol>${b.numbered.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ol>`;
   if ("parts" in b) return `<p>${b.parts.map(part).join("")}</p>`;
   return `<ul>${b.list.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`;
 }

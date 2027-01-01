@@ -434,5 +434,239 @@ export const es: GuidesContent = {
         { q: "¿Cómo se juzga un concurso con justicia?", a: "Numera cada participante en una caja igual, esconde la lista de cocineros, juzga una carne a la vez y que el jurado califique antes de comentar." },
       ],
     },
+    {
+      id: "chili-rules",
+      path: "/es/guias/reglas-y-categorias-concurso-de-chili/",
+      printableId: "chili",
+      title: "Reglas y categorías para un concurso de chili",
+      description:
+        "Una plantilla de reglas para un concurso de chili que puedes copiar, y las categorías que funcionan en la oficina, la iglesia o el patio. Con boleta imprimible gratis.",
+      intro:
+        "Casi todas las discusiones de un concurso de chili son por algo que nadie escribió: si valen los frijoles, a qué hora debían estar las ollas, quién desempata. Copia las reglas de abajo, llena los espacios y mándalas con la invitación.",
+      stepsTitle: "La versión corta",
+      steps: [
+        { name: "Decide lo de los frijoles", text: "Se permiten, no se permiten o tienen su propia categoría. Dilo en la invitación." },
+        { name: "Elige las categorías", text: "Con hasta 7 chilis basta una. Procura tener al menos 3 chilis en cada una." },
+        { name: "Fija la hora de entrega", text: "Que sea 30 minutos antes de la cata, para numerar las ollas y revisar que estén calientes." },
+        { name: "Decide quién elige", text: "Jueces, voto de los invitados o ambos. Si haces los dos, da un premio a cada uno." },
+        { name: "Acuerda el desempate", text: "Gana la nota más alta de sabor. Escríbelo antes de que alguien pruebe." },
+        { name: "Manda las reglas", text: "Los cocineros las necesitan con la invitación, no el mismo día." },
+      ],
+      sections: [
+        {
+          id: "rules",
+          heading: "Plantilla de reglas para copiar",
+          body: [
+            "Cambia lo que está entre [corchetes].",
+            {
+              numbered: [
+                "Fecha y lugar. [Fecha], [lugar]. El chili debe estar en la mesa a las [hora]. La cata empieza a las [hora] y la votación cierra a las [hora].",
+                "Participantes. Un chili por cocinero o equipo. Avisa a [nombre] que participas antes del [fecha].",
+                "Cantidad. Trae al menos [cantidad], en una olla de cocción lenta o en una olla que podamos mantener caliente.",
+                "Hecho en casa. Prepara tu chili desde cero. Se vale usar frijoles y tomates de lata. Chili de lata, no.",
+                "Frijoles. Los frijoles [se permiten / no se permiten / tienen su propia categoría].",
+                "Seguridad. Cocina tu chili por completo antes de llegar, tráelo caliente y mantenlo a 140°F (60°C) o más. Si estaba refrigerado, recaliéntalo a 165°F (74°C) en la estufa antes de pasarlo a la olla de cocción lenta.",
+                "Tarjeta de ingredientes. Anota si lleva carne, frutos secos, lácteos, gluten o mariscos, e indica si es suave, medio o picante. Entrega la tarjeta al organizador. No pongas tu nombre en la mesa.",
+                "Cata a ciegas. Cada chili recibe un número. No le digas a nadie cuál es el tuyo hasta que se anuncien los ganadores.",
+                "Calificación. [Los jueces califican cada chili del 1 al 10 en aroma, color, consistencia, sabor y retrogusto. / Los invitados votan por su favorito, un voto cada uno.]",
+                "Empates. Gana la nota más alta de sabor. Si sigue el empate, los jueces vuelven a probar los chilis empatados y votan. [Si solo votan los invitados: se vota de nuevo solo entre los empatados.]",
+                "Premios. [Haz la lista.] La decisión del organizador es definitiva.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "settle-first",
+          heading: "Las reglas que debes decidir primero",
+          body: [
+            "Frijoles. Decídelo antes que nada. La International Chili Society (ICS) no permite frijoles en su categoría Traditional Red y los exige en Homestyle, y esa división también funciona en casa. Con menos de 8 chilis, nosotros permitiríamos los frijoles y dejaríamos una sola categoría.",
+            "Cuánto traer. Calcúlalo con la lista de invitados. Una prueba de 2 oz para 40 invitados son 80 oz, o sea 2.5 cuartos de galón, así que pide 3. Si la gente va a cenar platos completos, pide más.",
+            "Hora de entrega. Que sea 30 minutos antes de la cata. Así te da tiempo de numerar las ollas, revisar que estén calientes y encontrar la extensión eléctrica.",
+            "Quién decide. Elige jueces, voto de los invitados o ambos. Si haces los dos, da un premio a cada uno, para que los dos resultados no tengan que coincidir.",
+          ],
+        },
+        {
+          id: "categories",
+          heading: "Categorías para un concurso de chili",
+          body: [
+            "Procura tener al menos 3 chilis en cada categoría. Con menos, participar es casi ganar.",
+            { list: ["Hasta 7 chilis: una categoría, Mejor chili, más un premio del público.", "De 8 a 14: dos o tres, como Rojo, Con frijoles y Estilo libre.", "15 o más: cuatro o cinco de la lista de abajo."] },
+            "Categorías por estilo:",
+            { list: ["Rojo: carne y chiles rojos, sin frijoles.", "Con frijoles: el que casi todos hacen en casa.", "Verde: chiles verdes, a menudo con cerdo.", "Blanco: normalmente pollo y frijoles blancos.", "Vegetariano: sin carne ni caldo de carne.", "Estilo libre: para quien le puso chocolate y quiere contarlo."] },
+            "Premios que no necesitan su propia categoría:",
+            { list: ["Premio del público: el favorito de los invitados.", "Mejor picante: pica, y aun así se disfruta.", "Más creativo: el ingrediente que nadie adivinó.", "Mejor nombre: pon una tarjeta con el nombre de cada chili y deja que los invitados voten por los nombres.", "Mejor cocinero joven: un premio para los niños que hicieron el suyo."] },
+            "Mejor nombre y Mejor cocinero joven pueden delatar a un cocinero. Anúncialos cuando ya haya cerrado la votación principal.",
+          ],
+        },
+        {
+          id: "places",
+          heading: "Cambios para la oficina, la iglesia y el patio",
+          body: [
+            "Oficina: pide que traigan el chili caliente y revisa cuántas ollas aguanta un enchufe. Varias en el mismo circuito pueden botar el interruptor.",
+            "Iglesia o recaudación: decide si el voto es gratis o cuesta un dólar en un frasco. Si el dinero cuenta como votos, dilo en las reglas, porque gana quien más gasta. Pregunta al departamento de salud local si necesitas permiso para servir comida al público.",
+            "Patio: olvida a los jueces y deja que todos voten. Pon la mesa de los niños junto a los chilis suaves.",
+          ],
+        },
+        {
+          id: "official",
+          heading: "Si vas a entrar a un concurso oficial",
+          body: [
+            "Los concursos oficiales de la ICS o de la Chili Appreciation Society International (CASI) tienen su propio reglamento, y las reglas cambian. Lee el vigente antes de cocinar. La plantilla de arriba es para concursos entre amigos.",
+            { parts: ["Para la calificación, mira ", { text: "cómo juzgar un concurso de chili", href: "/es/guias/como-juzgar-un-concurso-de-chili/" }, "."] },
+          ],
+        },
+      ],
+      faq: [
+        { q: "¿Cuáles son las reglas básicas de un concurso de chili?", a: "Un chili por cocinero, hecho en casa, una hora fija de entrega, ollas numeradas para catar a ciegas y un desempate acordado antes de probar." },
+        { q: "¿Se permiten los frijoles en un concurso de chili?", a: "Lo decide el organizador. Las reglas de la ICS no los permiten en Traditional Red y los exigen en Homestyle. Muchos concursos caseros los permiten o les dan su propia categoría." },
+        { q: "¿Cuántas categorías debe tener un concurso de chili?", a: "Una con hasta 7 chilis, y 2 o 3 con hasta 14. Procura tener al menos 3 chilis en cada una." },
+        { q: "¿Qué califican los jueces?", a: "Aroma, color, consistencia, sabor y retrogusto. El sabor suele valer más." },
+      ],
+    },
+    {
+      id: "cookie-rules",
+      path: "/es/guias/reglas-concurso-de-galletas/",
+      printableId: "cookie",
+      title: "Reglas y categorías para un concurso de galletas",
+      description:
+        "Reglas para un concurso de galletas que puedes copiar, con categorías para cualquier época del año, una guía para calificar y una hoja de puntos imprimible gratis.",
+      intro:
+        "Estas reglas sirven para una venta de pasteles, una escuela, una oficina o una mesa en la feria, en cualquier época del año. Cópialas, llena los espacios y mándalas a los participantes al menos 2 semanas antes.",
+      stepsTitle: "La versión corta",
+      steps: [
+        { name: "Elige las categorías", text: "Con tres participantes ya vale la pena juzgar una categoría. Con menos de 8, da un premio principal y uno del público." },
+        { name: "Di cuántas traer", text: "Una galleta por juez, suficientes para que prueben los invitados y 2 de reserva para un empate." },
+        { name: "Decide lo de la masa comprada", text: "Se permita o no, ponlo en las reglas. Alguien va a preguntar ese día." },
+        { name: "Manda las reglas", text: "Da a los participantes al menos 2 semanas." },
+        { name: "Numera los platos", text: "Platos lisos y sin nombre. Que guarde la lista alguien que no sea juez." },
+        { name: "Primero califica, luego comenta", text: "Los jueces anotan cada calificación antes de seguir y hablan cuando ya entregaron las hojas." },
+      ],
+      sections: [
+        {
+          id: "rules",
+          heading: "Reglas para copiar",
+          body: [
+            "Cambia lo que está entre [corchetes].",
+            {
+              numbered: [
+                "Quién puede participar. Abierto a [todos / miembros / estudiantes]. Los participantes de [edad] años o menos entran en la categoría infantil.",
+                "Cómo participar. Avisa a [nombre] antes del [fecha]. Una receta por persona en cada categoría.",
+                "Cuántas traer. [Número] galletas de un solo tipo, todas de la misma receta.",
+                "Hechas en casa. Hornea desde cero. La masa comprada y las mezclas [se permiten / no se permiten].",
+                "Entrega. Lleva tus galletas a [lugar] entre las [hora] y las [hora]. Las que lleguen tarde se comparten, pero no se juzgan.",
+                "Plato liso. Usa un plato o una caja lisa, sin nombre. Nosotros le ponemos un número.",
+                "Alérgenos. Entrega una tarjeta que diga si llevan frutos secos, cacahuate, lácteos, huevo, trigo, soya o ajonjolí. La pondremos junto al plato.",
+                "Sin refrigeración. Las galletas deben poder estar a temperatura ambiente. Nada de rellenos de crema, natilla o queso crema.",
+                "Calificación. Los jueces califican cada galleta del 1 al 5 en sabor, textura y apariencia. El sabor cuenta doble.",
+                "Empates. Gana la nota más alta de sabor. Si sigue el empate, los jueces vuelven a probar las dos y votan.",
+                "Premios. [Haz la lista.] La decisión de los jueces es definitiva.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "how-many",
+          heading: "Cuántas galletas pedir",
+          body: [
+            "Da 1 galleta a cada juez y guarda 2 por si hay empate. Si votan los invitados, corta las galletas en mitades o en cuartos.",
+            "Ejemplo: 3 jueces y 40 invitados, con cada galleta cortada en cuartos. Son 3 galletas enteras, 10 para los invitados y 2 de reserva, o sea 15. Pide 18.",
+            "Si solo hay jueces, con una docena sobra.",
+          ],
+        },
+        {
+          id: "categories",
+          heading: "Categorías para un concurso de galletas",
+          body: [
+            "Por tipo:",
+            { list: ["Con chispas de chocolate: necesitan su propia categoría, o van a llenar las demás.", "De cucharada: avena, mantequilla de cacahuate, snickerdoodles.", "Extendidas y cortadas: galletas de azúcar, shortbread, jengibre.", "Barras y brownies: inclúyelos aquí, o déjalos fuera por escrito.", "Rellenas: mermelada y crema de mantequilla. Evita los rellenos que necesitan refrigerador.", "Sin horno: buenas para niños y cocinas calurosas."] },
+            "Por participante:",
+            { list: ["Niños, divididos por edad si hay suficientes.", "Quienes participan por primera vez.", "Reposteros profesionales, si alguno participa. Júzgalos aparte de quienes hornean en casa."] },
+            "Premios especiales:",
+            { list: ["Premio del público: la favorita de los invitados.", "Mejor decorada: solo cuenta la apariencia.", "Mejor receta de familia: pide una línea sobre su origen y léela con los resultados.", "Mejor sin gluten o vegana. Vienen de cocinas caseras, así que avisa a quienes tengan alergia o enfermedad celíaca que pueden haber tocado otros ingredientes."] },
+            "Temas para todo el año: corazones de San Valentín, flores de primavera, rojo, blanco y azul para el 4 de julio, regreso a clases, especias de otoño.",
+            { parts: ["¿Lo haces en diciembre? Usa nuestra ", { text: "guía del concurso de galletas de Navidad", href: "/es/guias/concurso-de-galletas-de-navidad/" }, "."] },
+          ],
+        },
+        {
+          id: "judging",
+          heading: "Cómo calificar un concurso de galletas",
+          body: [
+            { list: ["Sabor, del 1 al 5, doble: equilibrado, fresco, sabe a lo que dice ser.", "Textura, del 1 al 5: la correcta para su tipo, como un shortbread crujiente o una snickerdoodle suave.", "Apariencia, del 1 al 5: tamaño parejo, horneado parejo, buen acabado."] },
+            "La nota máxima es 20. Los jueces deben anotar cada calificación antes de seguir y comparar notas cuando ya entregaron las hojas.",
+            "Nuestra hoja de puntos imprimible gratis tiene sabor, textura, apariencia y una columna de espíritu festivo. Fuera de las fiestas, usa esa columna para tu tema o déjala en blanco. Cuenta doble el sabor al sumar cada fila.",
+          ],
+        },
+        {
+          id: "fair",
+          heading: "Para que sea justo",
+          body: [
+            { list: ["Numera los platos y deja la lista con alguien que no sea juez.", "Haz que cada juez empiece en un plato distinto, para que no se pruebe siempre la misma galleta al final.", "Pon agua y galletas saladas simples.", "Nadie debe juzgar una categoría en la que participa, ni en la que participan sus hijos."] },
+          ],
+        },
+      ],
+      faq: [
+        { q: "¿Qué categorías funcionan en un concurso de galletas?", a: "Chispas de chocolate, de cucharada, cortadas y barras cubren casi todo. Agrega una categoría infantil y un premio del público." },
+        { q: "¿Cómo se juzga un concurso de galletas?", a: "Numera los platos y califica cada galleta del 1 al 5 en sabor, textura y apariencia. Cuenta doble el sabor y suma." },
+        { q: "¿Cuántos jueces se necesitan?", a: "Tres funcionan bien. Cinco son mejor en un concurso grande, porque una opinión fuera de lo común pesa menos." },
+        { q: "¿Se puede usar mezcla para pastel o masa comprada?", a: "Tú decides. Pon la respuesta en las reglas, porque alguien va a preguntar ese día." },
+      ],
+    },
+    {
+      id: "soup",
+      path: "/es/guias/concurso-de-sopas/",
+      printableId: "soup",
+      title: "Cómo organizar un concurso de sopas",
+      description:
+        "Cómo organizar un concurso de sopas: numera las ollas, elige categorías, califica aroma, apariencia, textura y sabor, y mantén la sopa caliente y segura. Boleta imprimible gratis.",
+      intro:
+        "Un concurso de sopas es un almuerzo con premio al final. Cada quien trae una olla, los invitados prueban un poco de cada una y gana la mejor.",
+      stepsTitle: "La versión corta",
+      steps: [
+        { name: "Pon las reglas", text: "Una sopa por cocinero, hecha en casa, en la mesa a una hora fija." },
+        { name: "Numera las ollas", text: "Pon un número frente a cada olla y guarda la lista de cocineros fuera de la vista." },
+        { name: "Pon una tarjeta de ingredientes", text: "La sopa esconde cosas. Puede haber crema, harina, mariscos y caldo de pollo en un plato que parece de pura verdura." },
+        { name: "Sirve pruebas pequeñas", text: "Basta un vaso de 2 oz. Diez platos llenos de sopa hacen una tarde muy larga." },
+        { name: "Voten y cuenten", text: "Los invitados llenan una boleta, los jueces su hoja, y una persona suma todo." },
+        { name: "Anuncia tercero, segundo y primero", text: "Después di quién hizo cada una." },
+      ],
+      sections: [
+        {
+          id: "categories",
+          heading: "Categorías para un concurso de sopas",
+          body: [
+            "Con 7 sopas o menos, da un premio a la Mejor sopa y otro a la Más creativa. Con más, divídelas:",
+            { list: ["Cremosas: chowders, bisques, sopa de papa.", "De caldo: pollo con fideos, verduras, sopa de tortilla.", "Frijoles y lentejas: frijol negro, chícharo partido, lentejas.", "Vegetarianas: sin carne y sin caldo de carne.", "Guisos, gumbo y chili: da a los espesos su propia categoría, o déjalos fuera y avísalo."] },
+          ],
+        },
+        {
+          id: "judging",
+          heading: "Qué califican los jueces",
+          body: [
+            { list: ["Aroma: ¿dan ganas de tomar la cuchara?", "Apariencia: buen color, con ingredientes que se reconocen.", "Textura: la correcta para el tipo de sopa. Una bisque debe ser tersa, y los fideos deben conservar algo de firmeza.", "Sabor: sazón y equilibrio."] },
+            "Juzga cada sopa como el tipo de sopa que es. Un caldo claro no debe perder puntos por ser ligero.",
+            "Pon agua y pan simple entre pruebas. Empieza con los caldos ligeros y termina con las cremosas y las picantes.",
+          ],
+        },
+        {
+          id: "ties",
+          heading: "Cómo desempatar",
+          body: ["Acuérdalo antes de que alguien pruebe. Gana la nota más alta de sabor. Si sigue el empate, se vota de nuevo solo entre las sopas empatadas."],
+        },
+        {
+          id: "safety",
+          heading: "Mantén la sopa caliente y segura",
+          body: [
+            "Esto sigue los consejos del USDA:",
+            { list: ["Mantén la sopa a 140°F (60°C) o más mientras esté servida. Revísala con un termómetro de cocina.", "Si estaba refrigerada, recaliéntala primero a 165°F (74°C) en la estufa o el microondas. Luego pásala a una olla de cocción lenta ya caliente. El USDA no recomienda recalentar sobras en la olla de cocción lenta.", "Refrigera las sobras en recipientes poco profundos antes de 2 horas."] },
+            "Varias ollas en un mismo circuito pueden botar el interruptor, así que repártelas por el salón.",
+          ],
+        },
+      ],
+      faq: [
+        { q: "¿Cuánta sopa debe traer cada cocinero?", a: "Multiplica los invitados por 2 oz. Para 40 invitados son 80 oz, o 2.5 cuartos de galón, así que pide 3. Pide más si la sopa también es la cena." },
+        { q: "¿Cuántas sopas se necesitan para un concurso?", a: "Con tres basta. Después de 8 o 10, la gente se llena y las últimas sopas salen perdiendo." },
+        { q: "¿El chili cuenta como sopa?", a: "Decídelo antes de mandar la invitación. Si esperas varios, da al chili su propio premio." },
+      ],
+    },
   ],
 };

@@ -44,7 +44,7 @@ export const FOOD_TYPES: FoodType[] = [
     label: { en: "Cookie", es: "Galletas" },
     preset: "general",
     sheetId: "cookie",
-    guideIds: ["cookie", "sugar-cookies"],
+    guideIds: ["cookie", "sugar-cookies", "cookie-rules"],
     board: "Cookie exchange voting",
     season: "Christmas: November to December",
   },
@@ -53,7 +53,7 @@ export const FOOD_TYPES: FoodType[] = [
     label: { en: "Chili", es: "Chili" },
     preset: "chili",
     sheetId: "chili",
-    guideIds: ["chili"],
+    guideIds: ["chili", "chili-rules"],
     board: "Chili cook-off ideas",
     season: "Fall to Super Bowl: October to February",
   },
@@ -74,6 +74,15 @@ export const FOOD_TYPES: FoodType[] = [
     guideIds: ["bbq"],
     board: "BBQ cook-off ideas",
     season: "Memorial Day to July 4th: push live by May",
+  },
+  {
+    id: "soup",
+    label: { en: "Soup", es: "Sopas" },
+    preset: "general",
+    sheetId: "soup",
+    guideIds: ["soup"],
+    board: "Chili cook-off ideas",
+    season: "Fall and winter: October to February",
   },
 ];
 

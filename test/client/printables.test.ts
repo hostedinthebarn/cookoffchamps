@@ -45,7 +45,7 @@ describe("printables content (SW-62)", () => {
     const paths = printablePaths(versions);
     expect(paths).toContain("/printables/");
     expect(paths).toContain("/es/imprimibles/boleta-concurso-de-chili/");
-    expect(paths).toHaveLength(12);
+    expect(paths).toHaveLength(14);
     const xml = sitemap(paths);
     expect(xml).toContain(`<loc>${ORIGIN}/help/</loc>`);
     expect(xml).toContain(`<loc>${ORIGIN}/printables/chili-cookoff-ballot/</loc>`);
@@ -97,14 +97,16 @@ describe("a printable's page", () => {
       "Chili cook-off ballot",
       "Printable chili judging sheet",
       "How to score, and how to break a tie",
+      "Need rules to send out?",
       "Rather vote on phones? Run it free on Cookoff Champs",
       "Tips for the day",
     ]);
     const links = [...doc.querySelectorAll(".no-print p a:not(.button)")].map((a) => [a.textContent, a.getAttribute("href")]);
-    expect(links.slice(0, 4)).toEqual([
+    expect(links.slice(0, 5)).toEqual([
       ["Download the PDF", "/printables/chili-cookoff-ballot.pdf"],
       ["Download the PDF", "/printables/chili-cookoff-ballot.pdf"],
       ["How to judge a chili cookoff", "/guides/judge-a-chili-cookoff/"],
+      ["Chili cook-off rules template and categories", "/guides/chili-cookoff-rules-and-categories/"],
       ["Go to Cookoff Champs", "/"],
     ]);
     expect(doc.body.textContent).not.toMatch(/\bPro\b|\$|PDFs/);

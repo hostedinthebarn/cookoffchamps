@@ -56,6 +56,14 @@ export const es: PrintablesContent = {
       description:
         "Hoja de puntos gratis para imprimir para un concurso de galletas navideñas: el jurado califica sabor, textura, presentación y espíritu navideño. Incluye boletas. PDF tamaño carta.",
       intro: "Una hoja de puntos para cada juez, más boletas del voto del público para todos los demás.",
+      sections: [
+        {
+          heading: "¿Necesitas reglas para mandar?",
+          text: "Copia nuestra plantilla y llena los espacios. Sirve en cualquier época del año.",
+          to: "/es/guias/reglas-concurso-de-galletas/",
+          linkText: "Reglas y categorías para un concurso de galletas",
+        },
+      ],
       tips: [
         "Dale a cada juez su propia hoja, y que califiquen antes de comentarlo entre ellos.",
         "Un plato de cada galleta por juez lo mantiene justo: a nadie le toca la rota.",
@@ -83,6 +91,14 @@ export const es: PrintablesContent = {
       description:
         "Boleta gratis para imprimir para un concurso de chili, una hoja del jurado para aroma, color, consistencia, sabor y regusto, y una hoja de conteo. PDF tamaño carta.",
       intro: "Boletas para invitados, una hoja del jurado con las cinco cosas que se califican en un chili, y una hoja de conteo.",
+      sections: [
+        {
+          heading: "¿Necesitas reglas para mandar?",
+          text: "Copia nuestra plantilla, llena los espacios y mándala con la invitación. Incluye frijoles, hora de entrega, seguridad y empates.",
+          to: "/es/guias/reglas-y-categorias-concurso-de-chili/",
+          linkText: "Reglas y categorías para un concurso de chili",
+        },
+      ],
       tips: [
         "Sirve cada chili en vasos iguales y numerados, para que nadie sepa de quién es cada uno.",
         "Ten agua, galletas saladas o pan entre probadas.",
@@ -185,6 +201,56 @@ export const es: PrintablesContent = {
         },
         { kind: "slips", heading: "Voto del público: barbacoa", lines: ["Mi barbacoa favorita"] },
         { kind: "tally", heading: "Conteo del concurso de barbacoa", columns: ["Núm.", "Platillo", "Cocinero", "Votos", "Total"], note: TALLY_NOTE },
+      ],
+    },
+    {
+      id: "soup",
+      path: "/es/imprimibles/boleta-concurso-de-sopas/",
+      ref: "soup",
+      guidePath: "/es/guias/concurso-de-sopas/",
+      title: "Boleta gratis para un concurso de sopas (PDF)",
+      h1: "Boleta imprimible gratis para un concurso de sopas",
+      description:
+        "Boleta gratis para imprimir para un concurso de sopas: 6 boletas por hoja, una hoja del jurado y una hoja de conteo en un PDF. O vota desde el celular con un código QR.",
+      intro:
+        "Un PDF gratis de tres páginas: seis boletas para recortar, una hoja del jurado y una hoja de conteo. Sin registrarte.",
+      sections: [
+        {
+          heading: "Boleta del concurso de sopas",
+          text: "Seis boletas por hoja para recortar. Cada invitado escribe el número de la mejor sopa y de la más creativa.",
+          to: "pdf",
+          linkText: "Descargar el PDF",
+        },
+        {
+          heading: "Hoja del jurado imprimible",
+          text: "Una fila por sopa, del 1 al 10 en aroma, apariencia, textura y sabor. Está en el mismo PDF.",
+          to: "pdf",
+          linkText: "Descargar el PDF",
+        },
+        {
+          heading: `¿Prefieres votar con el celular? Hazlo gratis en ${SITE_NAME}`,
+          text: "Los invitados escanean un código QR, votan desde el celular y la app cuenta.",
+          to: "app",
+          linkText: `Ir a ${SITE_NAME}`,
+        },
+      ],
+      tips: [
+        "Pon un número frente a cada olla y guarda la lista de cocineros fuera de la vista.",
+        "Pon una tarjeta de ingredientes junto a cada olla. La crema, la harina, los mariscos y el caldo de pollo no se notan en una sopa.",
+        "Sirve pruebas de 2 oz, con agua y pan simple entre una y otra.",
+      ],
+      parts: [
+        { kind: "slips", heading: "Boleta del concurso de sopas", lines: ["Mejor sopa", "Más creativa"] },
+        {
+          kind: "scores",
+          heading: "Hoja del jurado: sopas",
+          scale: "Califica cada una del 1 (mala) al 10 (excelente). En un empate gana la nota más alta de sabor.",
+          judge: "Juez",
+          entry: "Sopa #",
+          criteria: ["Aroma", "Apariencia", "Textura", "Sabor"],
+          total: "Total",
+        },
+        { kind: "tally", heading: "Conteo del concurso de sopas", columns: ["Sopa #", "Sopa", "Cocinero", "Votos", "Total"], note: TALLY_NOTE },
       ],
     },
   ],
