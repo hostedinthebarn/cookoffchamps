@@ -86,7 +86,8 @@ describe("a printable's page", () => {
     expect(doc.title).toBe("Free Chili Cook-Off Ballot and Judging Sheet (PDF) · Cookoff Champs");
     expect(doc.querySelector("h1")!.textContent).toBe("Free printable chili cook-off ballot and judging sheet");
     // The intro says it's one PDF, and the download button comes before the first heading.
-    expect(doc.querySelector(".no-print p.lede")!.textContent).toContain("One free PDF");
+    expect(doc.querySelector(".no-print p.lede")!.textContent).toContain("One free PDF with three pages");
+    expect(en.sheets.find((s) => s.id === "chili")!.parts).toHaveLength(3);
     const button = doc.querySelector(".no-print a.button[download]")!;
     expect(button.getAttribute("href")).toBe("/printables/chili-cookoff-ballot.pdf");
     const firstH2 = doc.querySelector(".no-print h2")!;
@@ -95,13 +96,15 @@ describe("a printable's page", () => {
     expect(h2s).toEqual([
       "Chili cook-off ballot",
       "Printable chili judging sheet",
+      "How to score, and how to break a tie",
       "Rather vote on phones? Run it free on Cookoff Champs",
       "Tips for the day",
     ]);
     const links = [...doc.querySelectorAll(".no-print p a:not(.button)")].map((a) => [a.textContent, a.getAttribute("href")]);
-    expect(links.slice(0, 3)).toEqual([
+    expect(links.slice(0, 4)).toEqual([
       ["Download the PDF", "/printables/chili-cookoff-ballot.pdf"],
       ["Download the PDF", "/printables/chili-cookoff-ballot.pdf"],
+      ["How to judge a chili cookoff", "/guides/judge-a-chili-cookoff/"],
       ["Go to Cookoff Champs", "/"],
     ]);
     expect(doc.body.textContent).not.toMatch(/\bPro\b|\$|PDFs/);

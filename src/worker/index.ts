@@ -28,7 +28,7 @@ import { castVote, lookupCode, publicEvent } from "./public";
 import { cookComments, exportResults } from "./results";
 import { servePins } from "./pins";
 import { purgeIpHashes } from "./purge";
-import { canonicalRedirect, isCrossSite, withSecurityHeaders } from "./security";
+import { canonicalRedirect, isCrossSite, withPageLink, withSecurityHeaders } from "./security";
 
 type Handler = (request: Request, env: Env, ...params: string[]) => Promise<Response>;
 
@@ -170,7 +170,7 @@ async function respond(request: Request, env: Env, url: URL, isApi: boolean): Pr
  */
 async function page(request: Request, env: Env, url: URL): Promise<Response> {
   const asset = await env.ASSETS.fetch(request);
-  if (asset.status !== 404) return asset;
+  if (asset.status !== 404) return withPageLink(asset, url, env);
   // A fresh request, so a browser's If-None-Match can't turn the shell into an empty 304.
   const shell = await env.ASSETS.fetch(new Request(new URL("/", url), { method: request.method }));
   return new Response(shell.body, { status: isAppPath(url.pathname) ? 200 : 404, headers: shell.headers });

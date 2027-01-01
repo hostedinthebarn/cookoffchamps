@@ -114,7 +114,7 @@ ${guide.stepsAppLead ? `        <p>${escapeHtml(guide.stepsAppLead)} <a href="${
       <aside class="card guide-printable">
         <h2>${escapeHtml(content.printableTitle)}: ${escapeHtml(sheet.title)}</h2>
         <p>${escapeHtml(sheet.intro)}</p>
-        <p><a class="button" href="${escapeHtml(sheet.path)}">${escapeHtml(content.printablePage)}</a> <a href="${escapeHtml(pdfPath(sheet))}" download>${escapeHtml(content.printablePdf)}</a></p>
+        <p><a class="button" href="${escapeHtml(sheet.path)}">${escapeHtml(guide.printableText ?? content.printablePage)}</a> <a href="${escapeHtml(pdfPath(sheet))}" download>${escapeHtml(content.printablePdf)}</a></p>
       </aside>
 ${guide.sections
   .map(
