@@ -25,6 +25,8 @@ export interface Guide {
   path: string;
   /** The printable (src/printables) this guide links to, by sheet id. */
   printableId: string;
+  /** Link text for the printable, when this guide has its own (the words people search for). */
+  printableText?: string;
   title: string;
   description: string;
   intro: string;
@@ -303,6 +305,7 @@ export const en: GuidesContent = {
       id: "chili",
       path: "/guides/judge-a-chili-cookoff/",
       printableId: "chili",
+      printableText: "Free printable chili cook-off ballot",
       title: "How to judge a chili cookoff",
       description:
         "How to judge a chili cookoff: score aroma, color, consistency, taste and aftertaste, taste blind, break ties and include kids' entries. Free printable judging sheet.",

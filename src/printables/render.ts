@@ -115,7 +115,7 @@ ${s.main}
 }
 
 function section(x: Section, sheet: Sheet, content: PrintablesContent): string {
-  const href = x.to === "pdf" ? pdfPath(sheet) : content.appHref;
+  const href = { pdf: pdfPath(sheet), guide: sheet.guidePath, app: content.appHref }[x.to];
   return `        <h2>${escapeHtml(x.heading)}</h2>
         <p>${escapeHtml(x.text)}</p>
         <p><a href="${escapeHtml(href)}"${x.to === "pdf" ? " download" : ""}>${escapeHtml(x.linkText)}</a></p>`;

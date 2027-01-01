@@ -21,8 +21,8 @@ export type Part =
 export interface Section {
   heading: string;
   text: string;
-  /** Where the link goes: this sheet's PDF, or the app. */
-  to: "pdf" | "app";
+  /** Where the link goes: this sheet's PDF, its guide, or the app. */
+  to: "pdf" | "guide" | "app";
   linkText: string;
 }
 
@@ -144,7 +144,7 @@ export const en: PrintablesContent = {
       description:
         "Free printable chili cook-off ballot and judging sheet (PDF): score cards for guests, a sheet for the judges and a tally to count votes. Or vote by phone with a QR code.",
       intro:
-        "One free PDF for a chili cook-off: ballots for the guests, a judging sheet for the judges and a tally sheet to count the votes.",
+        "One free PDF with three pages: six guest ballots to cut apart, a judging sheet and a tally sheet. Nothing to sign up for.",
       sections: [
         {
           heading: "Chili cook-off ballot",
@@ -157,6 +157,12 @@ export const en: PrintablesContent = {
           text: "One row per chili, scored from 1 to 10 on aroma, color, consistency, taste and aftertaste. It's in the same PDF as the ballots.",
           to: "pdf",
           linkText: "Download the PDF",
+        },
+        {
+          heading: "How to score, and how to break a tie",
+          text: "Add up each chili's row, then add the judges' totals together. The highest total wins. If two chilis tie, the one with the higher taste total wins. If they're still tied, vote again between those two only.",
+          to: "guide",
+          linkText: "How to judge a chili cookoff",
         },
         {
           heading: `Rather vote on phones? Run it free on ${SITE_NAME}`,

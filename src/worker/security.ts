@@ -61,6 +61,17 @@ export function canonicalRedirect(url: URL, env: Env): string | null {
   return target.href === url.href ? null : target.href;
 }
 
+/**
+ * A printable's PDF names its web page as the one search engines should show (MKT-296): the page has the download, the
+ * rules and the way into the app. The PDF is always the page's path with .pdf (pdfPath() in src/printables/render.ts).
+ */
+export function withPageLink(response: Response, url: URL, env: Env): Response {
+  if (!response.ok || !url.pathname.endsWith(".pdf")) return response;
+  const linked = new Response(response.body, response);
+  linked.headers.set("link", `<${env.APP_ORIGIN}${url.pathname.replace(/\.pdf$/, "/")}>; rel="canonical"`);
+  return linked;
+}
+
 const SAFE_METHODS = ["GET", "HEAD", "OPTIONS"];
 
 /**

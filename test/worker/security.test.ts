@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { hashIp, MAX_LINKS_PER_EMAIL_PER_HOUR, MAX_LINKS_PER_IP_PER_HOUR, safeNext } from "../../src/worker/auth";
 import worker, { matchPath } from "../../src/worker/index";
 import { sniffImageType } from "../../src/worker/photos";
-import { CSP } from "../../src/worker/security";
+import { CSP, withPageLink } from "../../src/worker/security";
 import { MAX_CODE_MISSES } from "../../src/worker/public";
 import { verifyTurnstile } from "../../src/worker/turnstile";
 import { call, jpeg, ORIGIN, latestLink, login, makeEntry, makeEvent, openLink, send, SIGNATURES } from "./helpers";
@@ -14,6 +14,20 @@ import { call, jpeg, ORIGIN, latestLink, login, makeEntry, makeEvent, openLink, 
 afterEach(() => vi.restoreAllMocks());
 
 const PROD = { ...env, APP_ORIGIN: "https://cookoffchamps.com" };
+
+describe("a printable's PDF points at its page (MKT-296)", () => {
+  const link = (path: string, status = 200) =>
+    withPageLink(new Response("x", { status }), new URL(path, "https://cookoffchamps.com"), PROD).headers.get("link");
+
+  it("names the web page as the one to show in search", () => {
+    expect(link("/printables/chili-cookoff-ballot.pdf")).toBe('<https://cookoffchamps.com/printables/chili-cookoff-ballot/>; rel="canonical"');
+  });
+
+  it("leaves pages and missing files alone", () => {
+    expect(link("/printables/chili-cookoff-ballot/")).toBeNull();
+    expect(link("/nope.pdf", 404)).toBeNull();
+  });
+});
 
 describe("security headers", () => {
   it("sets them on static assets", async () => {

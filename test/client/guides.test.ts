@@ -75,6 +75,12 @@ describe("a guide's page", () => {
     ]);
   });
 
+  it("names the chili ballot in the chili guide's link, and leaves the others alone (MKT-296)", () => {
+    const text = (id: string) => doc(en, id).querySelector(".guide-printable a.button")!.textContent;
+    expect(text("chili")).toBe("Free printable chili cook-off ballot");
+    expect(text("pie")).toBe(en.printablePage);
+  });
+
   it("ends with the run-it-in-the-app call to action, pointing at the app in its language", () => {
     for (const [c, suffix] of [[en, ""], [es, "&lang=es"]] as const) {
       for (const g of c.guides) {
