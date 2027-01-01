@@ -21,8 +21,8 @@ export type Part =
 export interface Section {
   heading: string;
   text: string;
-  /** Where the link goes: this sheet's PDF, its guide, or the app. */
-  to: "pdf" | "guide" | "app";
+  /** Where the link goes: this sheet's PDF, its guide, the app, or another page's path. */
+  to: "pdf" | "guide" | "app" | `/${string}`;
   linkText: string;
 }
 
@@ -116,6 +116,14 @@ export const en: PrintablesContent = {
       description:
         "A free printable Christmas cookie contest score sheet: judges score taste, texture, looks and holiday spirit. Includes guest ballots. Letter-size PDF.",
       intro: "A score sheet for each judge, plus people's-choice ballots for everyone else.",
+      sections: [
+        {
+          heading: "Need rules to send out?",
+          text: "Copy our template and fill in the blanks. It works at any time of year.",
+          to: "/guides/cookie-contest-rules/",
+          linkText: "Cookie contest rules and categories",
+        },
+      ],
       tips: [
         "Give each judge their own sheet, and have them score before they talk it over.",
         "A plate of each cookie per judge keeps it fair: nobody gets the broken one.",
@@ -163,6 +171,12 @@ export const en: PrintablesContent = {
           text: "Add up each chili's row, then add the judges' totals together. The highest total wins. If two chilis tie, the one with the higher taste total wins. If they're still tied, vote again between those two only.",
           to: "guide",
           linkText: "How to judge a chili cookoff",
+        },
+        {
+          heading: "Need rules to send out?",
+          text: "Copy our template, fill in the blanks and send it with the invitation. It covers beans, turn-in time, food safety and ties.",
+          to: "/guides/chili-cookoff-rules-and-categories/",
+          linkText: "Chili cook-off rules template and categories",
         },
         {
           heading: `Rather vote on phones? Run it free on ${SITE_NAME}`,
@@ -274,6 +288,56 @@ export const en: PrintablesContent = {
         },
         { kind: "slips", heading: "People's choice BBQ", lines: ["My favorite BBQ"] },
         { kind: "tally", heading: "BBQ cookoff tally", columns: ["Entry #", "Dish", "Cook", "Votes", "Total"], note: TALLY_NOTE },
+      ],
+    },
+    {
+      id: "soup",
+      path: "/printables/soup-cookoff-ballot/",
+      ref: "soup",
+      guidePath: "/guides/soup-cookoff/",
+      title: "Free Soup Cook-Off Voting Ballot (PDF)",
+      h1: "Free printable soup cook-off voting ballot",
+      description:
+        "Free printable soup cook-off ballot: 6 guest ballots to a page, a judging sheet and a tally sheet in one PDF. Or let guests vote by phone with a QR code.",
+      intro:
+        "One free PDF with three pages: six guest ballots to cut apart, a judging sheet and a tally sheet. Nothing to sign up for.",
+      sections: [
+        {
+          heading: "Soup cook-off ballot",
+          text: "Six guest ballots to a page, cut apart. Each guest writes the number of the best soup and the most creative soup.",
+          to: "pdf",
+          linkText: "Download the PDF",
+        },
+        {
+          heading: "Printable soup judging sheet",
+          text: "One row per soup, scored from 1 to 10 on aroma, appearance, texture and taste. It's in the same PDF.",
+          to: "pdf",
+          linkText: "Download the PDF",
+        },
+        {
+          heading: `Rather vote on phones? Run it free on ${SITE_NAME}`,
+          text: "Guests scan a QR code, vote on their phones and the app counts.",
+          to: "app",
+          linkText: `Go to ${SITE_NAME}`,
+        },
+      ],
+      tips: [
+        "Put a number in front of each slow cooker and keep the list of cooks out of sight.",
+        "Put an ingredients card beside each pot. Cream, flour, shellfish and chicken stock are hard to spot in soup.",
+        "Serve 2 oz tastes, with water and plain bread in between.",
+      ],
+      parts: [
+        { kind: "slips", heading: "Soup cookoff ballot", lines: ["Best soup", "Most creative"] },
+        {
+          kind: "scores",
+          heading: "Soup judging sheet",
+          scale: "Score each from 1 (poor) to 10 (excellent). Highest taste score breaks a tie.",
+          judge: "Judge",
+          entry: "Soup #",
+          criteria: ["Aroma", "Appearance", "Texture", "Taste"],
+          total: "Total",
+        },
+        { kind: "tally", heading: "Soup cookoff tally", columns: ["Soup #", "Soup", "Cook", "Votes", "Total"], note: TALLY_NOTE },
       ],
     },
   ],

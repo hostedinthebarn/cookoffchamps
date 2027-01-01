@@ -5,8 +5,8 @@ import { SITE_NAME } from "../site";
 // with the same guide ids, in the same order. Draft wording: Gary approves it
 // before deploy.
 
-/** A paragraph, or a bulleted list. */
-export type Block = string | { list: string[] } | { parts: (string | { text: string; href: string })[] };
+/** A paragraph, a bulleted list, or a numbered one (rules to copy). */
+export type Block = string | { list: string[] } | { numbered: string[] } | { parts: (string | { text: string; href: string })[] };
 
 export interface Step {
   name: string;
@@ -495,6 +495,243 @@ export const en: GuidesContent = {
         { q: "Should the BBQ be judged or voted on?", a: "For a family gathering, let all guests vote. For a bigger event, add a small panel of judges with score sheets, and give a guests' prize on top." },
         { q: "Is this the same as a KCBS contest?", a: "No. KCBS sanctions its own contests with its own rules and certified judges. This is a friendly format for the backyard, and the printable sheet is not an official KCBS score card." },
         { q: "How do we judge a cook-off fairly?", a: "Number every entry in an identical box, hide the cook list, judge one meat at a time and have judges score before they talk." },
+      ],
+    },
+    {
+      id: "chili-rules",
+      path: "/guides/chili-cookoff-rules-and-categories/",
+      printableId: "chili",
+      printableText: "Free printable chili cook-off ballot",
+      title: "Chili cook-off rules template and categories",
+      description:
+        "A chili cook-off rules template you can copy, plus the categories that work for an office, church or backyard contest. With a free printable ballot.",
+      intro:
+        "Most chili cook-off arguments are about something nobody wrote down: whether beans count, when the pots had to be there, who breaks a tie. Copy the rules below, fill in the blanks and send them out with the invitation.",
+      stepsTitle: "The short version",
+      steps: [
+        { name: "Settle the beans", text: "Allow them, ban them, or give them their own category. Say which in the invitation." },
+        { name: "Pick the categories", text: "One is plenty for up to 7 chilis. Aim for at least 3 chilis in each." },
+        { name: "Set a turn-in time", text: "Make it 30 minutes before tasting, so there's time to number the pots and check they're hot." },
+        { name: "Choose who decides", text: "Judges, a guest vote or both. If you do both, give each its own prize." },
+        { name: "Agree on the tie-break", text: "The highest taste score wins. Write it down before anyone tastes." },
+        { name: "Send the rules out", text: "Cooks need them with the invitation, not on the day." },
+      ],
+      sections: [
+        {
+          id: "rules",
+          heading: "Rules template to copy",
+          body: [
+            "Change anything in [brackets].",
+            {
+              numbered: [
+                "Date and place. [Date], [place]. Chili must be on the table by [time]. Tasting starts at [time] and voting closes at [time].",
+                "Entries. One chili per cook or team. Tell [name] you're entering by [date].",
+                "Amount. Bring at least [amount], in a slow cooker or a pot we can keep hot.",
+                "Homemade. Make your chili from scratch. Canned beans and tomatoes are fine. Canned chili isn't.",
+                "Beans. Beans are [allowed / not allowed / in their own category].",
+                "Food safety. Cook your chili fully before you arrive, bring it hot, and keep it at 140°F or above. Reheat a chilled chili to 165°F on the stove before it goes in the slow cooker.",
+                "Ingredients card. List any meat, nuts, dairy, gluten and shellfish, and mark the heat as mild, medium or hot. Give the card to the organizer. Leave your name off the table.",
+                "Blind tasting. Every chili gets a number. Please don't tell anyone which one is yours until the winners are announced.",
+                "Judging. [Judges score each chili from 1 to 10 on aroma, color, consistency, taste and aftertaste. / Guests vote for their favorite, one vote each.]",
+                "Ties. The highest taste score wins. If it's still tied, the judges taste the tied chilis again and vote. [If only guests vote: vote again between the tied chilis only.]",
+                "Prizes. [List them.] The organizer's decision is final.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "settle-first",
+          heading: "The rules to settle first",
+          body: [
+            "Beans. Decide this before anything else. The International Chili Society (ICS) keeps beans out of its Traditional Red category and requires them in Homestyle, and that split works at home too. With fewer than 8 chilis, we'd allow beans and keep one category.",
+            "How much to bring. Work it out from the guest list. A 2 oz taste for 40 guests is 80 oz, which is 2.5 quarts, so ask for 3. If people will be eating bowls of it for dinner, ask for more.",
+            "Turn-in time. Set it 30 minutes before tasting. That gives you time to number the pots, check they're hot and find the extension cord.",
+            "Who decides. Pick judges, a guest vote or both. If you do both, give each its own prize, so the two results never have to agree.",
+          ],
+        },
+        {
+          id: "categories",
+          heading: "Chili cook-off categories",
+          body: [
+            "Aim for at least 3 chilis in each category. With fewer, entering is close to winning.",
+            { list: ["Up to 7 chilis: one category, Best Chili, plus a People's Choice prize.", "8 to 14: two or three, such as Red, With Beans and Anything Goes.", "15 or more: four or five from the list below."] },
+            "Categories by style:",
+            { list: ["Red: meat and red chili peppers, no beans.", "With beans: the one most people make at home.", "Verde: green chili peppers, often with pork.", "White: usually chicken and white beans.", "Vegetarian: no meat or meat stock.", "Anything goes: for the cook who added chocolate and wants to talk about it."] },
+            "Prizes that don't need their own entries:",
+            { list: ["People's Choice: the guests' favorite.", "Best heat: hot, and still good to eat.", "Most creative: the ingredient nobody guessed.", "Best name: give every chili a name card and let guests vote on the names.", "Best young cook: a prize for the kids who made their own."] },
+            "Best name and Best young cook can give a cook away. Announce them after the main vote closes.",
+          ],
+        },
+        {
+          id: "places",
+          heading: "Office, church and backyard changes",
+          body: [
+            "Office: ask people to bring their chili hot, and check how many slow cookers one outlet can take. Several on the same circuit can trip the breaker.",
+            "Church or fundraiser: decide whether a vote is free or a dollar in a jar. If money counts as votes, say so in the rules, because the biggest spender picks the winner. Ask your local health department whether serving food to the public needs a permit.",
+            "Backyard: drop the judges and let everyone vote. Put the kids' table next to the mild chilis.",
+          ],
+        },
+        {
+          id: "official",
+          heading: "Entering an official cook-off",
+          body: [
+            "Sanctioned contests run by the ICS or the Chili Appreciation Society International (CASI) have their own rulebooks, and the rules change. Read the current one before you cook. The template above is for friendly contests.",
+            { parts: ["For the scoring itself, see ", { text: "how to judge a chili cookoff", href: "/guides/judge-a-chili-cookoff/" }, "."] },
+          ],
+        },
+      ],
+      faq: [
+        { q: "What are the basic rules of a chili cook-off?", a: "One entry per cook, homemade chili, a fixed turn-in time, numbered pots so tasting is blind, and a tie-break agreed before anyone tastes." },
+        { q: "Are beans allowed in a chili cook-off?", a: "That's up to the organizer. ICS rules leave beans out of Traditional Red and require them in Homestyle. Many home contests allow them or give them a category." },
+        { q: "How many categories should a chili cook-off have?", a: "One for up to 7 chilis, and 2 or 3 for up to 14. Try to have at least 3 entries in each." },
+        { q: "What do judges score?", a: "Aroma, color, consistency, taste and aftertaste. Taste usually counts the most." },
+      ],
+    },
+    {
+      id: "cookie-rules",
+      path: "/guides/cookie-contest-rules/",
+      printableId: "cookie",
+      printableText: "Free printable cookie score sheet",
+      title: "Cookie contest rules and categories",
+      description:
+        "Cookie contest rules you can copy, with categories for any time of year, a scoring guide and a free printable score sheet.",
+      intro:
+        "These rules work for a bake sale, a school, an office or a county fair table, at any time of year. Copy them, fill in the blanks and send them to your bakers at least 2 weeks ahead.",
+      stepsTitle: "The short version",
+      steps: [
+        { name: "Pick the categories", text: "Three entries make a category worth judging. With fewer than 8 bakers, have one main prize and a People's Choice." },
+        { name: "Say how many to bring", text: "One cookie per judge, enough for the guests to taste, and 2 spare for a tie." },
+        { name: "Settle store-bought dough", text: "Allowed or not, put the answer in the rules. Someone will ask on the day." },
+        { name: "Send the rules out", text: "Give bakers at least 2 weeks." },
+        { name: "Number the plates", text: "Plain plates, no names. Keep the list of bakers with someone who isn't judging." },
+        { name: "Score, then compare", text: "Judges write down each score before moving on, and talk after the sheets are in." },
+      ],
+      sections: [
+        {
+          id: "rules",
+          heading: "Cookie contest rules to copy",
+          body: [
+            "Change anything in [brackets].",
+            {
+              numbered: [
+                "Who can enter. Open to [everyone / members / students]. Bakers aged [age] and under enter the kids' category.",
+                "How to enter. Tell [name] by [date]. One entry per baker in each category.",
+                "How many to bring. [Number] cookies of one kind, all from the same recipe.",
+                "Homemade. Bake from scratch. Store-bought dough and mixes are [allowed / not allowed].",
+                "Drop-off. Bring your cookies to [place] between [time] and [time]. Late entries can be shared but not judged.",
+                "Plain plate. Use a plain plate or box with no name on it. We'll give it a number.",
+                "Allergens. Hand in a card listing nuts, peanuts, dairy, eggs, wheat, soy and sesame. We'll put it beside the plate.",
+                "No refrigeration. Cookies must be safe at room temperature. No cream, custard or cream cheese fillings.",
+                "Judging. Judges score each cookie from 1 to 5 on taste, texture and looks. Taste counts double.",
+                "Ties. The highest taste score wins. If it's still tied, the judges taste both again and vote.",
+                "Prizes. [List them.] The judges' decision is final.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "how-many",
+          heading: "How many cookies to ask for",
+          body: [
+            "Give each judge 1 cookie and keep 2 back for a tie. If guests are voting, cut cookies into halves or quarters.",
+            "Example: 3 judges and 40 guests, with each cookie cut into quarters. That's 3 whole cookies, 10 for the guests and 2 spare, so 15. Ask for 18.",
+            "For a judges-only contest, a dozen is plenty.",
+          ],
+        },
+        {
+          id: "categories",
+          heading: "Cookie contest categories",
+          body: [
+            "By type:",
+            { list: ["Chocolate chip: it needs its own category, or it will fill everyone else's.", "Drop cookies: oatmeal, peanut butter, snickerdoodles.", "Rolled and cut-out: sugar cookies, shortbread, gingerbread.", "Bars and brownies: let them in here, or leave them out in writing.", "Sandwich and filled: jam and buttercream. Skip fillings that need a fridge.", "No-bake: good for kids and hot kitchens."] },
+            "By baker:",
+            { list: ["Kids, split by age if you have enough entries.", "First-time entrants.", "Professional bakers, if any are entering. Keep them apart from the home bakers."] },
+            "Special prizes:",
+            { list: ["People's Choice: the guests' favorite.", "Best decorated: judged on looks alone.", "Best family recipe: ask for a line about where it came from, and read it out with the results.", "Best gluten-free or vegan. Entries come from home kitchens, so tell guests with an allergy or celiac disease that they may have touched other ingredients."] },
+            "Themes through the year: Valentine's hearts, spring flowers, red, white and blue for July 4, back to school, fall spices.",
+            { parts: ["Running one in December? Use our ", { text: "Christmas cookie contest guide", href: "/guides/christmas-cookie-contest/" }, "."] },
+          ],
+        },
+        {
+          id: "judging",
+          heading: "How to score a cookie contest",
+          body: [
+            { list: ["Taste, 1 to 5, doubled: balanced, fresh, tastes like what it says it is.", "Texture, 1 to 5: right for its type, such as a crisp shortbread or a soft snickerdoodle.", "Looks, 1 to 5: even size, even baking, neat finish."] },
+            "The top score is 20. Judges should write down each score before moving on, and compare notes after the sheets are in.",
+            "Our free printable score sheet has taste, texture, looks and a holiday spirit column. Outside the holidays, use that column for your theme or leave it blank. Double the taste score when you add up each row.",
+          ],
+        },
+        {
+          id: "fair",
+          heading: "Keeping it fair",
+          body: [
+            { list: ["Number the plates and keep the list of bakers with someone who isn't judging.", "Have judges start at different plates, so the same cookie isn't always tasted last.", "Put out water and plain crackers.", "Don't let anyone judge a category they, or their children, have entered."] },
+          ],
+        },
+      ],
+      faq: [
+        { q: "What are good categories for a cookie contest?", a: "Chocolate chip, drop cookies, cut-out cookies and bars cover most entries. Add a kids' category and a People's Choice prize." },
+        { q: "How do you judge a cookie contest?", a: "Number the plates, then score each cookie from 1 to 5 on taste, texture and looks. Count taste twice and add it up." },
+        { q: "How many judges do you need?", a: "Three works well. Five is better for a big contest, because one unusual opinion counts for less." },
+        { q: "Can people use a cake mix or store-bought dough?", a: "That's up to you. Put the answer in the rules, because someone will ask on the day." },
+      ],
+    },
+    {
+      id: "soup",
+      path: "/guides/soup-cookoff/",
+      printableId: "soup",
+      printableText: "Free printable soup cook-off ballot",
+      title: "How to run a soup cook-off",
+      description:
+        "How to run a soup cook-off: number the pots, pick categories, score aroma, appearance, texture and taste, and keep the soup hot and safe. Free printable ballot.",
+      intro:
+        "A soup cook-off is lunch with a prize at the end. Everyone brings a slow cooker, guests taste a little of each, and the best one wins.",
+      stepsTitle: "The short version",
+      steps: [
+        { name: "Set the rules", text: "One soup per cook, homemade, on the table by a set time." },
+        { name: "Number the pots", text: "Put a number in front of each slow cooker and keep the list of cooks out of sight." },
+        { name: "Put out an ingredients card", text: "Soup hides things. Cream, flour, shellfish and chicken stock can all be in a bowl that looks like plain vegetable." },
+        { name: "Serve small tastes", text: "A 2 oz cup is enough. Ten full bowls of soup is a long afternoon." },
+        { name: "Vote and count", text: "Guests mark a ballot, judges fill in the sheet, and one person adds it up." },
+        { name: "Announce third, second and first", text: "Then say who made them." },
+      ],
+      sections: [
+        {
+          id: "categories",
+          heading: "Soup cook-off categories",
+          body: [
+            "With 7 soups or fewer, give one prize for Best Soup and one for Most Creative. With more, split them up:",
+            { list: ["Creamy: chowders, bisques, potato soup.", "Brothy: chicken noodle, vegetable, tortilla soup.", "Beans and lentils: black bean, split pea, lentil.", "Vegetarian: no meat, and no meat stock.", "Stews, gumbo and chili: give the thick ones their own category, or leave them out and say so."] },
+          ],
+        },
+        {
+          id: "judging",
+          heading: "What judges score",
+          body: [
+            { list: ["Aroma: does it make you want to pick up the spoon?", "Appearance: good color, with ingredients you can recognize.", "Texture: right for the kind of soup. A bisque should be smooth, and the noodles in a noodle soup should still have some bite.", "Taste: seasoning and balance."] },
+            "Judge each soup as the kind of soup it is. A clear broth shouldn't lose points for being thin.",
+            "Put water and plain bread out between tastes. Start with the lighter broths and finish with the creamy and spicy ones.",
+          ],
+        },
+        {
+          id: "ties",
+          heading: "Breaking ties",
+          body: ["Agree on it before anyone tastes. The highest taste score wins. If it's still tied, vote again between the tied soups only."],
+        },
+        {
+          id: "safety",
+          heading: "Keeping the soup hot and safe",
+          body: [
+            "These follow USDA advice:",
+            { list: ["Keep soup at 140°F or above while it's out. Check it with a food thermometer.", "Reheat chilled soup to 165°F on the stove or in the microwave first. Then move it to a preheated slow cooker. The USDA doesn't recommend reheating leftovers in a slow cooker.", "Refrigerate leftovers in shallow containers within 2 hours."] },
+            "Several slow cookers on one circuit can trip the breaker, so spread them around the room.",
+          ],
+        },
+      ],
+      faq: [
+        { q: "How much soup should each cook bring?", a: "Multiply the guests by 2 oz. For 40 guests that's 80 oz, or 2.5 quarts, so ask for 3. Ask for more if the soup is also dinner." },
+        { q: "How many soups do you need for a contest?", a: "Three is enough. Past 8 or 10, people get full and the later soups suffer for it." },
+        { q: "Does chili count as soup?", a: "Decide before the invitation goes out. If you expect several, give chili its own prize." },
       ],
     },
   ],
